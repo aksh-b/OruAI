@@ -100,7 +100,7 @@ headers = { Authorization = "Bearer ${TRACKER_TOKEN}" }   # ${VAR} from the envi
 policy = "approve"                                        # or per tool in tool_policy
 ```
 
-oru is an MCP server too: `/mcp` over streamable HTTP, or `gai mcp serve`
+OruAI is an MCP server too: `/mcp` over streamable HTTP, or `gai mcp serve`
 over stdio, exposing agents and workflows as tools and knowledge
 collections as resources.
 

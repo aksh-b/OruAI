@@ -54,8 +54,8 @@ const zh: Record<string, string> = {
   'These apply to this browser only.': '仅对此浏览器生效。',
   'Hear about approvals, failed runs and alerts by email, Slack or in this browser.':
     '通过邮件、Slack 或此浏览器获知审批、失败的运行和警报。',
-  'Things worth doing, from how you use oru and from assistants that watch your data on a schedule.':
-    '值得做的事：来自你使用 oru 的方式，以及定期查看数据的助手。',
+  'Things worth doing, from how you use OruAI and from assistants that watch your data on a schedule.':
+    '值得做的事：来自你使用 OruAI 的方式，以及定期查看数据的助手。',
   'Used for new chats': '新聊天使用',
   'Cloud AI': '云端 AI',
   'On this computer': '本机',

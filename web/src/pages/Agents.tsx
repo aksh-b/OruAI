@@ -292,7 +292,7 @@ export function Agents({ selected, creating = false }: { selected?: string; crea
 
 const BUILDER: AgentSpec = {
   name: 'assistant-builder',
-  system: `You design AI assistants for the oru platform. Reply with only a YAML document in a \`\`\`yaml code block, with these keys:
+  system: `You design AI assistants for the OruAI platform. Reply with only a YAML document in a \`\`\`yaml code block, with these keys:
 name (lowercase-with-dashes), description (one sentence), system (the assistant's instructions, written to the assistant, 3-8 sentences),
 tools (a list chosen only from: calculator, current_time, fs_read, fs_write, fs_edit, fs_list, http_fetch, rag_search).
 Choose only the tools the assistant needs. Nothing else.`,

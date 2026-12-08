@@ -108,7 +108,7 @@ export function CloudConnect({ providers, onConnected }: { providers: CloudProvi
               <a href={provider.key_url} target="_blank" rel="noreferrer">
                 Get one from {provider.title}
               </a>
-              . The key is stored on your oru server and never shown again.
+              . The key is stored on your OruAI server and never shown again.
             </FieldDescription>
           </Field>
           <ErrorNote error={problem ?? undefined} />

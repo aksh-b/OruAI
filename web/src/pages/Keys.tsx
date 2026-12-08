@@ -78,7 +78,7 @@ export function Keys() {
         title="Access keys"
         subtitle={
           <>
-            Keys let apps and scripts use oru (the API, and OpenAI-compatible clients at <code>/openai/v1</code>). This browser has its own
+            Keys let apps and scripts use OruAI (the API, and OpenAI-compatible clients at <code>/openai/v1</code>). This browser has its own
             key, made when you first opened the dashboard.
           </>
         }

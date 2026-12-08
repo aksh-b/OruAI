@@ -179,7 +179,7 @@ export function TriggerForm({ draft, onChange, isNew }: { draft: TriggerDraft; o
               size="sm"
               className="col-span-full"
               label="Catch up once after downtime"
-              description="If oru was not running at a scheduled time, run once when it starts again."
+              description="If OruAI was not running at a scheduled time, run once when it starts again."
               checked={(draft.catch_up ?? 'once') === 'once'}
               onCheckedChange={(checked) => set(['catch_up'], checked ? undefined : 'skip')}
             />
@@ -197,7 +197,7 @@ export function TriggerForm({ draft, onChange, isNew }: { draft: TriggerDraft; o
           <>
             <TextField
               label="Folder or file"
-              description="A path oru can see (inside its container on this machine)"
+              description="A path OruAI can see (inside its container on this machine)"
               value={draft.path ?? ''}
               onChange={(e) => set(['path'], e.target.value)}
             />

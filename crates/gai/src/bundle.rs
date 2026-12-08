@@ -993,7 +993,7 @@ fn read_manifest(files: &BTreeMap<String, Vec<u8>>) -> Result<Manifest, Error> {
         .map_err(|e| invalid(format!("bundle.toml: {e}")))?;
     if m.format > FORMAT {
         return Err(invalid(format!(
-            "this bundle uses format {} from oru {}; this oru reads format {FORMAT}",
+            "this bundle uses format {} from OruAI {}; this OruAI reads format {FORMAT}",
             m.format, m.gai_version
         )));
     }

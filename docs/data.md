@@ -1,13 +1,13 @@
 # Databases
 
 Agents can answer questions from your databases: they look at the tables,
-write SQL, run it, and chart the results. oru connects to **Postgres**,
+write SQL, run it, and chart the results. OruAI connects to **Postgres**,
 **MySQL** (and MariaDB), **SQLite**, **BigQuery** and **Snowflake**.
 
 Connections are **read-only** unless you say otherwise: every query is
 checked to be a single `SELECT` before it is sent, and runs in a read-only
 transaction with a time limit where the database has them. Passwords and
-tokens never go into oru: a connection names the environment variable
+tokens never go into OruAI: a connection names the environment variable
 that holds them.
 
 ## Connecting

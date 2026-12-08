@@ -27,7 +27,7 @@ use crate::style::{dim, green, red, yellow};
 #[command(
     name = "gai",
     version,
-    about = "oru: assistants and workflows that do the work"
+    about = "OruAI: assistants and workflows that do the work"
 )]
 struct Cli {
     /// Config file (default: $GAI_CONFIG, ./gai.toml, then ~/.config/gai/gai.toml)

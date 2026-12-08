@@ -1,19 +1,19 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/wordmark-dark.svg">
-    <img src="docs/assets/wordmark-light.svg" alt="oru" height="80">
+    <img src="docs/assets/wordmark-light.svg" alt="OruAI" height="80">
   </picture>
 </p>
 
-# oru
+# OruAI
 
 **One place for assistants that do the work, on your own server.** *Oru* means "one" in Tamil and Malayalam.
 
-oru is a self-hostable agentic AI platform in Rust. You define agents in YAML or in Rust. They can use any model provider, call tools and MCP servers, browse the web, run code in a sandbox, remember things, search your documents and delegate to each other. You run them from a CLI, an HTTP API (including an OpenAI-compatible one), a web dashboard, or your own Rust program. It ships as one binary with one SQLite file, or runs on Postgres.
+OruAI is a self-hostable agentic AI platform in Rust. You define agents in YAML or in Rust. They can use any model provider, call tools and MCP servers, browse the web, run code in a sandbox, remember things, search your documents and delegate to each other. You run them from a CLI, an HTTP API (including an OpenAI-compatible one), a web dashboard, or your own Rust program. It ships as one binary with one SQLite file, or runs on Postgres.
 
 Website: https://aksh-b.github.io/gai
 
-> oru was called gai until December 2026. The command-line tool (`gai`), the settings file (`gai.toml`), the `GAI_*` environment variables and the Rust crates keep that name for now, so the commands below still say `gai`.
+> OruAI was called gai until December 2026. The command-line tool (`gai`), the settings file (`gai.toml`), the `GAI_*` environment variables and the Rust crates keep that name for now, so the commands below still say `gai`.
 
 > Status: early and moving fast (v0.1, unreleased). Phases 1–14 are built, and phase 15 is under way (see [ROADMAP.md](ROADMAP.md)). See [STATUS.md](STATUS.md) for details and known gaps, and [CHANGELOG.md](CHANGELOG.md) for what is coming.
 
@@ -34,7 +34,7 @@ Website: https://aksh-b.github.io/gai
 - **Bundles.** Share agents and everything they use (personas, skills, workflows, knowledge, MCP servers) as a `.gaibundle` file. Bundles never contain keys.
 - **Media.** Speech-to-text, text-to-speech and image generation as tools and endpoints.
 - **Triggers.** Cron schedules, HMAC-signed webhooks and file watchers.
-- **Interop.** oru runs as an MCP server (`/mcp` or stdio) and an A2A server and client.
+- **Interop.** OruAI runs as an MCP server (`/mcp` or stdio) and an A2A server and client.
 - **Server.** REST + SSE API, API keys with scopes, per-key budgets and rate limits, an OpenAI-compatible `/openai/v1`, and OpenAPI 3.1 with interactive docs at `/docs`.
 - **Dashboard.** React UI built into the binary: playground, runs, approvals, assistants, personas, workflows (with a live graph), knowledge, memory, skills, triggers, media, models, tools, usage and keys.
 
@@ -89,7 +89,7 @@ docker run -d --name gai -p 127.0.0.1:8484:8484 -v gai-data:/data \
   -e ANTHROPIC_API_KEY gai serve --local
 ```
 
-`--local` tells oru that the published port is only reachable from this machine, so the dashboard can sign itself in. Without it (on a public address), create a key first with `docker exec gai gai keys create --name me --scope admin`. Add `--build-arg BROWSER=1` to the build for the browser tools. The code sandbox needs the engine's socket: `-v /var/run/docker.sock:/var/run/docker.sock`. See [docs/deploy.md](docs/deploy.md).
+`--local` tells OruAI that the published port is only reachable from this machine, so the dashboard can sign itself in. Without it (on a public address), create a key first with `docker exec gai gai keys create --name me --scope admin`. Add `--build-arg BROWSER=1` to the build for the browser tools. The code sandbox needs the engine's socket: `-v /var/run/docker.sock:/var/run/docker.sock`. See [docs/deploy.md](docs/deploy.md).
 
 ## Defining an agent
 
@@ -107,7 +107,7 @@ limits:
 
 Save it with `gai agents save researcher.yaml`, or create it in the dashboard. See [examples/agents](examples/agents), [examples/workflows](examples/workflows) and [examples/personas](examples/personas), and the [agent guide](docs/agents.md).
 
-## Using oru from Rust
+## Using OruAI from Rust
 
 ```rust
 use gai::agent::AgentSpec;
@@ -135,7 +135,7 @@ async fn main() -> Result<(), gai::Error> {
 
 ## Configuration
 
-oru reads the first of `$GAI_CONFIG`, `./gai.toml` and `~/.config/gai/gai.toml`. Start from [gai.example.toml](gai.example.toml): copy it to `gai.toml` (git ignores that file, so your settings stay yours). Any value can be overridden with `GAI_*` environment variables, using `__` between nested keys (for example `GAI_DEFAULT_MODEL=ollama/qwen3:4b` or `GAI_PROVIDERS__OLLAMA__BASE_URL=http://gpu-box:11434/v1`). Every option is documented in [crates/gai/src/config.rs](crates/gai/src/config.rs).
+OruAI reads the first of `$GAI_CONFIG`, `./gai.toml` and `~/.config/gai/gai.toml`. Start from [gai.example.toml](gai.example.toml): copy it to `gai.toml` (git ignores that file, so your settings stay yours). Any value can be overridden with `GAI_*` environment variables, using `__` between nested keys (for example `GAI_DEFAULT_MODEL=ollama/qwen3:4b` or `GAI_PROVIDERS__OLLAMA__BASE_URL=http://gpu-box:11434/v1`). Every option is documented in [crates/gai/src/config.rs](crates/gai/src/config.rs).
 
 ```toml
 default_model = "router/auto"
@@ -174,7 +174,7 @@ Settings chosen in the dashboard (default model, provider keys, pulled Ollama mo
 | `gai audit`, `gai retention`, `gai forget-user` | Who changed what; delete old conversations; delete a person's data |
 | `gai bundle` | Export, inspect and import `.gaibundle` files |
 | `gai triggers` | Cron, webhook and file triggers |
-| `gai mcp` | Manage MCP servers, or `gai mcp serve` to expose oru over stdio |
+| `gai mcp` | Manage MCP servers, or `gai mcp serve` to expose OruAI over stdio |
 | `gai image`, `gai speak`, `gai transcribe` | Media models |
 | `gai notes` | Notes on a meeting or call recording, or a video summary |
 | `gai models`, `gai providers`, `gai tools`, `gai keys` | Inspect models, providers and tools; manage API keys |
@@ -194,14 +194,14 @@ Run `gai <command> --help` for details.
 - [Users, teams and organizations](docs/users.md): roles, SSO (OIDC or a proxy), teams that own resources, several organizations on one server
 - [Safety and governance](docs/safety.md): personal data, prompt injection, guardrails, audit log, retention
 - [Bundles](docs/bundles.md): sharing agents between servers
-- [The marketplace](docs/marketplace.md): publish, rate and install bundles, here and from other oru servers
+- [The marketplace](docs/marketplace.md): publish, rate and install bundles, here and from other OruAI servers
 - [Notifications](docs/notifications.md): email, Slack, webhooks and browser notifications for approvals, failed runs and alerts
 - [Suggestions](docs/suggestions.md): an inbox of things worth doing, from usage and from assistants that watch your data on a schedule
 - [Prompt templates and the optimizer](docs/prompts.md): versioned instructions any agent can use, and rewriting them to score higher on a test set
 - [Model servers](docs/model-servers.md): run llama.cpp, vLLM or Ollama in containers from the dashboard, with GPU status
 - [Fine-tuning](docs/fine-tuning.md): train a model on the answers people rated thumbs up, with OpenAI, Together or locally
 - [Deploying](docs/deploy.md): Docker, auth and keys, data and backups
-- [API reference](http://localhost:8484/docs): served by every oru server at `/docs`
+- [API reference](http://localhost:8484/docs): served by every OruAI server at `/docs`
 
 ## Workspace layout
 

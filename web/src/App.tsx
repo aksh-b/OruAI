@@ -533,7 +533,7 @@ function Dashboard({ route }: { route: Route }) {
               <SidebarMenuButton size="lg" asChild>
                 <a href="#/chat">
                   <Avatar className="rounded-lg">
-                    {logo || brand === 'oru' ? (
+                    {logo || brand === 'OruAI' ? (
                       <img src={logo || '/logo.svg'} alt="" className="size-full rounded-lg object-contain" />
                     ) : (
                       <AvatarFallback className="rounded-lg bg-primary font-semibold text-primary-foreground">
@@ -674,9 +674,9 @@ function Dashboard({ route }: { route: Route }) {
   );
 }
 
-/** The product name the organization shows, else oru. */
+/** The product name the organization shows, else OruAI. */
 function brandName(me?: Me) {
-  return (me?.org.settings as OrgSettings | null)?.branding?.product_name?.trim() || 'oru';
+  return (me?.org.settings as OrgSettings | null)?.branding?.product_name?.trim() || 'OruAI';
 }
 
 const SHORTCUT_ICON: Record<string, Icon> = {

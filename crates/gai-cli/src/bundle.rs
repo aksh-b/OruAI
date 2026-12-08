@@ -166,7 +166,7 @@ fn print_contents(r: &ImportReport) {
     eprintln!(
         "{}",
         dim(&format!(
-            "written by oru {} on {}",
+            "written by OruAI {} on {}",
             m.gai_version, m.created_at
         ))
     );

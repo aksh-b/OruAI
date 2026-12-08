@@ -832,7 +832,7 @@ function FixLoaded({ info, run }: { info: AgentInfo; run: Run }) {
         <section aria-label="Proposed fix" className="flex min-w-0 flex-[1_1_460px] flex-col gap-3.5 p-6">
           {!proposal && !thinking && (
             <div className="m-auto max-w-sm text-center text-sm text-muted-foreground">
-              Say what it should have done. oru suggests the smallest change to its instructions, a test to keep it fixed, and runs the
+              Say what it should have done. OruAI suggests the smallest change to its instructions, a test to keep it fixed, and runs the
               message again with the change.
             </div>
           )}

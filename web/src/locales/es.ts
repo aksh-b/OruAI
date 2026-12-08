@@ -54,8 +54,8 @@ const es: Record<string, string> = {
   'These apply to this browser only.': 'Solo se aplican a este navegador.',
   'Hear about approvals, failed runs and alerts by email, Slack or in this browser.':
     'Entérate de aprobaciones, ejecuciones fallidas y alertas por correo, Slack o en este navegador.',
-  'Things worth doing, from how you use oru and from assistants that watch your data on a schedule.':
-    'Cosas que vale la pena hacer, según cómo usas oru y lo que ven los asistentes que vigilan tus datos.',
+  'Things worth doing, from how you use OruAI and from assistants that watch your data on a schedule.':
+    'Cosas que vale la pena hacer, según cómo usas OruAI y lo que ven los asistentes que vigilan tus datos.',
   'Used for new chats': 'Para los chats nuevos',
   'Cloud AI': 'IA en la nube',
   'On this computer': 'En este equipo',

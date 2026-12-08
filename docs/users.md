@@ -1,6 +1,6 @@
 # Users, teams and organizations
 
-One oru server can serve several **organizations** that never see each
+One OruAI server can serve several **organizations** that never see each
 other's data. People sign in with your identity provider (OIDC) or through
 a proxy that signs them in, and get a **role** in each organization they
 belong to. **Teams** own assistants, workflows and knowledge, so only their
@@ -8,7 +8,7 @@ builders change them. API keys keep working as before: every key belongs
 to one organization, and optionally to a team.
 
 Nothing here is needed for one person on a laptop: without SSO settings or
-other organizations, oru works exactly as it did, with access keys.
+other organizations, OruAI works exactly as it did, with access keys.
 
 ## Roles
 
@@ -43,7 +43,7 @@ redirect_url = "https://gai.example.com/v1/auth/callback"
 
 Register `https://<your server>/v1/auth/callback` as the redirect URL with
 your provider (Google, Microsoft Entra, Okta, Auth0, Keycloak, Authentik and
-others). The dashboard then shows a **Sign in** button. oru uses the
+others). The dashboard then shows a **Sign in** button. OruAI uses the
 authorization code flow with PKCE, checks the ID token's issuer, audience,
 expiry and nonce, and refuses unverified emails. A sign-in lasts a week
 (`session_hours`) in an HttpOnly cookie; signing out ends it.
@@ -105,7 +105,7 @@ curl -X PUT https://gai.example.com/v1/secrets/GITHUB_TOKEN \
   -H "Authorization: Bearer $ACME_ADMIN_KEY" -d '{"value": "ghp_..."}'
 ```
 
-The `/mcp` endpoint (oru as an MCP server) and A2A agent cards serve the
+The `/mcp` endpoint (OruAI as an MCP server) and A2A agent cards serve the
 default organization.
 
 Deleting an organization (`gai orgs delete acme`) removes its people,

@@ -1,4 +1,4 @@
-// Typed client for the oru HTTP API.
+// Typed client for the OruAI HTTP API.
 //
 // Shapes that map one-to-one onto the server's come from api.gen.ts, which
 // `npm run gen:api` generates from /openapi.json; when the Rust API changes,

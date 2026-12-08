@@ -28,7 +28,7 @@ async fn export(Tenant(s): Tenant, Json(opts): Json<ExportOptions>) -> ApiResult
     let stem: String = opts
         .name
         .as_deref()
-        .unwrap_or("oru")
+        .unwrap_or("oruai")
         .chars()
         .map(|c| {
             if c.is_ascii_alphanumeric() || c == '-' || c == '_' {

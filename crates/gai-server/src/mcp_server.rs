@@ -484,7 +484,7 @@ impl ServerHandler for GaiMcp {
                 .enable_resources()
                 .build(),
         )
-        .with_server_info(Implementation::new("oru", env!("CARGO_PKG_VERSION")))
+        .with_server_info(Implementation::new("oruai", env!("CARGO_PKG_VERSION")))
         .with_instructions(
             "gai runs AI agents and workflows. Each agent_* tool hands a task to a gai agent (which has its own tools, memory and model) and returns its answer; workflow_* tools run multi-step workflows; search_knowledge searches gai's document collections, which are also listed as resources.",
         )

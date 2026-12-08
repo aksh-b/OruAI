@@ -1,6 +1,6 @@
 # Fine-tuning
 
-oru can train a model on your own assistants' best answers: the runs
+OruAI can train a model on your own assistants' best answers: the runs
 people rated thumbs up. Start under **Settings › AI models › Fine-tuned
 models**. When training is done the model is in the catalog, and you pick
 it like any other.
@@ -32,11 +32,11 @@ saves it as a `.jsonl` file to inspect or use elsewhere.
 
 A `local` job runs in a container on the GPU (`pytorch/pytorch` with
 transformers, peft and trl), trains a LoRA adapter on the set, and keeps
-it with vLLM's downloaded weights. When it finishes, oru starts a vLLM
+it with vLLM's downloaded weights. When it finishes, OruAI starts a vLLM
 [model server](model-servers.md) named `ft-<name>` that serves the base
 model with the adapter, as `deploy-ft-<name>/<name>`.
 
-oru checks running jobs every minute (**Check now** asks straight away).
+OruAI checks running jobs every minute (**Check now** asks straight away).
 A finished OpenAI or Together model is added to that provider's catalog,
 for example `openai/ft:gpt-4.1-mini-2025-04-14:acme:support:abc123`, and
 kept across restarts.

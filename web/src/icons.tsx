@@ -1,5 +1,5 @@
 // The dashboard's icons, from Lucide (the icon set the shadcn components use).
-// Named for what they mean in oru, so pages don't depend on Lucide's names.
+// Named for what they mean in OruAI, so pages don't depend on Lucide's names.
 
 import {
   ArrowLeftIcon,

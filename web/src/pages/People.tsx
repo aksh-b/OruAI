@@ -376,7 +376,7 @@ function OrgCard({ me, reload }: { me: Me; reload: () => void }) {
       <CardContent>
         <FieldGroup className="grid gap-4 md:grid-cols-2">
           <TextField label="Name" value={name} onChange={(e) => setName(e.target.value)} />
-          <TextField label="Product name" placeholder="oru" value={product} onChange={(e) => setProduct(e.target.value)} />
+          <TextField label="Product name" placeholder="OruAI" value={product} onChange={(e) => setProduct(e.target.value)} />
           <TextField label="Logo URL" placeholder="https://…/logo.svg" value={logo} onChange={(e) => setLogo(e.target.value)} />
           <TextField label="Accent colour" placeholder="#5b5bd6" value={accent} onChange={(e) => setAccent(e.target.value)} />
         </FieldGroup>

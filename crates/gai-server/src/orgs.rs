@@ -247,7 +247,7 @@ pub struct Limits {
 #[derive(Clone, Debug, Default, Serialize, Deserialize, JsonSchema)]
 #[serde(default)]
 pub struct Branding {
-    /// Shown instead of "oru".
+    /// Shown instead of "OruAI".
     pub product_name: Option<String>,
     /// An https URL or a `data:` image.
     pub logo_url: Option<String>,

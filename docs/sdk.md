@@ -13,7 +13,7 @@ tokio = { version = "1", features = ["full"] }
 The default features include the code sandbox's container backend and the
 browser tools. `default-features = false` leaves both out.
 
-## Building an oru
+## Building a Gai
 
 ```rust
 let gai = gai::Gai::builder()

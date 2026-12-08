@@ -1,7 +1,7 @@
 # Knowledge at scale
 
 Knowledge collections are documents split into chunks that agents search
-with `rag_search`. Out of the box everything lives in oru's database
+with `rag_search`. Out of the box everything lives in OruAI's database
 (SQLite, or Postgres) and search scans it. This page covers the parts for
 bigger setups: an external **vector index**, **reranking**, and **sources**
 that keep a collection in step with a folder, a website, GitHub,

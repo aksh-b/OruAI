@@ -25,7 +25,7 @@ const SERVERS: { value: ServerKind; label: string; description: string; model: s
     label: 'vLLM',
     description: 'Fast serving for many users at once. Needs an NVIDIA GPU.',
     model: 'Qwen/Qwen3-8B',
-    hint: 'A Hugging Face model id. Gated models need HF_TOKEN set where oru runs.',
+    hint: 'A Hugging Face model id. Gated models need HF_TOKEN set where OruAI runs.',
   },
   {
     value: 'ollama',
@@ -212,7 +212,7 @@ function NewDeployment({ onDone }: { onDone: () => void }) {
   );
 }
 
-/** Model servers oru runs in containers, with the machine's GPUs. */
+/** Model servers OruAI runs in containers, with the machine's GPUs. */
 export function Deployments({ onUse }: { onUse: (model: string) => void }) {
   const list = useLoad(() => api.deployments(), []);
   const gpus = useLoad(() => api.gpus(), []);

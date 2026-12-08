@@ -84,7 +84,7 @@ fn card(name: &str, description: &str, url: &str, version: &str, skills: Vec<Val
         "skills": skills,
         "securitySchemes": {"bearer": {"type": "http", "scheme": "bearer", "description": "A gai API key with the run scope"}},
         "security": [{"bearer": []}],
-        "provider": {"organization": "oru", "url": url},
+        "provider": {"organization": "OruAI", "url": url},
     })
 }
 
@@ -93,7 +93,7 @@ fn skill(name: &str, desc: &Option<String>) -> Value {
         "id": name,
         "name": name,
         "description": desc.clone().unwrap_or_else(|| format!("The gai agent {name}.")),
-        "tags": ["oru", "agent"],
+        "tags": ["oruai", "agent"],
     })
 }
 

@@ -1,6 +1,6 @@
-# Deploying oru
+# Deploying OruAI
 
-oru is one binary and one SQLite file. Run it anywhere Rust runs, or as a
+OruAI is one binary and one SQLite file. Run it anywhere Rust runs, or as a
 container.
 
 ## Docker
@@ -30,8 +30,8 @@ workspaces, files), and listens on `0.0.0.0:8484` inside the container.
   (on Linux, add `--add-host=host.docker.internal:host-gateway`).
 - The code sandbox starts containers of its own, so it needs the engine's
   socket: `-v /var/run/docker.sock:/var/run/docker.sock`, plus
-  `--group-add $(stat -c %g /var/run/docker.sock)` so the oru user may use
-  it. Anyone who can make oru run code then reaches that engine; keep
+  `--group-add $(stat -c %g /var/run/docker.sock)` so the container's `gai` user may use
+  it. Anyone who can make OruAI run code then reaches that engine; keep
   `shell` and `code_exec` behind approval, or set `[sandbox] backend = "off"`.
 
 ## Auth and keys
@@ -62,9 +62,9 @@ A remote dashboard asks for a key the first time it opens.
 
 ## Behind a proxy
 
-Put oru behind a reverse proxy for TLS. Server-sent events stream run
+Put OruAI behind a reverse proxy for TLS. Server-sent events stream run
 output, so turn off response buffering for `/v1/` (in nginx,
-`proxy_buffering off;`). If the proxy authenticates users itself, oru can
+`proxy_buffering off;`). If the proxy authenticates users itself, OruAI can
 run with `auth = "off"` on a private network.
 
 ## Data and backups
@@ -72,11 +72,11 @@ run with `auth = "off"` on a private network.
 Everything lives in the data folder (`GAI_DATA_DIR`, by default
 `~/.local/share/gai` on Linux, `/data` in the image): `gai.db` (agents,
 runs, memory, knowledge, files) and the per-session workspaces. Back up
-`gai.db` with `sqlite3 gai.db ".backup backup.db"` while oru runs, or copy
-it while oru is stopped. To move agents rather than the whole database, use
+`gai.db` with `sqlite3 gai.db ".backup backup.db"` while OruAI runs, or copy
+it while OruAI is stopped. To move agents rather than the whole database, use
 [bundles](bundles.md).
 
-Runs survive restarts: on start, oru resumes unfinished runs from their
+Runs survive restarts: on start, OruAI resumes unfinished runs from their
 last completed step and picks up queued background runs.
 
 ## Postgres
@@ -88,13 +88,13 @@ everything in Postgres instead:
 database = "postgres://gai:secret@db.internal:5432/gai"
 ```
 
-or `GAI_DATABASE=postgres://...`. oru creates its tables on first start
+or `GAI_DATABASE=postgres://...`. OruAI creates its tables on first start
 (Postgres 13 or newer; 16+ recommended) and keeps them up to date. Every
-part of oru works the same on both: they pass one conformance suite. To
+part of OruAI works the same on both: they pass one conformance suite. To
 move an existing SQLite setup, export a [bundle](bundles.md) with `--all
 --all-knowledge` and import it into the Postgres-backed server
 (conversation history does not move this way).
 
-Several oru servers can share one Postgres: background runs are claimed
+Several OruAI servers can share one Postgres: background runs are claimed
 with `SKIP LOCKED`, so each runs once. Write transactions take one advisory
 lock, which keeps writes simple and correct but serializes them.

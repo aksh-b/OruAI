@@ -54,8 +54,8 @@ const ja: Record<string, string> = {
   'These apply to this browser only.': 'このブラウザだけに適用されます。',
   'Hear about approvals, failed runs and alerts by email, Slack or in this browser.':
     '承認、失敗した実行、アラートをメール、Slack、またはこのブラウザで受け取ります。',
-  'Things worth doing, from how you use oru and from assistants that watch your data on a schedule.':
-    'oru の使い方や、データを定期的に見ているアシスタントからの、やっておくとよいこと。',
+  'Things worth doing, from how you use OruAI and from assistants that watch your data on a schedule.':
+    'OruAI の使い方や、データを定期的に見ているアシスタントからの、やっておくとよいこと。',
   'Used for new chats': '新しいチャットで使うモデル',
   'Cloud AI': 'クラウドの AI',
   'On this computer': 'このコンピューター',

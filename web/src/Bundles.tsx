@@ -51,7 +51,7 @@ export function BundleMenu({ selected, onImported }: { selected?: string; onImpo
 
   async function exportBundle(agents?: string[]) {
     try {
-      const name = agents?.[0] ?? 'oru';
+      const name = agents?.[0] ?? 'oruai';
       const blob = await api.exportBundle(agents ? { agents, name } : { all: true, name: 'All assistants' });
       download(blob, `${name}.gaibundle`);
     } catch (e) {
@@ -128,7 +128,7 @@ export function BundleMenu({ selected, onImported }: { selected?: string; onImpo
           <DialogHeader>
             <DialogTitle>{done ? `Imported ${report?.manifest.name}` : `Import ${report?.manifest.name}?`}</DialogTitle>
             <DialogDescription>
-              {report?.manifest.description ?? `Made with oru ${report?.manifest.gai_version}.`}
+              {report?.manifest.description ?? `Made with OruAI ${report?.manifest.gai_version}.`}
             </DialogDescription>
           </DialogHeader>
           {report && !done && (
