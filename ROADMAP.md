@@ -1,7 +1,7 @@
-# gai roadmap: phases 13–21
+# oruai roadmap: phases 13–21
 
 Phases 1–12 are built (see [STATUS.md](STATUS.md)). These phases cover the
-62 features from the GenAI feature list that gai has only partly (37) or
+62 features from the GenAI feature list that oruai has only partly (37) or
 not at all (25). Numbers in brackets are that list's numbers. The phases
 are ordered so each builds on the ones before: quality and safety first,
 because they make everything after them measurable and safe to open up;
@@ -16,7 +16,7 @@ as links in chat.
 - **Feedback and ratings** [74]: thumbs up/down and comments on any reply, stored per run and step, shown in run history.
 - **Regenerate** [10]: one click in chat, built on fork-from-step.
 - **Evaluation framework** [62]: eval sets (inputs, expected output or rubric), scorers (exact, regex, JSON schema, LLM judge), runs over agent versions and models.
-- **Regression testing** [89]: `gai eval run` in CI; fail when a new agent version scores below the labelled one.
+- **Regression testing** [89]: `oruai eval run` in CI; fail when a new agent version scores below the labelled one.
 - **Model benchmarking** [59]: the same eval set across models, with quality, cost and latency side by side.
 - **Grounding checks** [17, 63]: answers from knowledge must cite their sources (links in chat); a judge flags claims not supported by the retrieved text.
 
@@ -104,7 +104,7 @@ Built: voice conversations in the chat and over `/v1/voice` (sentence-by-
 sentence speech, barge-in, realtime speech-to-speech relay with tools);
 speakers, timestamps, language and sentiment for recordings; meeting notes
 with decisions and action items and templates; video summaries from frames
-and speech; `gai notes`. Not checked: a real model and a live realtime
+and speech; `oruai notes`. Not checked: a real model and a live realtime
 session end to end.
 
 - **Real-time voice** [35, 39]: streaming speech in and out over WebRTC or WebSocket, with barge-in, through providers' realtime APIs.

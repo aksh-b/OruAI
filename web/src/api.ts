@@ -520,8 +520,8 @@ export class ApiError extends Error {
   }
 }
 
-const KEY_STORAGE = 'gai.apiKey';
-const ORG_STORAGE = 'gai.org';
+const KEY_STORAGE = 'oruai.apiKey';
+const ORG_STORAGE = 'oruai.org';
 
 /** The organization a signed-in user works in (a key has its own). */
 export function getOrg(): string | null {
@@ -566,13 +566,13 @@ function headers(json: boolean): HeadersInit {
   if (key) h.authorization = `Bearer ${key}`;
   // A key belongs to one organization; a sign-in picks one.
   const org = getOrg();
-  if (!key && org) h['x-gai-org'] = org;
+  if (!key && org) h['x-oruai-org'] = org;
   return h;
 }
 
 /** Tell the app the server wants a (different) key. */
 function unauthorized(res: Response) {
-  if (res.status === 401) window.dispatchEvent(new CustomEvent('gai:unauthorized'));
+  if (res.status === 401) window.dispatchEvent(new CustomEvent('oruai:unauthorized'));
 }
 
 async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
@@ -886,7 +886,7 @@ export const api = {
     const url = URL.createObjectURL(await res.blob());
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'gai-training.jsonl';
+    a.download = 'oruai-training.jsonl';
     a.click();
     URL.revokeObjectURL(url);
   },
@@ -1038,7 +1038,7 @@ export const api = {
   deleteEvalRun: (id: string) => request<{ ok: boolean }>('DELETE', `/v1/eval-runs/${id}`),
   compareEvals: (baseline: string, candidate: string) =>
     get<EvalCompare>(`/v1/eval-runs/compare?baseline=${baseline}&candidate=${candidate}`),
-  /** A .gaibundle (zip) of the chosen items and what they use. */
+  /** A .oruaibundle (zip) of the chosen items and what they use. */
   exportBundle: async (opts: Partial<BundleExport>): Promise<Blob> => {
     const res = await fetch('/v1/bundles/export', { method: 'POST', headers: headers(true), body: JSON.stringify(opts) });
     unauthorized(res);
@@ -1149,7 +1149,7 @@ export function voiceSocket(): WebSocket {
   const org = getOrg();
   const key = getApiKey();
   if (org && !key) url.searchParams.set('org', org);
-  return new WebSocket(url, key ? ['gai', `bearer.${key}`] : ['gai']);
+  return new WebSocket(url, key ? ['oruai', `bearer.${key}`] : ['oruai']);
 }
 
 /**
@@ -1164,7 +1164,7 @@ export function appClient(name: string, appKey: string | null, org: string | nul
     const key = appKey ?? getApiKey();
     if (key) h.authorization = `Bearer ${key}`;
     const o = org ?? (key ? null : getOrg());
-    if (o) h['x-gai-org'] = o;
+    if (o) h['x-oruai-org'] = o;
     const res = await fetch(base + path, { method, headers: h, body: body === undefined ? undefined : JSON.stringify(body) });
     if (!res.ok) {
       let message = `${res.status} ${res.statusText}`;

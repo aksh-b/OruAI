@@ -12,4 +12,5 @@ web/tsconfig.tsbuildinfo
 .admin-key
 NUL
 # This machine's config (model servers, keys); the image reads its own.
+oruai.toml
 gai.toml

@@ -11,7 +11,7 @@ Confluence or Notion.
 
 Images (PNG, JPEG, TIFF, WebP and others) and PDFs without a text layer
 are read by OCR when they are added, from uploads, folders, sources and
-`gai ingest` alike:
+`oruai ingest` alike:
 
 ```toml
 [knowledge.ocr]
@@ -65,8 +65,8 @@ connections: asking who leads the company Globex supplies finds the
 passage about Acme's CEO, though it never names Globex.
 
 ```bash
-gai collections graph contracts                 # read every passage into the graph
-gai collections search contracts "who runs Acme" --mode graph
+oruai collections graph contracts                 # read every passage into the graph
+oruai collections search contracts "who runs Acme" --mode graph
 ```
 
 (or `POST /v1/collections/{name}/graph?wait=true`, or **Build the graph**
@@ -93,17 +93,17 @@ are nearest". Ingesting, replacing and deleting documents keep it in sync.
 backend = "qdrant"               # builtin (default) | qdrant | pgvector
 url = "http://localhost:6333"
 # api_key_env = "QDRANT_API_KEY"
-# prefix = "gai_"                # Qdrant collection names: gai_<collection>
+# prefix = "oruai_"                # Qdrant collection names: oruai_<collection>
 ```
 
 `pgvector` uses the database when it is Postgres, or `url =
-"postgres://…"` for another one. It keeps one table (`gai_vectors`) with an
+"postgres://…"` for another one. It keeps one table (`oruai_vectors`) with an
 HNSW index per embedding size.
 
 Collections that already have documents need one reindex after switching:
 
 ```bash
-gai collections reindex handbook
+oruai collections reindex handbook
 ```
 
 (or `POST /v1/collections/{name}/reindex`). If the index can't be reached,
@@ -173,9 +173,9 @@ the source removed from the collection. Each chunk's metadata keeps the
 ```
 
 ```bash
-gai sources save sources.yaml
-gai sources sync handbook        # 3 added, 0 updated, 0 removed, 0 unchanged, 0 failed
-gai sources list
+oruai sources save sources.yaml
+oruai sources sync handbook        # 3 added, 0 updated, 0 removed, 0 unchanged, 0 failed
+oruai sources list
 ```
 
 Over HTTP: `POST /v1/sources` (the spec as JSON, or `{"yaml": "..."}`),
@@ -183,7 +183,7 @@ Over HTTP: `POST /v1/sources` (the spec as JSON, or `{"yaml": "..."}`),
 /v1/sources/{name}/sync` (in the background, or `?wait=true` for the
 counts). Changing sources needs an `admin` key.
 
-While `gai serve` runs, sources with `every_minutes` sync on their own.
+While `oruai serve` runs, sources with `every_minutes` sync on their own.
 An item that fails (a page that 404s, a file that can't be read) is
 counted and retried on the next sync; the rest still go in. Deleting a
 source leaves its documents in the collection.

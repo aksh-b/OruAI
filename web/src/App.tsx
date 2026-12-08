@@ -256,7 +256,7 @@ function Dashboard({ route }: { route: Route }) {
           status = await api.setupStatus();
         }
         if (status.needs_key) {
-          window.dispatchEvent(new CustomEvent('gai:unauthorized'));
+          window.dispatchEvent(new CustomEvent('oruai:unauthorized'));
         } else if (!status.has_chat_model && !welcomeDone() && (raw === 'chat' || raw === 'playground')) {
           navigate('/welcome');
         }

@@ -1,8 +1,8 @@
-"""Check knowledge search quality on a local gai server: ingest a file into a
+"""Check knowledge search quality on a local oruai server: ingest a file into a
 fresh collection, then ask questions worded differently from the text and
 report where the passage that answers each one ranks.
 
-    GAI_URL=http://127.0.0.1:8485 python scripts/try-search.py STATUS.md
+    ORUAI_URL=http://127.0.0.1:8485 python scripts/try-search.py STATUS.md
 """
 
 import json
@@ -14,16 +14,16 @@ import urllib.request
 # Model output has arrows and quotes the Windows console code page lacks.
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-BASE = os.environ.get("GAI_URL", "http://127.0.0.1:8485")
-KEY = os.environ.get("GAI_KEY", "")
+BASE = os.environ.get("ORUAI_URL", "http://127.0.0.1:8485")
+KEY = os.environ.get("ORUAI_KEY", "")
 
 # (question, words that appear only in the passage that answers it)
 CASES = [
     ("how do I stop two copies of the server from running the same scheduled job twice", ["advance_trigger"]),
     ("where are pictures and sound files kept", ["Blobs live in table"]),
-    ("what happens when a webhook arrives without the right secret", ["X-Gai-Token"]),
+    ("what happens when a webhook arrives without the right secret", ["X-Oruai-Token"]),
     ("can I go back to an older version of an agent", ["Rollback"]),
-    ("how does gai decide which model answers a request", ["router/<name>"]),
+    ("how does oruai decide which model answers a request", ["router/<name>"]),
 ]
 
 

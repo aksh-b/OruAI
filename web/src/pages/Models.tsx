@@ -83,7 +83,7 @@ export function Models({ embedded = false }: { embedded?: boolean } = {}) {
     <>
       <p className="text-sm text-muted-foreground">
         Any model a provider serves works as <code>provider/model</code>, listed here or not. More providers can be added in{' '}
-        <code>gai.toml</code>.
+        <code>oruai.toml</code>.
       </p>
       <ErrorNote error={providers.error ?? models.error} />
       <Card>

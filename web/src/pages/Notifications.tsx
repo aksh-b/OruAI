@@ -199,7 +199,7 @@ function RuleCard({ rule, onSaved, onDelete }: { rule: NotificationRule; onSaved
           <TextField
             label="Email"
             placeholder="ops@example.com"
-            description="Needs [notify] smtp_url in gai.toml."
+            description="Needs [notify] smtp_url in oruai.toml."
             value={(r.email ?? []).join(', ')}
             onChange={(e) => set({ email: list(e.target.value) })}
           />

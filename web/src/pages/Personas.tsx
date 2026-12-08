@@ -31,7 +31,7 @@ import { VersionHistory } from '../Versions';
 const BLANK: PersonaSpec = { name: '' };
 
 /** A drafted persona handed to the new-persona editor. */
-const DRAFT_KEY = 'gai.personaDraft';
+const DRAFT_KEY = 'oruai.personaDraft';
 
 function stashDraft(spec: PersonaSpec) {
   try {
@@ -347,7 +347,7 @@ function DefaultPersona({ personas }: { personas: string[] }) {
           value={d?.placement ?? 'prepend'}
           onValueChange={(v) => choose(d?.persona ?? null, v as Placement)}
         />
-        {d?.source === 'config' && d.persona && <FieldDescription>Set in gai.toml. Choosing here overrides it.</FieldDescription>}
+        {d?.source === 'config' && d.persona && <FieldDescription>Set in oruai.toml. Choosing here overrides it.</FieldDescription>}
       </CardContent>
     </Card>
   );

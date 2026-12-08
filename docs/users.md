@@ -35,9 +35,9 @@ allowed_domains = ["example.com"]   # only these emails sign in (leave out: any)
 
 [server.sso.oidc]
 issuer = "https://accounts.example.com"
-client_id = "gai"
-client_secret_env = "GAI_OIDC_CLIENT_SECRET"   # leave out for a public client (PKCE alone)
-redirect_url = "https://gai.example.com/v1/auth/callback"
+client_id = "oruai"
+client_secret_env = "ORUAI_OIDC_CLIENT_SECRET"   # leave out for a public client (PKCE alone)
+redirect_url = "https://oruai.example.com/v1/auth/callback"
 # label = "Sign in with Okta"
 ```
 
@@ -49,7 +49,7 @@ expiry and nonce, and refuses unverified emails. A sign-in lasts a week
 (`session_hours`) in an HttpOnly cookie; signing out ends it.
 
 People are created at their first sign-in. Someone you added by email
-(`gai members set ada@example.com --role builder`, or **Settings › People
+(`oruai members set ada@example.com --role builder`, or **Settings › People
 & teams**) gets that role then.
 
 ### A proxy that signs people in (SAML and the like)
@@ -73,21 +73,21 @@ main database. Admins of the default organization are the server's admins:
 they create others.
 
 ```bash
-gai orgs create acme --name "Acme" --owner ana@acme.example
-gai orgs list
+oruai orgs create acme --name "Acme" --owner ana@acme.example
+oruai orgs list
 ```
 
 (or `POST /v1/orgs`, or **Settings › People & teams** as a server admin).
 
 Each other organization gets a database of its own: a SQLite file in
 `<data_dir>/orgs/<slug>/`, or a Postgres schema `org_<slug>` in the same
-database. Its files, workspaces and vector index (`gai_<slug>_` collections
-in Qdrant, `gai_vectors_<slug>` in pgvector) are its own too. People pick
+database. Its files, workspaces and vector index (`oruai_<slug>_` collections
+in Qdrant, `oruai_vectors_<slug>` in pgvector) are its own too. People pick
 the organization they work in at the top of the dashboard; scripts send
-`X-Gai-Org: acme` with a sign-in, while a key always acts in its own
+`X-Oruai-Org: acme` with a sign-in, while a key always acts in its own
 organization.
 
-Organizations share the server's models and gai.toml settings, so they are
+Organizations share the server's models and oruai.toml settings, so they are
 **confined** to keep them from reaching the server itself:
 
 - no `shell` tool (it runs as the server's user);
@@ -95,20 +95,20 @@ Organizations share the server's models and gai.toml settings, so they are
   and MCP servers;
 - MCP servers over HTTP only, without `${VAR}` (that would read the
   server's environment), and none of the MCP servers or A2A agents from
-  gai.toml;
+  oruai.toml;
 - folder sources and file triggers only inside `<data_dir>/orgs/<slug>/files`;
 - source tokens (`token_env`, `email_env`) from the organization's own
   **secrets** instead of the server's environment.
 
 ```bash
-curl -X PUT https://gai.example.com/v1/secrets/GITHUB_TOKEN \
+curl -X PUT https://oruai.example.com/v1/secrets/GITHUB_TOKEN \
   -H "Authorization: Bearer $ACME_ADMIN_KEY" -d '{"value": "ghp_..."}'
 ```
 
 The `/mcp` endpoint (OruAI as an MCP server) and A2A agent cards serve the
 default organization.
 
-Deleting an organization (`gai orgs delete acme`) removes its people,
+Deleting an organization (`oruai orgs delete acme`) removes its people,
 teams and keys and stops serving it. Its data stays on disk for you to
 archive or remove.
 
@@ -118,7 +118,7 @@ Owners brand their organization: product name, logo and accent colour,
 shown in the dashboard. Server admins set its limits:
 
 ```bash
-curl -X PATCH https://gai.example.com/v1/orgs/acme -H "Authorization: Bearer $ADMIN_KEY" \
+curl -X PATCH https://oruai.example.com/v1/orgs/acme -H "Authorization: Bearer $ADMIN_KEY" \
   -d '{"settings": {"limits": {"budget_usd_per_month": 200, "requests_per_minute": 300},
                     "branding": {"product_name": "Acme Assist", "accent": "#d6336c"}}}'
 ```
@@ -129,15 +129,15 @@ Once an organization has spent its monthly budget, new runs are refused
 ## Teams
 
 ```bash
-gai teams create support --org acme
-gai teams add support sam@acme.example --org acme
+oruai teams create support --org acme
+oruai teams add support sam@acme.example --org acme
 ```
 
 Give a resource to a team with `PUT /v1/owners/<kind>/<name>` and
 `{"team": "support"}` (kinds: agent, workflow, persona, skill, trigger,
 source, eval, collection). From then on, only admins and the team's
 builders change it; everyone can still see and use it. A **team key**
-(`gai keys create --name ci --scope build --team support --org acme`)
+(`oruai keys create --name ci --scope build --team support --org acme`)
 changes only what its team owns, or what no team owns.
 
 ## Knowledge only some may find

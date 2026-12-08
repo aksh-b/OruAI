@@ -6,7 +6,7 @@ action items, the mood, or a summary in chapters.
 
 ## Models
 
-All of this uses the `[media]` models in `gai.toml` (or an agent's own
+All of this uses the `[media]` models in `oruai.toml` (or an agent's own
 `media`), and the default model (or the agent's) to write:
 
 ```toml
@@ -47,7 +47,7 @@ when you start talking. Its tools that need no approval run in OruAI.
 ### The WebSocket
 
 `GET /v1/voice` upgrades to a WebSocket (browsers pass their API key as the
-subprotocol `bearer.<key>`, next to `gai`). JSON messages, plus audio as
+subprotocol `bearer.<key>`, next to `oruai`). JSON messages, plus audio as
 binary frames:
 
 | Client sends | |
@@ -96,9 +96,9 @@ Markdown.
 From the command line:
 
 ```bash
-gai notes standup.m4a --template standup --context "Ana, Ben, Chen"
-gai notes demo.mp4 --out demo.md
-gai transcribe call.mp3 --speakers
+oruai notes standup.m4a --template standup --context "Ana, Ben, Chen"
+oruai notes demo.mp4 --out demo.md
+oruai transcribe call.mp3 --speakers
 ```
 
 Agents get the same with the tools `meeting_notes`, `analyze_audio` and

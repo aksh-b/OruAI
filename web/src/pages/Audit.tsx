@@ -26,7 +26,7 @@ export function Audit() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'gai-audit.csv';
+      a.download = 'oruai-audit.csv';
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch (e) {
@@ -155,7 +155,7 @@ export function Audit() {
           <CardHeader>
             <CardTitle>Retention</CardTitle>
             <CardDescription>
-              Assistants with “Keep conversations for” set (or <code>retention_days</code> in gai.toml) have older conversations deleted every hour.
+              Assistants with “Keep conversations for” set (or <code>retention_days</code> in oruai.toml) have older conversations deleted every hour.
             </CardDescription>
           </CardHeader>
           <CardFooter>

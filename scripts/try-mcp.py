@@ -1,7 +1,7 @@
-"""Call a gai server's MCP endpoint the way an MCP client does: initialize,
+"""Call an oruai server's MCP endpoint the way an MCP client does: initialize,
 list tools, and call one.
 
-    GAI_URL=http://127.0.0.1:8485 GAI_KEY= python scripts/try-mcp.py agent_companion '{"task": "hi"}'
+    ORUAI_URL=http://127.0.0.1:8485 ORUAI_KEY= python scripts/try-mcp.py agent_companion '{"task": "hi"}'
 """
 
 import json
@@ -14,10 +14,10 @@ import urllib.request
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-KEY = os.environ.get("GAI_KEY")
+KEY = os.environ.get("ORUAI_KEY")
 if KEY is None:
     KEY = open(os.path.join(HERE, "..", ".admin-key")).read().strip()
-URL = os.environ.get("GAI_URL", "http://127.0.0.1:8484") + "/mcp"
+URL = os.environ.get("ORUAI_URL", "http://127.0.0.1:8484") + "/mcp"
 session = None
 
 

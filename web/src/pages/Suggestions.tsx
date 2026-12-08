@@ -63,7 +63,7 @@ export function SuggestionsPage() {
           <CardHeader>
             <CardTitle>{s.title}</CardTitle>
             <CardDescription className="flex flex-wrap items-center gap-2">
-              <Badge variant="secondary">{s.source === 'gai' ? 'From your usage' : `From ${s.source}`}</Badge>
+              <Badge variant="secondary">{s.source === 'oruai' || s.source === 'gai' ? 'From your usage' : `From ${s.source}`}</Badge>
               {ago(s.created_at)}
               {s.run_id && <a href={`#/runs/${s.run_id}`}>See how it found this</a>}
             </CardDescription>

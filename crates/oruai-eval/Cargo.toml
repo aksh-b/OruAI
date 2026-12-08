@@ -1,0 +1,27 @@
+[package]
+name = "oruai-eval"
+description = "Evaluations for oruai agents: eval sets, scorers (rules and an LLM judge), runs, comparisons and regression gates."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+oruai-agent.workspace = true
+oruai-core.workspace = true
+oruai-llm.workspace = true
+minijinja.workspace = true
+oruai-store.workspace = true
+futures.workspace = true
+regex.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_yaml.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+oruai-memory.workspace = true
+oruai-tools.workspace = true
+tempfile.workspace = true

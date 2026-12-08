@@ -40,7 +40,7 @@ type Item =
   | { kind: 'failed'; id: string; run: Run }
   | { kind: 'disliked'; id: string; f: Feedback };
 
-const SEEN_KEY = 'gai.inboxSeen';
+const SEEN_KEY = 'oruai.inboxSeen';
 
 /** Updates you marked as seen in this browser (a convenience, not shared). */
 function useSeen(): [Set<string>, (id: string) => void] {

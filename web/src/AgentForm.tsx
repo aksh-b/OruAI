@@ -408,7 +408,7 @@ export function AgentForm({ spec, onChange, isNew }: { spec: Spec; onChange: (s:
 
       <Section
         title="Safety"
-        hint="Applies on top of the server's settings. Leave a field on “Server default” to keep what gai.toml says."
+        hint="Applies on top of the server's settings. Leave a field on “Server default” to keep what oruai.toml says."
       >
         <SelectField
           label="Personal data"

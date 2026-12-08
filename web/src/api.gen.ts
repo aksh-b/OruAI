@@ -374,7 +374,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Where the identity provider sends the browser back; sets the gai_session cookie */
+        /** Where the identity provider sends the browser back; sets the oruai_session cookie */
         get: operations["get_v1_auth_callback"];
         put?: never;
         post?: never;
@@ -497,7 +497,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Write a .gaibundle (zip) with the chosen agents, workflows, personas, skills, MCP servers and knowledge, plus what they use */
+        /** Write a .oruaibundle (zip) with the chosen agents, workflows, personas, skills, MCP servers and knowledge, plus what they use */
         post: operations["post_v1_bundles_export"];
         delete?: never;
         options?: never;
@@ -514,7 +514,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Import a .gaibundle (the request body). Existing items get a new version unless skip_existing */
+        /** Import a .oruaibundle (the request body). Existing items get a new version unless skip_existing */
         post: operations["post_v1_bundles_import"];
         delete?: never;
         options?: never;
@@ -531,7 +531,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Read a .gaibundle (the request body) without importing it: its contents and what this server is missing */
+        /** Read a .oruaibundle (the request body) without importing it: its contents and what this server is missing */
         post: operations["post_v1_bundles_inspect"];
         delete?: never;
         options?: never;
@@ -1226,7 +1226,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Other registries (gai servers) to browse and install from */
+        /** Other registries (oruai servers) to browse and install from */
         get: operations["get_v1_marketplace_registries"];
         /** Replace the list of registries; one sent without a token keeps its saved token */
         put: operations["put_v1_marketplace_registries"];
@@ -2030,7 +2030,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Delete conversations older than each agent's safety.retention_days now (gai serve also does this hourly) */
+        /** Delete conversations older than each agent's safety.retention_days now (oruai serve also does this hourly) */
         post: operations["post_v1_retention_sweep"];
         delete?: never;
         options?: never;
@@ -2449,7 +2449,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Sync now: only new, changed and removed items. 202 in the background, or ?wait=true for the counts (gai serve also syncs sources with every_minutes) */
+        /** Sync now: only new, changed and removed items. 202 in the background, or ?wait=true for the counts (oruai serve also syncs sources with every_minutes) */
         post: operations["post_v1_sources__name__sync"];
         delete?: never;
         options?: never;
@@ -2760,7 +2760,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Receive a webhook (no API key: sign the body with the trigger's secret, X-Gai-Signature: sha256=<hex>, or send X-Gai-Token) */
+        /** Receive a webhook (no API key: sign the body with the trigger's secret, X-Oruai-Signature: sha256=<hex>, or send X-Oruai-Token) */
         post: operations["post_v1_webhooks__id_"];
         delete?: never;
         options?: never;
@@ -3439,7 +3439,7 @@ export interface components {
              */
             logo_url: string | null;
             /**
-             * @description Shown instead of "gai".
+             * @description Shown instead of "oruai".
              * @default null
              */
             product_name: string | null;
@@ -3535,7 +3535,7 @@ export interface components {
              *     search queries and before documents.
              */
             embed_prefixes?: components["schemas"]["EmbedPrefixes"] | null;
-            /** @description `provider/model`, the address used everywhere in gai. */
+            /** @description `provider/model`, the address used everywhere in OruAI. */
             id: string;
             key: components["schemas"]["KeyState"];
             /** @default chat */
@@ -3964,7 +3964,7 @@ export interface components {
             panels: components["schemas"]["Panel"][];
             /**
              * Format: uint32
-             * @description Refresh this often while `gai serve` runs (none: by hand).
+             * @description Refresh this often while `oruai serve` runs (none: by hand).
              */
             refresh_minutes?: number | null;
             title: string;
@@ -4043,7 +4043,7 @@ export interface components {
             webhook?: string | null;
             /**
              * @description Environment variable with a secret: the webhook is signed with it
-             *     (`X-Gai-Signature: sha256=<hex HMAC of the body>`).
+             *     (`X-Oruai-Signature: sha256=<hex HMAC of the body>`).
              */
             webhook_secret_env?: string | null;
         };
@@ -4854,8 +4854,8 @@ export interface components {
             description?: string | null;
             /** Format: uint32 */
             format: number;
-            /** @description The gai version that wrote the bundle. */
-            gai_version: string;
+            /** @description The OruAI version that wrote the bundle. */
+            oruai_version: string;
             name: string;
             /**
              * @default {
@@ -4905,7 +4905,7 @@ export interface components {
             /** @description Where the server was declared: `config` or `api`. */
             source: string;
             status: components["schemas"]["McpStatus"];
-            /** @description The gai names of the tools it provides. */
+            /** @description The OruAI names of the tools it provides. */
             tools: string[];
         };
         McpStatus: {
@@ -5496,7 +5496,7 @@ export interface components {
             persona: string | null;
             /** @default prepend */
             placement: components["schemas"]["Placement"];
-            /** @description `settings` (chosen in the dashboard) or `config` (gai.toml). */
+            /** @description `settings` (chosen in the dashboard) or `config` (oruai.toml). */
             source: string;
         };
         PersonaEntry: {
@@ -5741,7 +5741,7 @@ export interface components {
              */
             placement: components["schemas"]["Placement"];
             /**
-             * @description Forget the dashboard's choice and go back to gai.toml.
+             * @description Forget the dashboard's choice and go back to oruai.toml.
              * @default false
              */
             reset: boolean;
@@ -5855,7 +5855,7 @@ export interface components {
             usage: components["schemas"]["Usage"];
             video?: components["schemas"]["VideoSummary"] | null;
         };
-        /** @description Another registry: a gai server whose listings this one can install. */
+        /** @description Another registry: an OruAI server whose listings this one can install. */
         Registry: {
             /** @description Letters, digits, `-` and `_`; not `local`. */
             name: string;
@@ -5866,7 +5866,7 @@ export interface components {
              * @default null
              */
             token: string | null;
-            /** @description The server's address, e.g. `https://gai.example.com`. */
+            /** @description The server's address, e.g. `https://oruai.example.com`. */
             url: string;
         };
         RegistryView: {
@@ -6136,7 +6136,7 @@ export interface components {
             /**
              * Format: uint32
              * @description Delete this agent's conversations (and their runs) after this many
-             *     days. Applied by `gai serve` once an hour.
+             *     days. Applied by `oruai serve` once an hour.
              */
             retention_days?: number | null;
         };
@@ -6293,7 +6293,7 @@ export interface components {
         Settings: {
             /**
              * @description The model used when an agent names none. `null` goes back to the
-             *     one in gai.toml.
+             *     one in OruAI.toml.
              */
             default_model?: string | null;
         };
@@ -6390,7 +6390,7 @@ export interface components {
             collection: string;
             /**
              * Format: uint32
-             * @description Sync this often while `gai serve` runs; none for by hand only.
+             * @description Sync this often while `oruai serve` runs; none for by hand only.
              */
             every_minutes?: number | null;
             /**
@@ -6907,7 +6907,7 @@ export interface components {
             target: components["schemas"]["Target"];
         } & ({
             /**
-             * @description What to do about a time missed while gai was not running.
+             * @description What to do about a time missed while oruai was not running.
              * @default once
              */
             catch_up: components["schemas"]["CatchUp"];

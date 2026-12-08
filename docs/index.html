@@ -240,7 +240,7 @@
       </div>
       <div class="card">
         <h3><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></svg></span>Rust SDK &amp; bundles</h3>
-        <p>Embed the whole platform with a builder and <code>#[gai::tool]</code>, and move agents between servers as <code>.gaibundle</code> files with no secrets inside.</p>
+        <p>Embed the whole platform with a builder and <code>#[oruai::tool]</code>, and move agents between servers as <code>.oruaibundle</code> files with no secrets inside.</p>
       </div>
       <div class="card">
         <h3><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>Memory &amp; RAG</h3>
@@ -342,7 +342,7 @@
   <div class="wrap">
     <div class="eyebrow">Providers</div>
     <h2>Bring any model</h2>
-    <p class="sub">Presets are built in; set the provider's API key and use <code>provider/model</code>. Anything OpenAI-compatible can be declared in <code>gai.toml</code>.</p>
+    <p class="sub">Presets are built in; set the provider's API key and use <code>provider/model</code>. Anything OpenAI-compatible can be declared in <code>oruai.toml</code>.</p>
     <div class="providers">
       <span>anthropic</span><span>openai</span><span>gemini</span><span>groq</span><span>openrouter</span><span>deepseek</span><span>mistral</span><span>together</span><span>fireworks</span><span>xai</span><span>elevenlabs</span><span>ollama</span><span>lmstudio</span><span>vllm</span>
     </div>
@@ -353,7 +353,7 @@
   <div class="wrap">
     <div class="eyebrow">Get started</div>
     <h2>Running in a minute</h2>
-    <p class="sub">Requires Rust 1.91+. Everything works offline with the built-in <code>mock/echo</code> model, so you can try it before adding a key. The command-line tool keeps its original name, <code>gai</code>.</p>
+    <p class="sub">Requires Rust 1.91+. Everything works offline with the built-in <code>mock/echo</code> model, so you can try it before adding a key.</p>
 
     <div class="steps">
       <div class="step">
@@ -361,14 +361,14 @@
         <div>
           <h3>Build</h3>
           <div class="code-card"><pre><span class="p">$ </span>git clone https://github.com/aksh-b/gai.git
-<span class="p">$ </span>cd gai &amp;&amp; cargo build -p gai-cli</pre></div>
+<span class="p">$ </span>cd oruai &amp;&amp; cargo build -p oruai-cli</pre></div>
         </div>
       </div>
       <div class="step">
         <div class="step-n">2</div>
         <div>
           <h3>Try it offline</h3>
-          <div class="code-card"><pre><span class="p">$ </span>cargo run -p gai-cli -- workflow run examples/workflows/hello.yaml</pre></div>
+          <div class="code-card"><pre><span class="p">$ </span>cargo run -p oruai-cli -- workflow run examples/workflows/hello.yaml</pre></div>
         </div>
       </div>
       <div class="step">
@@ -376,19 +376,19 @@
         <div>
           <h3>Add a model and chat</h3>
           <div class="code-card"><pre><span class="p">$ </span>export ANTHROPIC_API_KEY=...
-<span class="p">$ </span>cargo run -p gai-cli -- chat -m anthropic/claude-sonnet-5-5</pre></div>
+<span class="p">$ </span>cargo run -p oruai-cli -- chat -m anthropic/claude-sonnet-5-5</pre></div>
         </div>
       </div>
       <div class="step">
         <div class="step-n">4</div>
         <div>
           <h3>Serve the API and dashboard</h3>
-          <div class="code-card"><pre><span class="p">$ </span>cargo run -p gai-cli -- serve
+          <div class="code-card"><pre><span class="p">$ </span>cargo run -p oruai-cli -- serve
 <span class="c">  → http://localhost:8484  ·  API docs at /docs</span></pre></div>
         </div>
       </div>
     </div>
-    <p class="sub" style="margin-top:28px">Or as one container: <code>docker build -t gai .</code> then <code>docker run -p 127.0.0.1:8484:8484 -v gai-data:/data gai serve --local</code>.</p>
+    <p class="sub" style="margin-top:28px">Or as one container: <code>docker build -t oruai .</code> then <code>docker run -p 127.0.0.1:8484:8484 -v oruai-data:/data oruai serve --local</code>.</p>
     <p style="margin-top:16px"><a href="https://github.com/aksh-b/gai#readme">Read the README</a> · <a href="https://github.com/aksh-b/gai/blob/main/docs/agents.md">Agents</a> · <a href="https://github.com/aksh-b/gai/blob/main/docs/tools.md">Tools</a> · <a href="https://github.com/aksh-b/gai/blob/main/docs/sdk.md">Rust SDK</a> · <a href="https://github.com/aksh-b/gai/blob/main/docs/deploy.md">Deploying</a></p>
   </div>
 </section>

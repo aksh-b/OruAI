@@ -1,6 +1,6 @@
 # A research brief: research, outline, a human check, then sections written
 # in parallel and stitched together. Needs a tool-capable model; run with
-#   gai workflow run examples/workflows/research-brief.yaml -i topic="solid-state batteries"
+#   oruai workflow run examples/workflows/research-brief.yaml -i topic="solid-state batteries"
 name: research-brief
 description: Research a topic and write a short brief, with a human check on the outline.
 inputs:

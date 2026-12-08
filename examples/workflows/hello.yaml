@@ -1,5 +1,5 @@
 # Runs with no API key (mock/echo): a tour of node types.
-#   gai workflow run examples/workflows/hello.yaml -i names='["ada", "alan"]'
+#   oruai workflow run examples/workflows/hello.yaml -i names='["ada", "alan"]'
 name: hello
 description: Greets everyone in parallel, does some arithmetic, and skips a branch.
 inputs:

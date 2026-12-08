@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from 'react';
 
-const DEV_KEY = 'gai.devMode';
-const THEME_KEY = 'gai.theme';
-const EVENT = 'gai:prefs';
+const DEV_KEY = 'oruai.devMode';
+const THEME_KEY = 'oruai.theme';
+const EVENT = 'oruai:prefs';
 
 function read(key: string): string | null {
   try {

@@ -1,0 +1,21 @@
+[package]
+name = "oruai-skills"
+description = "Agent Skills for oruai: SKILL.md folders and uploaded skills, offered to agents by progressive disclosure."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+oruai-core.workspace = true
+oruai-store.workspace = true
+oruai-tools.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_yaml.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

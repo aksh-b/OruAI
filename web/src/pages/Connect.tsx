@@ -22,7 +22,7 @@ export function Connect() {
           <CardDescription>
             Stored agents become <code>agent_&lt;name&gt;</code> tools, workflows become <code>workflow_&lt;name&gt;</code>, and knowledge
             collections are resources (plus a <code>search_knowledge</code> tool). Choose what is offered under <code>[server.mcp]</code> in
-            gai.toml.
+            oruai.toml.
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-3">
@@ -33,10 +33,10 @@ export function Connect() {
           />
           <Snippet
             title="Any client that runs a command (stdio)"
-            code={JSON.stringify({ mcpServers: { gai: { command: 'gai', args: ['mcp', 'serve'] } } }, null, 2)}
+            code={JSON.stringify({ mcpServers: { oruai: { command: 'oruai', args: ['mcp', 'serve'] } } }, null, 2)}
           />
           <p className="text-sm text-muted-foreground">
-            On this machine OruAI runs in a container, so the command is <code>scripts/gai.sh mcp serve</code> from the repo folder. Calls that
+            On this machine OruAI runs in a container, so the command is <code>scripts/oruai.sh mcp serve</code> from the repo folder. Calls that
             need a tool approval wait in the Approvals inbox.
           </p>
         </CardContent>
@@ -65,7 +65,7 @@ export function Connect() {
           />
           <Snippet
             title="Calling remote A2A agents from OruAI"
-            code={`# gai.toml: each becomes a tool a2a__<name>
+            code={`# oruai.toml: each becomes a tool a2a__<name>
 [a2a_agents.travel]
 url = "https://agents.example.com/.well-known/agent-card.json"
 headers = { Authorization = "Bearer \${TRAVEL_TOKEN}" }

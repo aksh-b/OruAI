@@ -17,7 +17,7 @@ import { Models } from './Models';
 
 const SOURCE: Record<string, string> = {
   settings: 'Chosen here.',
-  config: 'Set in gai.toml (or GAI_DEFAULT_MODEL). Choosing one here overrides it.',
+  config: 'Set in oruai.toml (or ORUAI_DEFAULT_MODEL). Choosing one here overrides it.',
   detected: 'Picked automatically because its key is set.',
 };
 
@@ -38,7 +38,7 @@ export function ModelsSettings() {
   async function setDefault(model: string | null, quiet = false) {
     try {
       await api.setDefaultModel(model);
-      if (!quiet) toast.success(model ? `Chats now use ${modelLabel(model)}` : 'Back to the model in gai.toml');
+      if (!quiet) toast.success(model ? `Chats now use ${modelLabel(model)}` : 'Back to the model in oruai.toml');
       setVersion((v) => v + 1);
     } catch (e) {
       toast.error((e as Error).message);
@@ -62,7 +62,7 @@ export function ModelsSettings() {
           {status?.default_model_source === 'settings' && (
             <CardAction>
               <Button variant="ghost" size="sm" onClick={() => setDefault(null)}>
-                Use gai.toml's choice
+                Use oruai.toml's choice
               </Button>
             </CardAction>
           )}

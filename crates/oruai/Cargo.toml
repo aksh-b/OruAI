@@ -1,0 +1,57 @@
+[package]
+name = "oruai"
+description = "oruai: an agentic AI platform. The SDK facade: config loading and the entry point to every oruai subsystem."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = ["sandbox", "browser", "postgres"]
+# The container backend of the code sandbox (Docker/Podman via bollard).
+sandbox = ["oruai-sandbox/container"]
+# The browser tools (headless Chrome via chromiumoxide). They are offered
+# only when a Chrome or Chromium is installed.
+browser = ["oruai-browser/chrome"]
+# Postgres as the database (`database = "postgres://…"`).
+postgres = ["oruai-store/postgres"]
+
+[dependencies]
+async-trait.workspace = true
+oruai-agent.workspace = true
+oruai-browser.workspace = true
+oruai-data.workspace = true
+oruai-eval.workspace = true
+oruai-macros.workspace = true
+oruai-core.workspace = true
+oruai-llm.workspace = true
+oruai-memory.workspace = true
+oruai-media.workspace = true
+oruai-orchestra.workspace = true
+oruai-triggers.workspace = true
+oruai-sandbox.workspace = true
+oruai-skills.workspace = true
+oruai-store.workspace = true
+oruai-tools.workspace = true
+chrono.workspace = true
+dirs.workspace = true
+figment.workspace = true
+futures.workspace = true
+eventsource-stream.workspace = true
+reqwest.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_yaml.workspace = true
+thiserror.workspace = true
+toml.workspace = true
+tokio.workspace = true
+secrecy.workspace = true
+sha2.workspace = true
+tracing.workspace = true
+zip.workspace = true
+
+[dev-dependencies]
+zip.workspace = true
+regex.workspace = true
+tempfile.workspace = true
+wiremock.workspace = true

@@ -22,8 +22,8 @@ export function KeyDialog() {
         .then(setAuth)
         .catch(() => {});
     };
-    window.addEventListener('gai:unauthorized', ask);
-    return () => window.removeEventListener('gai:unauthorized', ask);
+    window.addEventListener('oruai:unauthorized', ask);
+    return () => window.removeEventListener('oruai:unauthorized', ask);
   }, []);
 
   return (
@@ -56,12 +56,12 @@ export function KeyDialog() {
           )}
           <Disclosure summary="I run this server">
             <p className="text-sm text-muted-foreground">
-              Make a key on the server with <code>gai keys create --name me --scope admin</code> (in the repo:{' '}
-              <code>scripts/gai.sh keys create --name me --scope admin</code>). Opening the dashboard on the server's own computer, at{' '}
+              Make a key on the server with <code>oruai keys create --name me --scope admin</code> (in the repo:{' '}
+              <code>scripts/oruai.sh keys create --name me --scope admin</code>). Opening the dashboard on the server's own computer, at{' '}
               <code>http://localhost</code>, signs you in automatically.
             </p>
           </Disclosure>
-          <TextField label="Access key" placeholder="gai_…" value={value} onChange={(e) => setValue(e.target.value)} autoFocus />
+          <TextField label="Access key" placeholder="oruai_…" value={value} onChange={(e) => setValue(e.target.value)} autoFocus />
           <DialogFooter>
             {hadKey && (
               <Button
@@ -75,7 +75,7 @@ export function KeyDialog() {
                 Forget saved key
               </Button>
             )}
-            <Button type="submit" disabled={!value.trim().startsWith('gai_')}>
+            <Button type="submit" disabled={!value.trim().startsWith('oruai_')}>
               Continue
             </Button>
           </DialogFooter>

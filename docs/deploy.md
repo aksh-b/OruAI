@@ -6,12 +6,12 @@ container.
 ## Docker
 
 ```bash
-docker build -t gai .                       # add --build-arg BROWSER=1 for the browser tools
-docker run -d --name gai \
+docker build -t oruai .                       # add --build-arg BROWSER=1 for the browser tools
+docker run -d --name oruai \
   -p 127.0.0.1:8484:8484 \
-  -v gai-data:/data \
+  -v oruai-data:/data \
   -e ANTHROPIC_API_KEY \
-  gai serve --local
+  oruai serve --local
 ```
 
 The image is Debian slim with the dashboard built in. It runs as an
@@ -23,14 +23,14 @@ workspaces, files), and listens on `0.0.0.0:8484` inside the container.
   exists and the dashboard signs itself in. Leave it out when the port is
   public.
 - To use your own config, mount it and point at it:
-  `-v ./gai.toml:/etc/gai.toml:ro -e GAI_CONFIG=/etc/gai.toml`. Any value
-  can also be set with `GAI_*` variables.
+  `-v ./oruai.toml:/etc/oruai.toml:ro -e ORUAI_CONFIG=/etc/oruai.toml`. Any value
+  can also be set with `ORUAI_*` variables.
 - To reach Ollama on the host, use
-  `-e GAI_PROVIDERS__OLLAMA__BASE_URL=http://host.docker.internal:11434/v1`
+  `-e ORUAI_PROVIDERS__OLLAMA__BASE_URL=http://host.docker.internal:11434/v1`
   (on Linux, add `--add-host=host.docker.internal:host-gateway`).
 - The code sandbox starts containers of its own, so it needs the engine's
   socket: `-v /var/run/docker.sock:/var/run/docker.sock`, plus
-  `--group-add $(stat -c %g /var/run/docker.sock)` so the container's `gai` user may use
+  `--group-add $(stat -c %g /var/run/docker.sock)` so the container's `oruai` user may use
   it. Anyone who can make OruAI run code then reaches that engine; keep
   `shell` and `code_exec` behind approval, or set `[sandbox] backend = "off"`.
 
@@ -47,9 +47,9 @@ Create keys with the CLI on the server (or in the dashboard, Settings →
 API keys):
 
 ```bash
-gai keys create --name me --scope admin                  # prints the key once
-gai keys create --name ci --scope run --budget 20        # run + read, spend cap (USD)
-docker exec gai gai keys create --name me --scope admin  # in the container
+oruai keys create --name me --scope admin                  # prints the key once
+oruai keys create --name ci --scope run --budget 20        # run + read, spend cap (USD)
+docker exec oruai oruai keys create --name me --scope admin  # in the container
 ```
 
 Scopes: `read` (look), `run` (start runs, plus read) and `admin`
@@ -69,10 +69,10 @@ run with `auth = "off"` on a private network.
 
 ## Data and backups
 
-Everything lives in the data folder (`GAI_DATA_DIR`, by default
-`~/.local/share/gai` on Linux, `/data` in the image): `gai.db` (agents,
+Everything lives in the data folder (`ORUAI_DATA_DIR`, by default
+`~/.local/share/oruai` on Linux, `/data` in the image): `oruai.db` (agents,
 runs, memory, knowledge, files) and the per-session workspaces. Back up
-`gai.db` with `sqlite3 gai.db ".backup backup.db"` while OruAI runs, or copy
+`oruai.db` with `sqlite3 oruai.db ".backup backup.db"` while OruAI runs, or copy
 it while OruAI is stopped. To move agents rather than the whole database, use
 [bundles](bundles.md).
 
@@ -85,10 +85,10 @@ SQLite (one file) suits one server. For a shared or larger setup, keep
 everything in Postgres instead:
 
 ```toml
-database = "postgres://gai:secret@db.internal:5432/gai"
+database = "postgres://oruai:secret@db.internal:5432/oruai"
 ```
 
-or `GAI_DATABASE=postgres://...`. OruAI creates its tables on first start
+or `ORUAI_DATABASE=postgres://...`. OruAI creates its tables on first start
 (Postgres 13 or newer; 16+ recommended) and keeps them up to date. Every
 part of OruAI works the same on both: they pass one conformance suite. To
 move an existing SQLite setup, export a [bundle](bundles.md) with `--all

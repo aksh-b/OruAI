@@ -114,7 +114,7 @@ interface PendingFile {
   knowledge?: boolean;
 }
 
-const STEPS_KEY = 'gai.chatSteps';
+const STEPS_KEY = 'oruai.chatSteps';
 const ZERO: Usage = { input_tokens: 0, output_tokens: 0, cache_read_tokens: 0, cache_write_tokens: 0, reasoning_tokens: 0 };
 
 const SUGGESTIONS_TOOLS = [

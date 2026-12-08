@@ -50,7 +50,7 @@ export const REPLY_LANGUAGES: { value: string; label: string }[] = [
   { value: 'vi', label: 'Tiếng Việt (Vietnamese)' },
 ];
 
-const KEY = 'gai.language';
+const KEY = 'oruai.language';
 
 function stored(): string | null {
   try {

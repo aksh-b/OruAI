@@ -10,9 +10,9 @@ export interface Shortcut {
   kind: string;
 }
 
-const PINS = 'gai.pins';
-const RECENT = 'gai.recent';
-const EVENT = 'gai:shortcuts';
+const PINS = 'oruai.pins';
+const RECENT = 'oruai.recent';
+const EVENT = 'oruai:shortcuts';
 const MAX_RECENT = 5;
 
 function read(key: string): Shortcut[] {

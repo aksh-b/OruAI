@@ -727,7 +727,7 @@ function FixLoaded({ info, run }: { info: AgentInfo; run: Run }) {
         `REPLY IT GAVE:\n${reply || '(no reply)'}`,
         `WHAT IT SHOULD HAVE DONE:\n${should}`,
       ].join('\n\n');
-      const t = await runToEnd({ agent: { name: 'gai-fix-suggester', system: FIXER, tools: [], model: spec.model }, input });
+      const t = await runToEnd({ agent: { name: 'oruai-fix-suggester', system: FIXER, tools: [], model: spec.model }, input });
       if (t.status === 'failed') throw new Error(t.error ?? 'The suggestion failed.');
       const p = parseProposal(t.text);
       setProposal(p);

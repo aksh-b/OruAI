@@ -6,9 +6,9 @@ keeps an **audit log** of changes, and can **delete old conversations** or
 
 ## Safety settings
 
-Set them for every agent in `gai.toml`, and override any field in an
+Set them for every agent in `oruai.toml`, and override any field in an
 agent's own `safety:` (or in the dashboard, under the assistant's
-**Safety** section). Fields an agent leaves out come from `gai.toml`.
+**Safety** section). Fields an agent leaves out come from `oruai.toml`.
 
 ```toml
 [safety]
@@ -79,7 +79,7 @@ role markers, requests to reveal secrets or send data somewhere). Set
 - `max_tool_calls`: the most times each tool (or prefix ending in `*`) may
   run in one run; further calls return an error to the model.
 
-For anything else, write a hook: implement `gai::agent::RunHook` and add it
+For anything else, write a hook: implement `oruai::agent::RunHook` and add it
 with `runtime.add_hook(..)`. `before_model`, `after_model`, `before_tool`
 and `after_tool` can change what passes or block it, and `HookCtx::warn`
 reports to the run's events. The `[hooks]` settings (secret redaction and
@@ -94,9 +94,9 @@ secrets or whole specs). Chats and runs are not audited here; they are in
 Activity.
 
 ```bash
-gai audit                          # newest first
-gai audit --actor ops --target agents/
-gai audit --csv > audit.csv
+oruai audit                          # newest first
+oruai audit --actor ops --target agents/
+oruai audit --csv > audit.csv
 ```
 
 In the dashboard: **Settings › Audit & data**. Over HTTP:
@@ -108,14 +108,14 @@ directly on the database (not through a server) are not recorded.
 
 With `retention_days`, conversations with an agent that have been inactive
 for longer are deleted, with their runs, steps, events and files.
-`gai serve` applies it once an hour; apply it now with
-`gai retention sweep`, **Apply now** in Settings › Audit & data, or
+`oruai serve` applies it once an hour; apply it now with
+`oruai retention sweep`, **Apply now** in Settings › Audit & data, or
 `POST /v1/retention/sweep`.
 
 ## Forgetting a person
 
 ```bash
-gai forget-user ada
+oruai forget-user ada
 ```
 
 Deletes everything OruAI keeps about a user id: their conversations with
@@ -126,7 +126,7 @@ every agent (and the runs and files in them), their memory blocks
 
 ## Sharing without personal data
 
-`gai bundle export --redact-pii` (or `redact_pii: true` on the API) masks
+`oruai bundle export --redact-pii` (or `redact_pii: true` on the API) masks
 personal data in the memory blocks and knowledge documents a bundle
 carries. Bundles never contain API keys either way; see
 [bundles](bundles.md).

@@ -32,7 +32,7 @@ const BLANK: AgentSpec = {
 };
 
 /** A spec handed from elsewhere (Chat's "Save as assistant") to the new-assistant editor. */
-const DRAFT_KEY = 'gai.assistantDraft';
+const DRAFT_KEY = 'oruai.assistantDraft';
 
 export function stashDraft(spec: AgentSpec) {
   try {

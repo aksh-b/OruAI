@@ -7,5 +7,6 @@
 .env
 .admin-key
 /NUL
-# This machine's config; gai.example.toml is the template.
+# This machine's config; oruai.example.toml is the template.
+/oruai.toml
 /gai.toml

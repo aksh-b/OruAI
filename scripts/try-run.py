@@ -1,4 +1,4 @@
-"""Run an agent on the local gai server and print what it did, step by step.
+"""Run an agent on the local oruai server and print what it did, step by step.
 
     python scripts/try-run.py <agent|-> "task"     (- for the default assistant)
     python scripts/try-run.py --show <run_id>      (an existing run)
@@ -14,11 +14,11 @@ import urllib.request
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-# GAI_KEY overrides; an empty GAI_KEY sends none (for an open test server).
-KEY = os.environ.get("GAI_KEY")
+# ORUAI_KEY overrides; an empty ORUAI_KEY sends none (for an open test server).
+KEY = os.environ.get("ORUAI_KEY")
 if KEY is None:
     KEY = open(os.path.join(HERE, "..", ".admin-key")).read().strip()
-BASE = os.environ.get("GAI_URL", "http://127.0.0.1:8484")
+BASE = os.environ.get("ORUAI_URL", "http://127.0.0.1:8484")
 
 
 def call(method, path, body=None, timeout=1800):

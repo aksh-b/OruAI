@@ -19,7 +19,7 @@ gpu: false                           # all NVIDIA GPUs when true
 context: 8192                        # context window, optional
 port: 8081                           # host port; a free one when left out
 tools: true                          # whether its models can call tools
-env: { HF_TOKEN: "${HF_TOKEN}" }     # ${VAR} comes from gai's environment
+env: { HF_TOKEN: "${HF_TOKEN}" }     # ${VAR} comes from oruai's environment
 ```
 
 | Server | `model` | Notes |
@@ -35,7 +35,7 @@ is chosen, for example `deploy-gemma/ggml-org/gemma-3-1b-it-GGUF`. The
 first start downloads the image and the model, which can take a while;
 the deployment shows **Starting** until then, and **Logs** shows the
 server's output. Downloaded weights live in a volume per server kind
-(`gai-models-llamacpp`, ...), so removing a deployment and adding it again
+(`oruai-models-llamacpp`, ...), so removing a deployment and adding it again
 doesn't download them again. Containers restart with the engine unless
 they were stopped.
 
@@ -53,7 +53,7 @@ the page says when the engine can't use them.
 [deploy]
 engine = "unix:///run/podman/podman.sock"  # default: [sandbox] engine, DOCKER_HOST, then the usual sockets
 bind = "127.0.0.1"                          # the host address servers are published on
-host = "127.0.0.1"                          # how gai reaches them
+host = "127.0.0.1"                          # how oruai reaches them
 ```
 
 When OruAI itself runs in a container (as `scripts/serve.sh` does), set

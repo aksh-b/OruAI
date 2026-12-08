@@ -1,7 +1,7 @@
 # Checks the calc agent (examples/agents/calc.yaml). Runs offline: the
 # agent uses mock/echo and the judge is mock/judge.
 #
-#   gai eval run examples/evals/calc.yaml -a examples/agents/calc.yaml
+#   oruai eval run examples/evals/calc.yaml -a examples/agents/calc.yaml
 name: calc
 description: The calculator agent gets arithmetic right and uses its tool.
 threshold: 1.0

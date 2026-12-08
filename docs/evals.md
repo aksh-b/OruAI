@@ -60,12 +60,12 @@ any case and see exactly what the agent did.
 ## Running
 
 ```bash
-gai eval save support.yaml                      # stored, versioned
-gai eval run support -a support@v7              # or run the YAML file directly
-gai eval run support -a support -m anthropic/claude-sonnet-5-5 -m openai/gpt-5-mini -m ollama/qwen3:4b
-gai eval run support --tag knowledge --case refund-window
-gai eval report <eval-id>                        # per-case results
-gai eval compare <baseline-id> <candidate-id>
+oruai eval save support.yaml                      # stored, versioned
+oruai eval run support -a support@v7              # or run the YAML file directly
+oruai eval run support -a support -m anthropic/claude-sonnet-5-5 -m openai/gpt-5-mini -m ollama/qwen3:4b
+oruai eval run support --tag knowledge --case refund-window
+oruai eval report <eval-id>                        # per-case results
+oruai eval compare <baseline-id> <candidate-id>
 ```
 
 Several `-m` flags benchmark models: the same cases on each model, with
@@ -78,15 +78,15 @@ results to compare them case by case.
 
 ## Gating CI
 
-`gai eval run` exits with status 1 when the pass rate is below the set's
+`oruai eval run` exits with status 1 when the pass rate is below the set's
 threshold, or, with `--baseline`, when the score drops by more than
 `--max-drop` (0.05) against the baseline:
 
 ```bash
 # the candidate version against the one in production, both evaluated now
-gai eval run support.yaml -a support@v8 --baseline support@prod
+oruai eval run support.yaml -a support@v8 --baseline support@prod
 # or against an earlier evaluation
-gai eval run support.yaml -a support@v8 --baseline eval_01j...
+oruai eval run support.yaml -a support@v8 --baseline eval_01j...
 ```
 
 The output lists newly failing and newly passing cases.
@@ -125,5 +125,5 @@ new reply continues the chat, and the old one stays in its own history.
 | `GET /v1/eval-runs/{id}` | The report: summary and per-case results (partial while running) |
 | `GET /v1/eval-runs/compare?baseline=&candidate=&max_drop=` | Case-by-case comparison and a pass/fail verdict |
 
-From Rust: `gai.evals().await?` gives an `Evaluator` (`save`, `load`,
-`run`, `report`), and `gai::eval::{compare, gate}` do the rest.
+From Rust: `oruai.evals().await?` gives an `Evaluator` (`save`, `load`,
+`run`, `report`), and `oruai::eval::{compare, gate}` do the rest.

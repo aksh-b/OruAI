@@ -11,7 +11,7 @@ import { modelLabel } from '../labels';
 import { CloudConnect, LocalModels } from '../ModelSetup';
 import { navigate } from '../router';
 
-const SKIP_KEY = 'gai.welcomeDone';
+const SKIP_KEY = 'oruai.welcomeDone';
 
 /** The welcome screen was finished or skipped in this browser. */
 export function welcomeDone(): boolean {

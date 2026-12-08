@@ -250,7 +250,7 @@ function Detail({ t, onChange }: { t: TriggerView; onChange: () => void }) {
                 title="Webhook"
                 code={`curl -X POST ${hookUrl} \\
   -H 'content-type: application/json' \\
-  -H 'x-gai-token: ${secret ?? '<secret>'}' \\
+  -H 'x-oruai-token: ${secret ?? '<secret>'}' \\
   -d '{"hello": "world"}'`}
               />
               <div className="flex flex-wrap items-center gap-2">
@@ -269,7 +269,7 @@ function Detail({ t, onChange }: { t: TriggerView; onChange: () => void }) {
                   </Button>
                 )}
                 <span className="text-sm text-muted-foreground">
-                  Or sign the body: X-Gai-Signature (or GitHub&apos;s X-Hub-Signature-256): sha256=&lt;hex HMAC-SHA256 of the body&gt;.
+                  Or sign the body: X-Oruai-Signature (or GitHub&apos;s X-Hub-Signature-256): sha256=&lt;hex HMAC-SHA256 of the body&gt;.
                 </span>
               </div>
             </div>

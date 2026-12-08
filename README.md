@@ -13,7 +13,7 @@ OruAI is a self-hostable agentic AI platform in Rust. You define agents in YAML 
 
 Website: https://aksh-b.github.io/gai
 
-> OruAI was called gai until December 2026. The command-line tool (`gai`), the settings file (`gai.toml`), the `GAI_*` environment variables and the Rust crates keep that name for now, so the commands below still say `gai`.
+> OruAI was called gai until December 2026. The old names still work: `gai.toml`, `GAI_*` environment variables, a `gai.db` database and `.gaibundle` files are picked up when the new ones aren't there.
 
 > Status: early and moving fast (v0.1, unreleased). Phases 1–14 are built, and phase 15 is under way (see [ROADMAP.md](ROADMAP.md)). See [STATUS.md](STATUS.md) for details and known gaps, and [CHANGELOG.md](CHANGELOG.md) for what is coming.
 
@@ -22,16 +22,16 @@ Website: https://aksh-b.github.io/gai
 - **Any model.** Dialects for Anthropic, OpenAI-compatible APIs and ElevenLabs, plus presets for OpenAI, Gemini, Groq, OpenRouter, DeepSeek, Mistral, Together, Fireworks, xAI, Ollama, LM Studio and vLLM. Models are addressed as `provider/model`. Retry, fallback and cost metering are built in, and `router/<name>` picks the cheapest capable model per request.
 - **Agents.** A tool loop with parallel tool calls, approval policies, budgets, context compaction, and durable runs that resume after a restart.
 - **Personas.** Reusable, versioned voices (tone, style rules, examples, avatar and greeting) that any agent or chat can speak in.
-- **Tools and MCP.** Built-ins (calculator, time, files, HTTP fetch, shell), an MCP client (stdio and streamable HTTP, with OAuth sign-in), and your own tools written as Rust functions with `#[gai::tool]`.
+- **Tools and MCP.** Built-ins (calculator, time, files, HTTP fetch, shell), an MCP client (stdio and streamable HTTP, with OAuth sign-in), and your own tools written as Rust functions with `#[oruai::tool]`.
 - **Code sandbox.** `code_exec` runs Python, JavaScript or bash in a fresh Docker or Podman container with no network and capped resources. Files it writes, such as charts, show up in chat.
 - **Browser.** Headless Chrome tools to open pages, read them, click, type and fill in forms, extract data and take screenshots. Domain allow and deny lists apply, private addresses are blocked, and form submits need approval.
 - **Memory and RAG.** Self-editing memory blocks, archival memory, and knowledge collections with hybrid search (vector + FTS5, fused with RRF) over text, Markdown, HTML and PDF.
 - **Agent Skills.** `SKILL.md` folders or uploaded skills, loaded on demand.
 - **Multi-agent.** Delegation through `ask_<agent>` tools, and YAML DAG workflows with parallel nodes, `map` fan-out, `if`, retries, human approval steps and checkpoints.
 - **Safety and governance.** Personal-data masking, prompt-injection checks on tool results, topic and output guardrails, an audit log of every change, retention, and deleting a person's data on request.
-- **Evaluations.** Eval sets with rule, LLM-judge, grounding and citation scorers; benchmark models, compare versions and gate CI with `gai eval run`. Thumbs up/down on replies, and disliked replies become test cases.
+- **Evaluations.** Eval sets with rule, LLM-judge, grounding and citation scorers; benchmark models, compare versions and gate CI with `oruai eval run`. Thumbs up/down on replies, and disliked replies become test cases.
 - **Versioning and replay.** Every save of an agent, workflow or persona is a version (diff, label, roll back). Any run can be forked from a step with a different model, prompt or tools, then compared side by side.
-- **Bundles.** Share agents and everything they use (personas, skills, workflows, knowledge, MCP servers) as a `.gaibundle` file. Bundles never contain keys.
+- **Bundles.** Share agents and everything they use (personas, skills, workflows, knowledge, MCP servers) as a `.oruaibundle` file. Bundles never contain keys.
 - **Media.** Speech-to-text, text-to-speech and image generation as tools and endpoints.
 - **Triggers.** Cron schedules, HMAC-signed webhooks and file watchers.
 - **Interop.** OruAI runs as an MCP server (`/mcp` or stdio) and an A2A server and client.
@@ -44,22 +44,22 @@ Requirements: Rust 1.91+ and, for the dashboard, Node 20+. On Linux you also nee
 
 ```bash
 git clone https://github.com/aksh-b/gai.git
-cd gai
-cargo build -p gai-cli
+cd oruai
+cargo build -p oruai-cli
 ```
 
 Everything works offline with the built-in `mock/echo` model. It repeats what you say, or calls a tool when the input is `call:<tool> <json>`:
 
 ```bash
-cargo run -p gai-cli -- run -a examples/agents/calc.yaml "call:calculator {\"expression\": \"6*7\"}"
-cargo run -p gai-cli -- workflow run examples/workflows/hello.yaml -i names='["ada", "alan"]'
+cargo run -p oruai-cli -- run -a examples/agents/calc.yaml "call:calculator {\"expression\": \"6*7\"}"
+cargo run -p oruai-cli -- workflow run examples/workflows/hello.yaml -i names='["ada", "alan"]'
 ```
 
 To use a real model, set the provider's key and pick a model:
 
 ```bash
 export ANTHROPIC_API_KEY=...
-cargo run -p gai-cli -- chat -m anthropic/claude-sonnet-5-5
+cargo run -p oruai-cli -- chat -m anthropic/claude-sonnet-5-5
 ```
 
 Local models work through [Ollama](https://ollama.com): `ollama pull qwen3:4b`, then use `-m ollama/qwen3:4b`.
@@ -70,7 +70,7 @@ Build the dashboard first so it gets compiled into the binary:
 
 ```bash
 cd web && npm install && npm run build && cd ..
-cargo run -p gai-cli -- serve
+cargo run -p oruai-cli -- serve
 ```
 
 Open http://localhost:8484 for the dashboard and http://localhost:8484/docs for the API reference. On a local server the dashboard signs itself in, and a first-run screen helps you connect a model. A binary built without `web/dist` still serves the API, and its `/` page explains how to add the dashboard.
@@ -78,18 +78,18 @@ Open http://localhost:8484 for the dashboard and http://localhost:8484/docs for 
 Auth is open while no API key exists and the server is local. Once you create a key, every request needs one:
 
 ```bash
-cargo run -p gai-cli -- keys create --name me --scope admin
+cargo run -p oruai-cli -- keys create --name me --scope admin
 ```
 
 ### Docker
 
 ```bash
-docker build -t gai .
-docker run -d --name gai -p 127.0.0.1:8484:8484 -v gai-data:/data \
-  -e ANTHROPIC_API_KEY gai serve --local
+docker build -t oruai .
+docker run -d --name oruai -p 127.0.0.1:8484:8484 -v oruai-data:/data \
+  -e ANTHROPIC_API_KEY oruai serve --local
 ```
 
-`--local` tells OruAI that the published port is only reachable from this machine, so the dashboard can sign itself in. Without it (on a public address), create a key first with `docker exec gai gai keys create --name me --scope admin`. Add `--build-arg BROWSER=1` to the build for the browser tools. The code sandbox needs the engine's socket: `-v /var/run/docker.sock:/var/run/docker.sock`. See [docs/deploy.md](docs/deploy.md).
+`--local` tells OruAI that the published port is only reachable from this machine, so the dashboard can sign itself in. Without it (on a public address), create a key first with `docker exec oruai oruai keys create --name me --scope admin`. Add `--build-arg BROWSER=1` to the build for the browser tools. The code sandbox needs the engine's socket: `-v /var/run/docker.sock:/var/run/docker.sock`. See [docs/deploy.md](docs/deploy.md).
 
 ## Defining an agent
 
@@ -105,37 +105,37 @@ limits:
   max_steps: 20
 ```
 
-Save it with `gai agents save researcher.yaml`, or create it in the dashboard. See [examples/agents](examples/agents), [examples/workflows](examples/workflows) and [examples/personas](examples/personas), and the [agent guide](docs/agents.md).
+Save it with `oruai agents save researcher.yaml`, or create it in the dashboard. See [examples/agents](examples/agents), [examples/workflows](examples/workflows) and [examples/personas](examples/personas), and the [agent guide](docs/agents.md).
 
 ## Using OruAI from Rust
 
 ```rust
-use gai::agent::AgentSpec;
+use oruai::agent::AgentSpec;
 
 /// Look up a word in the team glossary.
-#[gai::tool]
+#[oruai::tool]
 async fn glossary(word: String) -> String {
     format!("{word}: a term we use a lot")
 }
 
 #[tokio::main]
-async fn main() -> Result<(), gai::Error> {
-    let gai = gai::Gai::builder()
+async fn main() -> Result<(), oruai::Error> {
+    let oruai = oruai::Oruai::builder()
         .default_model("anthropic/claude-sonnet-5-5")
         .tool(glossary_tool())
         .build()?;
     let agent = AgentSpec::new("helper").tools(["glossary", "calculator"]);
-    let reply = gai.agent_spec(agent).run("What does 'rollout' mean here?").await?;
+    let reply = oruai.agent_spec(agent).run("What does 'rollout' mean here?").await?;
     println!("{}", reply.text);
     Ok(())
 }
 ```
 
-`gai.agent("researcher")` runs a stored agent, `.stream(..)` follows its events, and `gai::client::Client` talks to a running server over HTTP. Run the examples with `cargo run -p gai --example quickstart` (also `custom_tool` and `client`). See the [SDK guide](docs/sdk.md).
+`oruai.agent("researcher")` runs a stored agent, `.stream(..)` follows its events, and `oruai::client::Client` talks to a running server over HTTP. Run the examples with `cargo run -p oruai --example quickstart` (also `custom_tool` and `client`). See the [SDK guide](docs/sdk.md).
 
 ## Configuration
 
-OruAI reads the first of `$GAI_CONFIG`, `./gai.toml` and `~/.config/gai/gai.toml`. Start from [gai.example.toml](gai.example.toml): copy it to `gai.toml` (git ignores that file, so your settings stay yours). Any value can be overridden with `GAI_*` environment variables, using `__` between nested keys (for example `GAI_DEFAULT_MODEL=ollama/qwen3:4b` or `GAI_PROVIDERS__OLLAMA__BASE_URL=http://gpu-box:11434/v1`). Every option is documented in [crates/gai/src/config.rs](crates/gai/src/config.rs).
+OruAI reads the first of `$ORUAI_CONFIG`, `./oruai.toml` and `~/.config/oruai/oruai.toml`. Start from [oruai.example.toml](oruai.example.toml): copy it to `oruai.toml` (git ignores that file, so your settings stay yours). Any value can be overridden with `ORUAI_*` environment variables, using `__` between nested keys (for example `ORUAI_DEFAULT_MODEL=ollama/qwen3:4b` or `ORUAI_PROVIDERS__OLLAMA__BASE_URL=http://gpu-box:11434/v1`). Every option is documented in [crates/oruai/src/config.rs](crates/oruai/src/config.rs).
 
 ```toml
 default_model = "router/auto"
@@ -159,33 +159,33 @@ backend = "container"   # or "local" (no isolation) or "off"
 deny_domains = ["facebook.com"]
 ```
 
-Settings chosen in the dashboard (default model, provider keys, pulled Ollama models) are stored in the database and win over `gai.toml`.
+Settings chosen in the dashboard (default model, provider keys, pulled Ollama models) are stored in the database and win over `oruai.toml`.
 
 ## CLI
 
 | Command | What it does |
 |---|---|
-| `gai serve` | HTTP API and dashboard (`--ui <dir>` to serve a dashboard build from disk, `--no-ui` for the API only) |
-| `gai run` / `gai chat` / `gai ask` | One-shot run, terminal chat UI, quick question |
-| `gai agents`, `gai workflow` | Manage, version, diff and roll back agents and workflows |
-| `gai runs`, `gai sessions`, `gai replay` | Inspect and resume runs; fork a run from any step |
-| `gai ingest`, `gai collections`, `gai memory`, `gai skills` | Knowledge, memory and skills |
-| `gai eval` | Run eval sets, benchmark models, compare and gate CI |
-| `gai audit`, `gai retention`, `gai forget-user` | Who changed what; delete old conversations; delete a person's data |
-| `gai bundle` | Export, inspect and import `.gaibundle` files |
-| `gai triggers` | Cron, webhook and file triggers |
-| `gai mcp` | Manage MCP servers, or `gai mcp serve` to expose OruAI over stdio |
-| `gai image`, `gai speak`, `gai transcribe` | Media models |
-| `gai notes` | Notes on a meeting or call recording, or a video summary |
-| `gai models`, `gai providers`, `gai tools`, `gai keys` | Inspect models, providers and tools; manage API keys |
+| `oruai serve` | HTTP API and dashboard (`--ui <dir>` to serve a dashboard build from disk, `--no-ui` for the API only) |
+| `oruai run` / `oruai chat` / `oruai ask` | One-shot run, terminal chat UI, quick question |
+| `oruai agents`, `oruai workflow` | Manage, version, diff and roll back agents and workflows |
+| `oruai runs`, `oruai sessions`, `oruai replay` | Inspect and resume runs; fork a run from any step |
+| `oruai ingest`, `oruai collections`, `oruai memory`, `oruai skills` | Knowledge, memory and skills |
+| `oruai eval` | Run eval sets, benchmark models, compare and gate CI |
+| `oruai audit`, `oruai retention`, `oruai forget-user` | Who changed what; delete old conversations; delete a person's data |
+| `oruai bundle` | Export, inspect and import `.oruaibundle` files |
+| `oruai triggers` | Cron, webhook and file triggers |
+| `oruai mcp` | Manage MCP servers, or `oruai mcp serve` to expose OruAI over stdio |
+| `oruai image`, `oruai speak`, `oruai transcribe` | Media models |
+| `oruai notes` | Notes on a meeting or call recording, or a video summary |
+| `oruai models`, `oruai providers`, `oruai tools`, `oruai keys` | Inspect models, providers and tools; manage API keys |
 
-Run `gai <command> --help` for details.
+Run `oruai <command> --help` for details.
 
 ## Documentation
 
 - [Agents](docs/agents.md): specs, tools, approvals, memory, knowledge, delegates and personas
 - [Tools](docs/tools.md): built-ins, the code sandbox, the browser, MCP and custom tools
-- [Rust SDK](docs/sdk.md): the builder, agent handles, `#[gai::tool]` and the HTTP client
+- [Rust SDK](docs/sdk.md): the builder, agent handles, `#[oruai::tool]` and the HTTP client
 - [Evaluations and feedback](docs/evals.md): eval sets, scorers, benchmarks, CI gates and ratings
 - [Knowledge at scale](docs/knowledge.md): vector indexes (Qdrant, pgvector), reranking, and sources synced from folders, websites, GitHub, Confluence and Notion
 - [Voice, meetings and video](docs/voice.md): talking to agents, meeting notes with speakers and action items, call analysis, video summaries
@@ -207,22 +207,22 @@ Run `gai <command> --help` for details.
 
 | Crate | Responsibility |
 |---|---|
-| `gai-core` | Messages, content blocks, tool specs, usage and pricing |
-| `gai-llm` | Model traits, provider dialects and presets, registry, middleware, router, media models |
-| `gai-tools` | Tool trait and registry, built-in tools, MCP and A2A clients |
-| `gai-sandbox` | The code sandbox (`code_exec`): container and local backends |
-| `gai-browser` | The browser tools: headless Chrome, domain rules |
-| `gai-store` | Store traits and the SQLite and Postgres implementations |
-| `gai-memory` | Memory blocks, archival memory, knowledge ingest and hybrid search |
-| `gai-skills` | Agent Skills |
-| `gai-agent` | Agent specs, personas and the runtime: tool loop, approvals, durability, replay, multi-agent |
-| `gai-orchestra` | YAML workflow engine |
-| `gai-triggers` | Cron, webhook and file triggers |
-| `gai-eval` | Eval sets, scorers, the evaluator, comparisons and the CI gate |
-| `gai-macros` | `#[gai::tool]` |
-| `gai` | The SDK: configuration, wiring, agent handles, bundles, HTTP client |
-| `gai-server` | axum server: REST, SSE, auth, OpenAI-compatible API, MCP and A2A servers, the embedded dashboard |
-| `gai-cli` | The `gai` binary |
+| `oruai-core` | Messages, content blocks, tool specs, usage and pricing |
+| `oruai-llm` | Model traits, provider dialects and presets, registry, middleware, router, media models |
+| `oruai-tools` | Tool trait and registry, built-in tools, MCP and A2A clients |
+| `oruai-sandbox` | The code sandbox (`code_exec`): container and local backends |
+| `oruai-browser` | The browser tools: headless Chrome, domain rules |
+| `oruai-store` | Store traits and the SQLite and Postgres implementations |
+| `oruai-memory` | Memory blocks, archival memory, knowledge ingest and hybrid search |
+| `oruai-skills` | Agent Skills |
+| `oruai-agent` | Agent specs, personas and the runtime: tool loop, approvals, durability, replay, multi-agent |
+| `oruai-orchestra` | YAML workflow engine |
+| `oruai-triggers` | Cron, webhook and file triggers |
+| `oruai-eval` | Eval sets, scorers, the evaluator, comparisons and the CI gate |
+| `oruai-macros` | `#[oruai::tool]` |
+| `oruai` | The SDK: configuration, wiring, agent handles, bundles, HTTP client |
+| `oruai-server` | axum server: REST, SSE, auth, OpenAI-compatible API, MCP and A2A servers, the embedded dashboard |
+| `oruai-cli` | The `oruai` binary |
 
 `web/` holds the React 19 + Vite dashboard.
 

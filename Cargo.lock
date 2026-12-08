@@ -1338,431 +1338,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "gai"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "chrono",
- "dirs",
- "eventsource-stream",
- "figment",
- "futures",
- "gai-agent",
- "gai-browser",
- "gai-core",
- "gai-data",
- "gai-eval",
- "gai-llm",
- "gai-macros",
- "gai-media",
- "gai-memory",
- "gai-orchestra",
- "gai-sandbox",
- "gai-skills",
- "gai-store",
- "gai-tools",
- "gai-triggers",
- "regex",
- "reqwest 0.12.28",
- "schemars",
- "secrecy",
- "serde",
- "serde_json",
- "serde_yaml",
- "sha2 0.10.9",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "toml",
- "tracing",
- "wiremock",
- "zip",
-]
-
-[[package]]
-name = "gai-agent"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "base64 0.22.1",
- "chrono",
- "fastrand",
- "futures",
- "gai-core",
- "gai-llm",
- "gai-media",
- "gai-memory",
- "gai-skills",
- "gai-store",
- "gai-tools",
- "minijinja",
- "regex",
- "reqwest 0.12.28",
- "schemars",
- "serde",
- "serde_json",
- "serde_yaml",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "tokio-util",
- "toml",
- "tracing",
- "wiremock",
- "zip",
-]
-
-[[package]]
-name = "gai-browser"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "axum",
- "base64 0.22.1",
- "chromiumoxide",
- "futures",
- "gai-core",
- "gai-tools",
- "schemars",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "url",
-]
-
-[[package]]
-name = "gai-cli"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "chrono",
- "clap",
- "crossterm",
- "futures",
- "gai",
- "gai-server",
- "ratatui",
- "serde_json",
- "serde_yaml",
- "textwrap",
- "tokio",
- "tracing-subscriber",
-]
-
-[[package]]
-name = "gai-core"
-version = "0.1.0"
-dependencies = [
- "schemars",
- "serde",
- "serde_json",
- "ulid",
-]
-
-[[package]]
-name = "gai-data"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "chrono",
- "futures",
- "gai-core",
- "gai-store",
- "gai-tools",
- "jsonwebtoken",
- "reqwest 0.12.28",
- "schemars",
- "serde",
- "serde_json",
- "sqlparser",
- "sqlx",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "url",
- "wiremock",
-]
-
-[[package]]
-name = "gai-eval"
-version = "0.1.0"
-dependencies = [
- "futures",
- "gai-agent",
- "gai-core",
- "gai-llm",
- "gai-memory",
- "gai-store",
- "gai-tools",
- "minijinja",
- "regex",
- "schemars",
- "serde",
- "serde_json",
- "serde_yaml",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "gai-llm"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "base64 0.22.1",
- "eventsource-stream",
- "fastrand",
- "futures",
- "gai-core",
- "reqwest 0.12.28",
- "schemars",
- "secrecy",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "wiremock",
-]
-
-[[package]]
-name = "gai-macros"
-version = "0.1.0"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 2.0.119",
-]
-
-[[package]]
-name = "gai-media"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "base64 0.22.1",
- "futures",
- "gai-core",
- "gai-llm",
- "gai-store",
- "schemars",
- "serde",
- "serde_json",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "gai-memory"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "base64 0.22.1",
- "chrono",
- "futures",
- "gai-core",
- "gai-llm",
- "gai-store",
- "gai-tools",
- "lopdf",
- "pdf-extract",
- "regex",
- "reqwest 0.12.28",
- "schemars",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "url",
- "wiremock",
-]
-
-[[package]]
-name = "gai-orchestra"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "futures",
- "gai-agent",
- "gai-core",
- "gai-llm",
- "gai-store",
- "gai-tools",
- "minijinja",
- "regex",
- "schemars",
- "serde",
- "serde_json",
- "serde_yaml",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "tokio-util",
- "toml",
- "tracing",
-]
-
-[[package]]
-name = "gai-sandbox"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "bollard",
- "futures",
- "gai-core",
- "gai-tools",
- "mime_guess",
- "schemars",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "tar",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "tokio-util",
- "tracing",
-]
-
-[[package]]
-name = "gai-server"
-version = "0.1.0"
-dependencies = [
- "axum",
- "base64 0.22.1",
- "chrono",
- "futures",
- "gai",
- "getrandom 0.3.4",
- "governor",
- "mime_guess",
- "minijinja",
- "reqwest 0.12.28",
- "rmcp",
- "rust-embed",
- "rustls",
- "schemars",
- "serde",
- "serde_json",
- "serde_yaml",
- "sha2 0.10.9",
- "similar",
- "sqlx",
- "tempfile",
- "tokio",
- "tokio-tungstenite 0.28.0",
- "tokio-util",
- "tower-http",
- "tracing",
- "url",
- "webpki-roots",
- "wiremock",
-]
-
-[[package]]
-name = "gai-skills"
-version = "0.1.0"
-dependencies = [
- "gai-core",
- "gai-store",
- "gai-tools",
- "schemars",
- "serde",
- "serde_json",
- "serde_yaml",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "gai-store"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "chrono",
- "futures",
- "gai-core",
- "getrandom 0.3.4",
- "schemars",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "sqlx",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "gai-tools"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "axum",
- "base64 0.22.1",
- "chrono",
- "evalexpr",
- "futures",
- "gai-core",
- "hmac",
- "lettre",
- "regex",
- "reqwest 0.12.28",
- "reqwest 0.13.5",
- "ring",
- "rmcp",
- "schemars",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "tokio-util",
- "tracing",
- "wiremock",
-]
-
-[[package]]
-name = "gai-triggers"
-version = "0.1.0"
-dependencies = [
- "chrono",
- "chrono-tz",
- "croner",
- "gai-agent",
- "gai-llm",
- "gai-orchestra",
- "gai-store",
- "gai-tools",
- "getrandom 0.3.4",
- "hmac",
- "minijinja",
- "notify",
- "schemars",
- "serde",
- "serde_json",
- "serde_yaml",
- "sha2 0.10.9",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
-]
-
-[[package]]
 name = "generic-array"
 version = "0.14.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2927,6 +2502,431 @@ name = "option-ext"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "04744f49eae99ab78e0d5c0b603ab218f515ea8cfe5a456d7629ad883a3b6e7d"
+
+[[package]]
+name = "oruai"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "chrono",
+ "dirs",
+ "eventsource-stream",
+ "figment",
+ "futures",
+ "oruai-agent",
+ "oruai-browser",
+ "oruai-core",
+ "oruai-data",
+ "oruai-eval",
+ "oruai-llm",
+ "oruai-macros",
+ "oruai-media",
+ "oruai-memory",
+ "oruai-orchestra",
+ "oruai-sandbox",
+ "oruai-skills",
+ "oruai-store",
+ "oruai-tools",
+ "oruai-triggers",
+ "regex",
+ "reqwest 0.12.28",
+ "schemars",
+ "secrecy",
+ "serde",
+ "serde_json",
+ "serde_yaml",
+ "sha2 0.10.9",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "toml",
+ "tracing",
+ "wiremock",
+ "zip",
+]
+
+[[package]]
+name = "oruai-agent"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "chrono",
+ "fastrand",
+ "futures",
+ "minijinja",
+ "oruai-core",
+ "oruai-llm",
+ "oruai-media",
+ "oruai-memory",
+ "oruai-skills",
+ "oruai-store",
+ "oruai-tools",
+ "regex",
+ "reqwest 0.12.28",
+ "schemars",
+ "serde",
+ "serde_json",
+ "serde_yaml",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-util",
+ "toml",
+ "tracing",
+ "wiremock",
+ "zip",
+]
+
+[[package]]
+name = "oruai-browser"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "axum",
+ "base64 0.22.1",
+ "chromiumoxide",
+ "futures",
+ "oruai-core",
+ "oruai-tools",
+ "schemars",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+ "url",
+]
+
+[[package]]
+name = "oruai-cli"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "chrono",
+ "clap",
+ "crossterm",
+ "futures",
+ "oruai",
+ "oruai-server",
+ "ratatui",
+ "serde_json",
+ "serde_yaml",
+ "textwrap",
+ "tokio",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "oruai-core"
+version = "0.1.0"
+dependencies = [
+ "schemars",
+ "serde",
+ "serde_json",
+ "ulid",
+]
+
+[[package]]
+name = "oruai-data"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "chrono",
+ "futures",
+ "jsonwebtoken",
+ "oruai-core",
+ "oruai-store",
+ "oruai-tools",
+ "reqwest 0.12.28",
+ "schemars",
+ "serde",
+ "serde_json",
+ "sqlparser",
+ "sqlx",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+ "url",
+ "wiremock",
+]
+
+[[package]]
+name = "oruai-eval"
+version = "0.1.0"
+dependencies = [
+ "futures",
+ "minijinja",
+ "oruai-agent",
+ "oruai-core",
+ "oruai-llm",
+ "oruai-memory",
+ "oruai-store",
+ "oruai-tools",
+ "regex",
+ "schemars",
+ "serde",
+ "serde_json",
+ "serde_yaml",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "oruai-llm"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "eventsource-stream",
+ "fastrand",
+ "futures",
+ "oruai-core",
+ "reqwest 0.12.28",
+ "schemars",
+ "secrecy",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+ "wiremock",
+]
+
+[[package]]
+name = "oruai-macros"
+version = "0.1.0"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
+
+[[package]]
+name = "oruai-media"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "futures",
+ "oruai-core",
+ "oruai-llm",
+ "oruai-store",
+ "schemars",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "oruai-memory"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "chrono",
+ "futures",
+ "lopdf",
+ "oruai-core",
+ "oruai-llm",
+ "oruai-store",
+ "oruai-tools",
+ "pdf-extract",
+ "regex",
+ "reqwest 0.12.28",
+ "schemars",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+ "url",
+ "wiremock",
+]
+
+[[package]]
+name = "oruai-orchestra"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "futures",
+ "minijinja",
+ "oruai-agent",
+ "oruai-core",
+ "oruai-llm",
+ "oruai-store",
+ "oruai-tools",
+ "regex",
+ "schemars",
+ "serde",
+ "serde_json",
+ "serde_yaml",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-util",
+ "toml",
+ "tracing",
+]
+
+[[package]]
+name = "oruai-sandbox"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "bollard",
+ "futures",
+ "mime_guess",
+ "oruai-core",
+ "oruai-tools",
+ "schemars",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tar",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-util",
+ "tracing",
+]
+
+[[package]]
+name = "oruai-server"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "base64 0.22.1",
+ "chrono",
+ "futures",
+ "getrandom 0.3.4",
+ "governor",
+ "mime_guess",
+ "minijinja",
+ "oruai",
+ "reqwest 0.12.28",
+ "rmcp",
+ "rust-embed",
+ "rustls",
+ "schemars",
+ "serde",
+ "serde_json",
+ "serde_yaml",
+ "sha2 0.10.9",
+ "similar",
+ "sqlx",
+ "tempfile",
+ "tokio",
+ "tokio-tungstenite 0.28.0",
+ "tokio-util",
+ "tower-http",
+ "tracing",
+ "url",
+ "webpki-roots",
+ "wiremock",
+]
+
+[[package]]
+name = "oruai-skills"
+version = "0.1.0"
+dependencies = [
+ "oruai-core",
+ "oruai-store",
+ "oruai-tools",
+ "schemars",
+ "serde",
+ "serde_json",
+ "serde_yaml",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "oruai-store"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "chrono",
+ "futures",
+ "getrandom 0.3.4",
+ "oruai-core",
+ "schemars",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "sqlx",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "oruai-tools"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "axum",
+ "base64 0.22.1",
+ "chrono",
+ "evalexpr",
+ "futures",
+ "hmac",
+ "lettre",
+ "oruai-core",
+ "regex",
+ "reqwest 0.12.28",
+ "reqwest 0.13.5",
+ "ring",
+ "rmcp",
+ "schemars",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-util",
+ "tracing",
+ "wiremock",
+]
+
+[[package]]
+name = "oruai-triggers"
+version = "0.1.0"
+dependencies = [
+ "chrono",
+ "chrono-tz",
+ "croner",
+ "getrandom 0.3.4",
+ "hmac",
+ "minijinja",
+ "notify",
+ "oruai-agent",
+ "oruai-llm",
+ "oruai-orchestra",
+ "oruai-store",
+ "oruai-tools",
+ "schemars",
+ "serde",
+ "serde_json",
+ "serde_yaml",
+ "sha2 0.10.9",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+]
 
 [[package]]
 name = "parking"

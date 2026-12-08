@@ -1,0 +1,29 @@
+[package]
+name = "oruai-orchestra"
+description = "Multi-agent workflows for oruai: YAML DAGs of agent, tool, transform and human nodes, checkpointed so they resume after a crash."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+oruai-agent.workspace = true
+oruai-core.workspace = true
+oruai-store.workspace = true
+oruai-tools.workspace = true
+futures.workspace = true
+minijinja = { workspace = true, features = ["json"] }
+regex.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_yaml.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+toml.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+async-trait.workspace = true
+oruai-llm.workspace = true
+tempfile.workspace = true

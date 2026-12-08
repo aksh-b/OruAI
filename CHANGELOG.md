@@ -16,14 +16,27 @@ initial development and will ship as 0.1.0.
 
 ### Changed
 
-- **gai is now OruAI.** *Oru* means "one" in Tamil and Malayalam: one place
-  for assistants, workflows and the work they do. The dashboard, logo,
-  website, README and docs use the new name. The `gai` command, `gai.toml`, the `GAI_*`
-  environment variables, the crates and the data files keep their names,
-  so existing installs and scripts keep working. What the server reports
-  about itself says OruAI: the API docs title, the MCP server name, the A2A
-  agent card, `owned_by` in the OpenAI-compatible model list, and the name
-  it signs in to MCP servers with.
+- **Breaking: gai is now OruAI.** *Oru* means "one" in Tamil and Malayalam:
+  one place for assistants, workflows and the work they do. Everything is
+  renamed: the command is `oruai`, the crates are `oruai` and `oruai-*`
+  (`use oruai::...`, `#[oruai::tool]`, `Oruai::builder()`), settings live
+  in `oruai.toml` and `ORUAI_*` variables, the database is `oruai.db`,
+  bundles are `.oruaibundle` files, the Docker image runs `oruai`, the
+  organization header is `x-oruai-org`, and the dashboard, logo, website
+  and docs say OruAI. The old names keep working where an install would
+  otherwise break: `gai.toml` and `$GAI_CONFIG` are read when there is no
+  `oruai.toml`, `GAI_*` variables still apply (an `ORUAI_*` one wins), an
+  existing `gai` data folder or `gai.db` is used when there is no new one,
+  bundles with `gai_version` import, `x-gai-org` and the `gai` voice
+  subprotocol are accepted, and the dashboard carries over this browser's
+  `gai.` settings (sign-in key, theme, pins). The Docker image also has a
+  `gai` command that runs `oruai`. Old API keys (`gai_...`), app keys,
+  sign-in cookies, and webhook `X-Gai-Signature` / `X-Gai-Token` headers
+  still work, and finished-run callbacks send `X-Gai-Event` next to
+  `X-Oruai-Event`. Some names stay as they were because data lives under
+  them: model server containers and volumes (`gai-model-*`,
+  `gai-models-*`), Qdrant collections (prefix `gai_`), and the database
+  migrations.
 - **The dashboard, refreshed.** Seven sections and about 35 tabs became
   five places: Home (chat), Build (a library of everything assistants are
   made of), Runs, Inbox and Settings. Every old link still opens. Its
@@ -77,8 +90,8 @@ initial development and will ship as 0.1.0.
 ### Added
 
 - **Bundles carry triggers.** Schedules, webhooks and file watchers go
-  into `.gaibundle` files with the agent or workflow they run
-  (`gai bundle export --trigger <name>`, or `--all`), and come in turned
+  into `.oruaibundle` files with the agent or workflow they run
+  (`oruai bundle export --trigger <name>`, or `--all`), and come in turned
   off. Webhooks get a new address and secret on the importing server.
 - **Model servers.** Run open models with llama.cpp, vLLM or Ollama in
   Docker or Podman, started, stopped and watched (health, logs) under
@@ -91,7 +104,7 @@ initial development and will ship as 0.1.0.
   titles and common actions so far; the rest stays English until
   translated), following the browser or **Settings › Preferences ›
   Language**. Agents have a `language` they answer in, also settable per
-  run and as a server-wide default (`language` in gai.toml, or
+  run and as a server-wide default (`language` in oruai.toml, or
   Preferences); instructions can use `{{ language }}`.
 - **Fine-tuning.** Train a model on the answers people rated thumbs up,
   under **Settings › AI models › Fine-tuned models**: with OpenAI, with
@@ -160,7 +173,7 @@ initial development and will ship as 0.1.0.
   speech-to-speech session, their tools running in OruAI. Over the API:
   the `/v1/voice` WebSocket.
 - **Meeting notes, call analysis and video summaries.** Drop a recording
-  into **Knowledge › Recordings** (or `POST /v1/recordings`, `gai notes`):
+  into **Knowledge › Recordings** (or `POST /v1/recordings`, `oruai notes`):
   meetings get speakers, a summary, decisions, action items with owners
   and dates, and template sections (standup, one-to-one, sales call,
   interview, retro, lecture); calls get talk time, language, sentiment
@@ -171,7 +184,7 @@ initial development and will ship as 0.1.0.
   it out).
 - **Speakers and timestamps in transcripts.** Transcriptions carry timed
   segments with speakers where the model gives them (Whisper,
-  `gpt-4o-transcribe-diarize`, ElevenLabs Scribe): `gai transcribe
+  `gpt-4o-transcribe-diarize`, ElevenLabs Scribe): `oruai transcribe
   --speakers`, `"speakers": true` on `/v1/audio/transcriptions`, and the
   `transcribe` tool's `speakers`. `[media]` gains `vision` and `realtime`.
 - **Dashboards, alerts and reports.** Dashboards of SQL panels (line, bar,
@@ -184,13 +197,13 @@ initial development and will ship as 0.1.0.
   data-quality checks in Python for `code_exec`, installed with the
   Database analyst template.
 - **Databases.** Read-only connections to Postgres, MySQL, SQLite, BigQuery
-  and Snowflake (`gai data`, the **Data** page, `/v1/connections`), with
+  and Snowflake (`oruai data`, the **Data** page, `/v1/connections`), with
   their tables read for agents. Tools `sql_schema`, `sql_query` (one
   `SELECT`, row limits, dry runs, results saved as CSV) and `sql_execute`
   (writes, with approval, on connections that allow them), and a
   **Database analyst** template. See [docs/data.md](docs/data.md).
 - **Knowledge graphs.** A model reads a collection for entities and the
-  relations between them (`gai collections graph`, the **Graph** tab,
+  relations between them (`oruai collections graph`, the **Graph** tab,
   `/v1/collections/{name}/graph`); graph search (`mode: graph`, and
   `rag_search` when a collection has a graph) also finds passages through
   those connections and lists them. **Table** tab for extraction.
@@ -207,15 +220,15 @@ initial development and will ship as 0.1.0.
   see each other's data: each gets its own database (a SQLite file, or a
   Postgres schema) and files, and is confined (no `shell`, no private
   addresses, HTTP MCP servers only, files only in its own folder, tokens
-  from its own secrets). `gai orgs`, `/v1/orgs`, monthly budgets and rate
+  from its own secrets). `oruai orgs`, `/v1/orgs`, monthly budgets and rate
   limits per organization, and branding (name, logo, colour) in the
   dashboard. See [docs/users.md](docs/users.md).
 - **Users, roles and teams.** People sign in with OIDC
   (`[server.sso.oidc]`) or through a proxy header, and are viewers,
   members, builders, admins or owners of each organization. Teams own
   assistants, workflows, knowledge and the rest, so only their builders
-  change them; team keys are limited the same way. `gai members`,
-  `gai teams`, **Settings › People & teams**.
+  change them; team keys are limited the same way. `oruai members`,
+  `oruai teams`, **Settings › People & teams**.
 - **Search chats, analytics and @mentions.** Find words across every
   conversation (**Activity › Search chats**, `GET /v1/sessions/search`),
   see how each assistant version does (runs, success, steps, latency, cost,
@@ -229,7 +242,7 @@ initial development and will ship as 0.1.0.
   changing agents, personas, workflows, skills, triggers, sources and evals
   now needs `build` (admin keys still can). **Breaking** for scripts that
   check exact scope names in `/v1/me`.
-- **Safety settings** (`[safety]` in gai.toml, `safety:` per agent, and a
+- **Safety settings** (`[safety]` in oruai.toml, `safety:` per agent, and a
   Safety section on each assistant). Personal data (emails, phones, card
   numbers, IBANs, SSNs, IPs, Aadhaar and PAN) can be noted, masked before
   the model sees it, or refused. Tool results that try to give the model
@@ -238,21 +251,21 @@ initial development and will ship as 0.1.0.
   `deny_output` and `max_tool_calls` add guardrails. Warnings show in the
   run's events. Hooks get `HookCtx::warn` and the run's safety settings.
 - **Audit log** of every change made through the API and dashboard: who,
-  what, when, the status and safe details (never secrets). `gai audit`
+  what, when, the status and safe details (never secrets). `oruai audit`
   (also `--csv`), `GET /v1/audit`, and Settings › Audit & data.
 - **Retention and forgetting people.** `retention_days` deletes old
-  conversations hourly (`gai retention sweep` to do it now); `gai
+  conversations hourly (`oruai retention sweep` to do it now); `oruai
   forget-user <id>` and `DELETE /v1/users/{id}` delete everything kept about
-  a person. `gai bundle export --redact-pii` masks personal data in bundles.
+  a person. `oruai bundle export --redact-pii` masks personal data in bundles.
 - **Evaluations.** An eval set (YAML) lists cases, each an input and how
   to judge the answer: `contains`, `regex`, `equals`, `json` field checks,
   `tool_called`, step/cost/latency limits, an LLM `judge` with a rubric,
   `grounded` (claims backed by what the agent retrieved) and `cites` (names
-  a source it used). `gai eval run <set> -a agent@v3` scores every case,
+  a source it used). `oruai eval run <set> -a agent@v3` scores every case,
   stores the results, and exits with status 1 when the pass rate is below
   the set's threshold or the score drops against `--baseline`, so it can
   gate CI. Several `-m` flags benchmark models side by side (score, cost,
-  latency). Also `gai eval list|show|save|runs|report|compare`, and
+  latency). Also `oruai eval list|show|save|runs|report|compare`, and
   `/v1/evals`, `/v1/eval-runs`. `mock/judge` grades offline for trying it
   out; see `examples/evals/calc.yaml`.
 - **Feedback on replies.** Thumbs up and down under every chat reply; a
@@ -269,7 +282,7 @@ initial development and will ship as 0.1.0.
   no network access, capped memory and CPU, and a time limit. The container
   is thrown away afterwards. The chat's files are available to the code, and
   files it writes (charts, CSVs) are saved with the run and shown in chat.
-  Configure it under `[sandbox]` in `gai.toml`. Set `backend = "local"` to
+  Configure it under `[sandbox]` in `oruai.toml`. Set `backend = "local"` to
   run code without isolation (development only; each call asks for
   approval), or `"off"` to turn the tool off.
 - A **Data analyst** template that answers questions about your data by
@@ -285,7 +298,7 @@ initial development and will ship as 0.1.0.
   private addresses are refused unless `allow_private_network` is set.
   Submitting a form asks for approval by default. The tools appear when
   Chrome or Chromium is installed; configure them under `[browser]` in
-  `gai.toml`. A **Web browser** template uses them.
+  `oruai.toml`. A **Web browser** template uses them.
 - **Personas**: reusable voices (name, avatar, greeting, tone, formality,
   length, language, do/don't rules and example replies) that any assistant
   can speak in. Give an assistant a default persona with `persona:` (and
@@ -295,52 +308,52 @@ initial development and will ship as 0.1.0.
   and rollback. The dashboard has a Personas tab with four templates,
   "Draft it for me", a live "Try it" panel, and the persona's avatar,
   greeting and starters in chat. API: `/v1/personas` and a `persona` field
-  on `POST /v1/runs`; gai.toml: `[persona] default`, `placement`.
-- **Rust SDK.** `Gai::builder()` sets the config file, data folder,
-  default model, store and extra tools in code. `gai.agent("name")` and
-  `gai.agent_spec(spec)` give an agent handle with `.run(text)`,
+  on `POST /v1/runs`; oruai.toml: `[persona] default`, `placement`.
+- **Rust SDK.** `Oruai::builder()` sets the config file, data folder,
+  default model, store and extra tools in code. `oruai.agent("name")` and
+  `oruai.agent_spec(spec)` give an agent handle with `.run(text)`,
   `.stream(text)` (events as they happen), `.session(id)`, `.persona(..)`
-  and `.model(..)`. `#[gai::tool]` turns a documented async function into
+  and `.model(..)`. `#[oruai::tool]` turns a documented async function into
   a tool: the doc comment is its description, the parameters its input
   schema, and the return value (text, numbers, JSON or a `Result`) its
-  output. `gai::client::Client` talks to a running server over HTTP: run,
+  output. `oruai::client::Client` talks to a running server over HTTP: run,
   stream, follow, cancel and approve. **Breaking:** the old
-  `Gai::agent(reference)` lookup is now `Gai::find_agent`.
-- **Bundles.** A `.gaibundle` file carries assistants and everything they
+  `Oruai::agent(reference)` lookup is now `Oruai::find_agent`.
+- **Bundles.** A `.oruaibundle` file carries assistants and everything they
   use (personas, skills, delegate assistants, workflows, knowledge
   collections with their documents, MCP servers and starting memory) to
   another OruAI server. API keys and tokens are never written: secret values
   become `${VARS}`, and the bundle lists the variables and models it needs.
-  `gai bundle export|inspect|import`, `/v1/bundles/{export,inspect,import}`,
+  `oruai bundle export|inspect|import`, `/v1/bundles/{export,inspect,import}`,
   and **Share** on the Assistants page.
-- **Docker image.** `docker build -t gai .` makes a single-binary image
+- **Docker image.** `docker build -t oruai .` makes a single-binary image
   (Debian slim, dashboard included, data in `/data`); add
   `--build-arg BROWSER=1` for the browser tools.
 - **Sources.** Keep a knowledge collection in step with a folder, a
   website (URLs, a sitemap, same-site links), a GitHub repository, a
   Confluence space or Notion pages. Re-syncs only add, replace and remove
-  what changed; `every_minutes` syncs on a schedule while `gai serve` runs.
-  `gai sources save|sync|list|show|delete` and `/v1/sources`. See
+  what changed; `every_minutes` syncs on a schedule while `oruai serve` runs.
+  `oruai sources save|sync|list|show|delete` and `/v1/sources`. See
   [docs/knowledge.md](docs/knowledge.md).
 - **Vector indexes.** `[knowledge.vector_index] backend = "qdrant"` (with
   `url`) or `"pgvector"` searches vectors there instead of scanning the
   store, which stays the source of truth: ingesting, replacing and deleting
-  documents keep the index in sync, and `gai collections reindex <name>`
+  documents keep the index in sync, and `oruai collections reindex <name>`
   (`POST /v1/collections/{name}/reindex`) fills it. If the index is down,
   search falls back to the store.
 - **Reranking.** `[knowledge.rerank]` reorders the best hybrid results with
   a rerank API (`backend = "http"`: Cohere, Jina, Voyage or TEI) or a chat
   model (`backend = "llm"`). Hits carry a `rerank_score`.
-- **Postgres.** Set `database = "postgres://user:pass@host/db"` in gai.toml
-  (or `GAI_DATABASE`) to keep everything in Postgres instead of SQLite:
+- **Postgres.** Set `database = "postgres://user:pass@host/db"` in oruai.toml
+  (or `ORUAI_DATABASE`) to keep everything in Postgres instead of SQLite:
   conversations, runs, knowledge (full-text search with tsvector), memory,
   evals, the audit log and the rest. Both backends pass the same
   conformance suite (`scripts/postgres-test.sh`). **Breaking** for anyone
   who tried the earlier groundwork: the Postgres schema was redone; drop
   that test database.
-- **SDK examples:** `cargo run -p gai --example quickstart`, `custom_tool`
+- **SDK examples:** `cargo run -p oruai --example quickstart`, `custom_tool`
   and `client`.
-- **The dashboard is built into the `gai` binary.** `gai serve` shows it
+- **The dashboard is built into the `oruai` binary.** `oruai serve` shows it
   without a `web/dist` folder next to it; build `web/` before building OruAI
   to include it (a binary built without it shows how). `--ui <dir>` still
   serves a build from disk, and `--no-ui` serves only the API.
@@ -355,7 +368,7 @@ initial development and will ship as 0.1.0.
   key, download a local model from the Ollama library, or try the demo. On a
   local server the dashboard signs itself in, with no API key to paste.
 - **Settings from the dashboard**: the default model and provider API keys
-  can be changed without editing `gai.toml` or restarting.
+  can be changed without editing `oruai.toml` or restarting.
 - **Templates** for assistants and workflows, installable in one click, and
   "Draft it for me": describe an assistant in one sentence.
 - A **step-by-step workflow editor**, alongside the YAML editor.
@@ -364,10 +377,10 @@ initial development and will ship as 0.1.0.
 
 ### Changed
 
-- The repository no longer ships a `gai.toml`: it was one developer's
+- The repository no longer ships a `oruai.toml`: it was one developer's
   machine setup (local Ollama models and a locally built sandbox image),
-  which a fresh clone picked up and then failed on. `gai.example.toml` is
-  the template; copy it to `gai.toml`, which git now ignores.
+  which a fresh clone picked up and then failed on. `oruai.example.toml` is
+  the template; copy it to `oruai.toml`, which git now ignores.
 - The dashboard is built entirely from [shadcn/ui](https://ui.shadcn.com)
   components (on Radix and Tailwind CSS) instead of the flame library and
   hand-written styles, so it builds from a plain clone with `npm install`.
@@ -386,9 +399,9 @@ initial development and will ship as 0.1.0.
   in Settings → Preferences. Old page links still work.
 - Ollama models get a 12k-token context window by default.
 - `scripts/serve.sh` keeps the Ollama address from `base_url` under
-  `[providers.ollama]` in `gai.toml`, so OruAI can use Ollama on another
+  `[providers.ollama]` in `oruai.toml`, so OruAI can use Ollama on another
   machine. Before, the script always replaced it with an Ollama it found
-  itself. `GAI_PROVIDERS__OLLAMA__BASE_URL` still overrides both.
+  itself. `ORUAI_PROVIDERS__OLLAMA__BASE_URL` still overrides both.
 
 ### Fixed
 

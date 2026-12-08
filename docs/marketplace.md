@@ -36,7 +36,7 @@ for it.
 ## Registries
 
 Add another OruAI server under **Registries** with its address and a key
-made on that server (`gai keys create --scope read` to browse and
+made on that server (`oruai keys create --scope read` to browse and
 install, `--scope run` to also rate). Keys are kept on this server and
 never shown again. Listings, details and bundles are fetched from the
 registry when you look at them; nothing is copied until you install.

@@ -1,0 +1,28 @@
+[package]
+name = "oruai-store"
+description = "Storage for oruai: repository traits, the SQLite implementation, and Postgres groundwork."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+# Postgres groundwork: agents, settings and MCP servers (see PostgresStore).
+postgres = ["sqlx/postgres"]
+
+[dependencies]
+oruai-core.workspace = true
+async-trait.workspace = true
+chrono.workspace = true
+futures.workspace = true
+getrandom.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+sqlx.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

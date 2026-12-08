@@ -1,7 +1,7 @@
 # Tools
 
 An agent lists the tools it may use in `tools:` by name, or by prefix with
-`*`. `gai tools` (or Settings → Tools in the dashboard) shows every tool
+`*`. `oruai tools` (or Settings → Tools in the dashboard) shows every tool
 this server offers and its default policy.
 
 ## Built-in tools
@@ -46,7 +46,7 @@ python = "docker.io/library/python:3.13-slim"
 
 The default Python image has no pandas or matplotlib.
 `scripts/sandbox-image.sh` builds one that does
-(`localhost/gai-sandbox-python`); point `images.python` at it. The **Data
+(`localhost/oruai-sandbox-python`); point `images.python` at it. The **Data
 analyst** template uses the sandbox.
 
 ## The browser
@@ -85,8 +85,8 @@ sent. The **Web browser** template uses these tools.
 ## MCP servers
 
 Tools from [Model Context Protocol](https://modelcontextprotocol.io)
-servers appear as `mcp__<server>__<tool>`. Add servers in `gai.toml`, with
-`gai mcp add`, or in the dashboard (Connect), which also handles OAuth
+servers appear as `mcp__<server>__<tool>`. Add servers in `oruai.toml`, with
+`oruai mcp add`, or in the dashboard (Connect), which also handles OAuth
 sign-in.
 
 ```toml
@@ -100,19 +100,19 @@ headers = { Authorization = "Bearer ${TRACKER_TOKEN}" }   # ${VAR} from the envi
 policy = "approve"                                        # or per tool in tool_policy
 ```
 
-OruAI is an MCP server too: `/mcp` over streamable HTTP, or `gai mcp serve`
+OruAI is an MCP server too: `/mcp` over streamable HTTP, or `oruai mcp serve`
 over stdio, exposing agents and workflows as tools and knowledge
 collections as resources.
 
 ## Your own tools in Rust
 
-Write a documented async function and add `#[gai::tool]`. The doc comment
+Write a documented async function and add `#[oruai::tool]`. The doc comment
 becomes the description, the parameters the input schema, and the return
 value the output.
 
 ```rust
 /// Look up an order by its number and return its status.
-#[gai::tool(idempotent)]
+#[oruai::tool(idempotent)]
 async fn order_status(
     #[arg(desc = "The order number, e.g. A-1042")] number: String,
     #[arg(default)] include_items: bool,
@@ -123,13 +123,13 @@ async fn order_status(
     Ok(format!("{number}: shipped{}", if include_items { " (2 items)" } else { "" }))
 }
 
-let gai = gai::Gai::builder().tool(order_status_tool()).build()?;
+let oruai = oruai::Oruai::builder().tool(order_status_tool()).build()?;
 ```
 
-Options: `#[gai::tool(name = "..", policy = "approve", idempotent)]`.
+Options: `#[oruai::tool(name = "..", policy = "approve", idempotent)]`.
 `Option<T>` parameters are optional, and a `ToolCtx` or `&ToolCtx`
 parameter receives the call's context (run, session, workspace, a
 cancellation token) instead of an input. Return text, numbers,
-`serde_json::Value`, `gai::tools::Json(anything_serializable)`, a
+`serde_json::Value`, `oruai::tools::Json(anything_serializable)`, a
 `ToolOutput`, or a `Result` of those; an `Err` is reported to the model as
-a failed call. For full control, implement `gai::tools::Tool` yourself.
+a failed call. For full control, implement `oruai::tools::Tool` yourself.

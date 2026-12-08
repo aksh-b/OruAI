@@ -155,7 +155,7 @@ function McpCard({ s, onChange }: { s: McpServerInfo; onChange: () => void }) {
       if (popup) popup.location.href = auth_url;
       else window.location.assign(auth_url);
       const done = (e: MessageEvent) => {
-        if (e.origin !== location.origin || e.data?.type !== 'gai-mcp-signed-in') return;
+        if (e.origin !== location.origin || e.data?.type !== 'oruai-mcp-signed-in') return;
         window.removeEventListener('message', done);
         toast.success(`Signed in to ${e.data.server}`);
         onChange();
@@ -200,7 +200,7 @@ function McpCard({ s, onChange }: { s: McpServerInfo; onChange: () => void }) {
             {state === 'connecting' && <Spinner data-icon="inline-start" />}
             {state === 'needs_auth' ? 'Needs sign-in' : state.charAt(0).toUpperCase() + state.slice(1)}
           </Badge>
-          <Badge variant="outline">{s.source === 'config' ? 'gai.toml' : 'Added here'}</Badge>
+          <Badge variant="outline">{s.source === 'config' ? 'oruai.toml' : 'Added here'}</Badge>
         </ItemTitle>
         <ItemDescription className="truncate font-mono">{target}</ItemDescription>
       </ItemContent>

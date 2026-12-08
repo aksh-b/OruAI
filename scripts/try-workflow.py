@@ -1,7 +1,7 @@
-"""Run a stored workflow on a local gai server, approve its human steps,
+"""Run a stored workflow on a local oruai server, approve its human steps,
 and print what each node did.
 
-    GAI_URL=http://127.0.0.1:8485 GAI_KEY= python scripts/try-workflow.py research-brief topic="Rust"
+    ORUAI_URL=http://127.0.0.1:8485 ORUAI_KEY= python scripts/try-workflow.py research-brief topic="Rust"
 """
 
 import json
@@ -14,10 +14,10 @@ import urllib.request
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-KEY = os.environ.get("GAI_KEY")
+KEY = os.environ.get("ORUAI_KEY")
 if KEY is None:
     KEY = open(os.path.join(HERE, "..", ".admin-key")).read().strip()
-BASE = os.environ.get("GAI_URL", "http://127.0.0.1:8484")
+BASE = os.environ.get("ORUAI_URL", "http://127.0.0.1:8484")
 
 
 def call(method, path, body=None):

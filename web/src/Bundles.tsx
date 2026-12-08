@@ -37,7 +37,7 @@ const KINDS: [keyof BundleReport['manifest']['contents'], string][] = [
 ];
 
 /**
- * Share assistants as a .gaibundle file, or bring one in. A bundle carries
+ * Share assistants as a .oruaibundle file, or bring one in. A bundle carries
  * what the assistants use (personas, skills, knowledge, connected apps) but
  * never keys or tokens.
  */
@@ -53,7 +53,7 @@ export function BundleMenu({ selected, onImported }: { selected?: string; onImpo
     try {
       const name = agents?.[0] ?? 'oruai';
       const blob = await api.exportBundle(agents ? { agents, name } : { all: true, name: 'All assistants' });
-      download(blob, `${name}.gaibundle`);
+      download(blob, `${name}.oruaibundle`);
     } catch (e) {
       toast.error((e as Error).message);
     }
@@ -96,7 +96,7 @@ export function BundleMenu({ selected, onImported }: { selected?: string; onImpo
 
   return (
     <>
-      <input ref={input} type="file" accept=".gaibundle,.zip,application/zip" hidden onChange={(e) => choose(e.target.files?.[0])} />
+      <input ref={input} type="file" accept=".oruaibundle,.zip,application/zip" hidden onChange={(e) => choose(e.target.files?.[0])} />
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline">
@@ -128,7 +128,7 @@ export function BundleMenu({ selected, onImported }: { selected?: string; onImpo
           <DialogHeader>
             <DialogTitle>{done ? `Imported ${report?.manifest.name}` : `Import ${report?.manifest.name}?`}</DialogTitle>
             <DialogDescription>
-              {report?.manifest.description ?? `Made with OruAI ${report?.manifest.gai_version}.`}
+              {report?.manifest.description ?? `Made with OruAI ${report?.manifest.oruai_version}.`}
             </DialogDescription>
           </DialogHeader>
           {report && !done && (

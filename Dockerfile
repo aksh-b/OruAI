@@ -1,7 +1,7 @@
-# gai as one container: the server with the dashboard built in.
+# oruai as one container: the server with the dashboard built in.
 #
-#   docker build -t gai .
-#   docker run -p 127.0.0.1:8484:8484 -v gai-data:/data gai serve --local
+#   docker build -t oruai .
+#   docker run -p 127.0.0.1:8484:8484 -v oruai-data:/data oruai serve --local
 #
 # Build with `--build-arg BROWSER=1` to include Chromium for the browser
 # tools (about 300 MB more). Tesseract and poppler, for reading scanned
@@ -24,8 +24,8 @@ COPY . .
 COPY --from=web /web/dist web/dist
 RUN --mount=type=cache,target=/usr/local/cargo/registry \
     --mount=type=cache,target=/src/target \
-    cargo build --release --locked -p gai-cli \
- && cp target/release/gai /usr/local/bin/gai
+    cargo build --release --locked -p oruai-cli \
+ && cp target/release/oruai /usr/local/bin/oruai
 
 # ---- runtime ----
 FROM docker.io/library/debian:bookworm-slim
@@ -44,13 +44,15 @@ RUN apt-get update \
       apt-get install -y --no-install-recommends ffmpeg; \
     fi \
  && rm -rf /var/lib/apt/lists/* \
- && useradd --system --uid 10001 --home-dir /data --create-home gai
-COPY --from=build /usr/local/bin/gai /usr/local/bin/gai
-USER gai
+ && useradd --system --uid 10001 --home-dir /data --create-home oruai
+COPY --from=build /usr/local/bin/oruai /usr/local/bin/oruai
+# The command's name before the rename, for existing scripts.
+RUN ln -s /usr/local/bin/oruai /usr/local/bin/gai
+USER oruai
 WORKDIR /data
-ENV GAI_DATA_DIR=/data \
-    GAI_BIND=0.0.0.0:8484
+ENV ORUAI_DATA_DIR=/data \
+    ORUAI_BIND=0.0.0.0:8484
 VOLUME /data
 EXPOSE 8484
-ENTRYPOINT ["tini", "--", "gai"]
+ENTRYPOINT ["tini", "--", "oruai"]
 CMD ["serve"]

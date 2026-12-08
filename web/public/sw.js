@@ -1,14 +1,14 @@
-// Shows gai's web push notifications and opens the dashboard on a click.
+// Shows oruai's web push notifications and opens the dashboard on a click.
 
 self.addEventListener('push', (event) => {
   let data = {};
   try {
     data = event.data ? event.data.json() : {};
   } catch {
-    data = { title: 'gai', body: event.data ? event.data.text() : '' };
+    data = { title: 'oruai', body: event.data ? event.data.text() : '' };
   }
   event.waitUntil(
-    self.registration.showNotification(data.title || 'gai', {
+    self.registration.showNotification(data.title || 'oruai', {
       body: data.body || '',
       tag: data.tag || undefined,
       data: { url: data.url || '/' },

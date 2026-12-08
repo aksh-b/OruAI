@@ -25,9 +25,9 @@ description: Users, signups and orders
 ```
 
 ```bash
-gai data save app.yaml          # connects and reads the tables
-gai data schema app
-gai data query app "SELECT channel, COUNT(*) FROM signups GROUP BY 1"
+oruai data save app.yaml          # connects and reads the tables
+oruai data schema app
+oruai data query app "SELECT channel, COUNT(*) FROM signups GROUP BY 1"
 ```
 
 Or in the dashboard under **Data**, or `POST /v1/connections` (admins).
@@ -92,7 +92,7 @@ A dashboard is panels of a query and a chart, refreshed on a schedule:
 name: growth
 title: Growth
 refresh_minutes: 60
-notify: { email: [ana@example.com], webhook: https://hooks.example.com/gai }
+notify: { email: [ana@example.com], webhook: https://hooks.example.com/oruai }
 panels:
   - title: Signups per day
     connection: app
@@ -108,20 +108,20 @@ panels:
 ```
 
 ```bash
-gai data save-dashboard growth.yaml
-gai data refresh growth
+oruai data save-dashboard growth.yaml
+oruai data refresh growth
 ```
 
 Or ask an agent with `save_dashboard` in its tools (the Database analyst
 has it) to "make a dashboard of daily signups and tell me if it drops
-under 50", or write one under **Data › Dashboards**. While `gai serve`
+under 50", or write one under **Data › Dashboards**. While `oruai serve`
 runs, dashboards with `refresh_minutes` refresh on their own. An alert is
 sent when its number crosses the limit, not again while it stays there,
 and again after it has come back.
 
 ## Scheduled reports
 
-Any trigger (`gai triggers`, **Automations › Schedules & webhooks**) can deliver what its run produced: the final
+Any trigger (`oruai triggers`, **Automations › Schedules & webhooks**) can deliver what its run produced: the final
 answer as the message, and the files it wrote (`write_document`'s Word or
 PDF, charts) as attachments.
 
@@ -137,17 +137,17 @@ deliver:
   email: [team@example.com]
   subject: Weekly signups
   # webhook: https://hooks.example.com/reports
-  # webhook_secret_env: REPORT_WEBHOOK_SECRET   # signs it: X-Gai-Signature: sha256=<hmac>
+  # webhook_secret_env: REPORT_WEBHOOK_SECRET   # signs it: X-Oruai-Signature: sha256=<hmac>
 ```
 
-Email goes through `[notify]` in gai.toml:
+Email goes through `[notify]` in oruai.toml:
 
 ```toml
 [notify]
-smtp_url = "smtps://gai%40example.com@smtp.example.com:465"   # smtp://host:587 for STARTTLS
-password_env = "GAI_SMTP_PASSWORD"
-from = "gai <gai@example.com>"
-# smtp_url = "file:///var/mail/gai"   # write .eml files instead, for trying it out
+smtp_url = "smtps://oruai%40example.com@smtp.example.com:465"   # smtp://host:587 for STARTTLS
+password_env = "ORUAI_SMTP_PASSWORD"
+from = "oruai <oruai@example.com>"
+# smtp_url = "file:///var/mail/oruai"   # write .eml files instead, for trying it out
 ```
 
 Webhooks get JSON: `subject`, `text`, `attachments` (name, media type and

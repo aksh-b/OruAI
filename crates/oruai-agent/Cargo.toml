@@ -1,0 +1,37 @@
+[package]
+name = "oruai-agent"
+description = "The oruai agent runtime: agent specs, the model/tool loop, budgets, approvals, context management and run events."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+base64.workspace = true
+fastrand.workspace = true
+oruai-core.workspace = true
+oruai-llm.workspace = true
+oruai-memory.workspace = true
+oruai-media.workspace = true
+zip.workspace = true
+oruai-skills.workspace = true
+oruai-store.workspace = true
+oruai-tools.workspace = true
+chrono.workspace = true
+futures.workspace = true
+minijinja.workspace = true
+regex.workspace = true
+async-trait.workspace = true
+reqwest.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_yaml.workspace = true
+toml.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+wiremock.workspace = true

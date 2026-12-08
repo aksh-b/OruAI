@@ -19,10 +19,10 @@ limits: { max_steps: 30, max_cost_usd: 1.0 }
 ```
 
 ```bash
-gai agents save researcher.yaml          # stored as researcher v1
-gai run -a researcher "What changed in Rust 1.91?"
-gai run -a researcher.yaml "..."         # or run the file without saving
-gai agents diff researcher 1 2           # also: versions, label, rollback
+oruai agents save researcher.yaml          # stored as researcher v1
+oruai run -a researcher "What changed in Rust 1.91?"
+oruai run -a researcher.yaml "..."         # or run the file without saving
+oruai agents diff researcher 1 2           # also: versions, label, rollback
 ```
 
 ## The spec
@@ -34,7 +34,7 @@ gai agents diff researcher 1 2           # also: versions, label, rollback
 | `model` | `provider/model`, an alias from `[aliases]`, or `router/<name>`. Defaults to `default_model`. |
 | `system` | The instructions, a [minijinja](https://docs.rs/minijinja) template. Variables: `agent`, `model`, `date`, `datetime`, `workspace`, `persona`, and the run's `vars`. |
 | `tools` | Tool names, or prefixes ending in `*` (`fs_*`, `browser_*`, `mcp__tracker__*`). An entry ending in `?` is optional (`mcp__github__*?`): the agent uses those tools when they exist and runs without them when they don't, instead of failing. |
-| `language` | The language it answers in: a code (`fr`, `pt-BR`) or a name (`French`). The instructions can place it with `{{ language }}`; otherwise a line asking for replies in it goes at the end. A run can pick another (`"language"` on `POST /v1/runs`), and without either the server's default applies (**Settings › Preferences**, or `language` in gai.toml). |
+| `language` | The language it answers in: a code (`fr`, `pt-BR`) or a name (`French`). The instructions can place it with `{{ language }}`; otherwise a line asking for replies in it goes at the end. A run can pick another (`"language"` on `POST /v1/runs`), and without either the server's default applies (**Settings › Preferences**, or `language` in oruai.toml). |
 | `tool_policy` | Per tool: `auto`, `approve` (a person approves each call) or `deny`. Overrides the tool's default. Keys are tool names or prefixes ending in `*` (`mcp__gmail__send*: approve`); the longest match wins. |
 | `reasoning` | `effort: off\|low\|medium\|high\|max`, optional `budget_tokens`, and `expose: true` to keep readable reasoning. Mapped to what each provider offers. |
 | `max_tokens`, `temperature` | Passed to the model. |
@@ -59,7 +59,7 @@ Tools come from the built-ins, the code sandbox, the browser, MCP servers,
 your own Rust tools, and per-agent tools that memory, knowledge and skills
 add. [Tools](tools.md) lists them. A tool whose policy is `approve` pauses
 the run until someone approves or denies the call: in the dashboard
-(Approvals, or inline in chat), with `gai run`'s prompt, or through
+(Approvals, or inline in chat), with `oruai run`'s prompt, or through
 `POST /v1/runs/{id}/approvals/{call_id}`. A paused run holds no memory and
 survives restarts.
 
@@ -82,14 +82,14 @@ memory:
 
 Blocks are always in the agent's context, and it edits them with
 `memory_append`, `memory_replace` and `memory_rethink`. Every edit is
-versioned (`gai memory history`). Archival memory is a searchable store the
+versioned (`oruai memory history`). Archival memory is a searchable store the
 agent writes to with `remember` and reads with `memory_search`.
 
 ## Knowledge
 
 ```bash
-gai ingest ./handbook -c handbook      # text, Markdown, HTML and PDF
-gai collections search handbook "parental leave"
+oruai ingest ./handbook -c handbook      # text, Markdown, HTML and PDF
+oruai collections search handbook "parental leave"
 ```
 
 An agent with `knowledge: [handbook]` gets `rag_search`, which runs hybrid
@@ -110,7 +110,7 @@ delegates:
 For fixed pipelines, use a workflow instead: a YAML graph of agent, tool,
 template, value and human-approval nodes that run in parallel when they
 can. See [examples/workflows](../examples/workflows) and
-`gai workflow --help`.
+`oruai workflow --help`.
 
 ## Personas
 
@@ -130,7 +130,7 @@ donts: [Pad answers with pleasantries]
 
 An agent picks one with `persona: concise-engineer` (or `name@v2`,
 `name@prod`). A run can override it (`persona` on `POST /v1/runs`, or
-`"none"`), and `[persona] default` in `gai.toml` (or the Personas page)
+`"none"`), and `[persona] default` in `oruai.toml` (or the Personas page)
 sets one for runs that have none. The persona goes before the instructions
 (`persona_placement: prepend`), after them (`append`), or wherever the
 system prompt says `{{ persona }}`.
@@ -138,11 +138,11 @@ system prompt says `{{ persona }}`.
 ## Versions, labels and replay
 
 Saving a stored agent makes a new version unless nothing changed. Point a
-label at a version (`gai agents label researcher prod 3`) and refer to it
+label at a version (`oruai agents label researcher prod 3`) and refer to it
 as `researcher@prod`, or to any version as `researcher@v3`. Rolling back
 saves the old spec as a new version.
 
 Every run records each model request, so it can be forked:
-`gai replay <run> --from 3 -m openai/gpt-5-mini` replays steps 1-2 from the
+`oruai replay <run> --from 3 -m openai/gpt-5-mini` replays steps 1-2 from the
 recording without calling the model and runs the rest live. The dashboard
 shows forks side by side.

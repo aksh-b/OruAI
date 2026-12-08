@@ -23,20 +23,20 @@ on: [approval, run_failed]
 agents: [triage, weekly-report]   # every run when left out; dashboards by name for alerts
 email: [ops@example.com]
 slack_env: OPS_SLACK_WEBHOOK      # or slack: https://hooks.slack.com/services/...
-webhook: https://example.com/hooks/gai
-webhook_secret_env: GAI_HOOK_SECRET
+webhook: https://example.com/hooks/oruai
+webhook_secret_env: ORUAI_HOOK_SECRET
 push: true                        # every browser that turned notifications on
 enabled: true
 ```
 
-- **Email** needs `[notify] smtp_url` in gai.toml (see below).
+- **Email** needs `[notify] smtp_url` in oruai.toml (see below).
 - **Slack** takes an [incoming webhook](https://api.slack.com/messaging/webhooks)
   URL. It is a secret, so prefer `slack_env`, the name of an environment
   variable holding it.
 - **Webhooks** get the notification as JSON: `subject`, `text`, `kind`,
   `rule`, `url` and details such as `run_id`, `agent`, `tool` or
   `dashboard`. With `webhook_secret_env` the body is signed:
-  `X-Gai-Signature: sha256=<hex HMAC-SHA256 of the body>`.
+  `X-Oruai-Signature: sha256=<hex HMAC-SHA256 of the body>`.
 - **Browser** notifications use web push. In **Settings › Notifications**
   press **Turn on** in each browser that should get them. They show up
   even when OruAI is closed, and clicking one opens the run or dashboard.
@@ -52,12 +52,12 @@ also hears about them, so one rule can cover every dashboard.
 
 ```toml
 [notify]
-smtp_url = "smtps://gai%40example.com@smtp.example.com:465"
-password_env = "GAI_SMTP_PASSWORD"
-from = "gai <gai@example.com>"
-dashboard_url = "https://gai.example.com"   # makes links in notifications absolute
+smtp_url = "smtps://oruai%40example.com@smtp.example.com:465"
+password_env = "ORUAI_SMTP_PASSWORD"
+from = "oruai <oruai@example.com>"
+dashboard_url = "https://oruai.example.com"   # makes links in notifications absolute
 push_subject = "mailto:ops@example.com"     # who push services may contact; default: from
-push_key_env = "GAI_PUSH_KEY"               # the web push key; see below
+push_key_env = "ORUAI_PUSH_KEY"               # the web push key; see below
 ```
 
 Web push signs messages with a key (VAPID). Without `push_key_env` OruAI

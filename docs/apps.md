@@ -56,7 +56,7 @@ People in your organization can use any app from the dashboard. For
 everyone else, **Share** gives the app a link:
 
 - **Make a key** to get a link with the app's own key in it
-  (`#/app/summarize?key=gai_app_…`). The key runs this app and nothing
+  (`#/app/summarize?key=oruai_app_…`). The key runs this app and nothing
   else: not other apps, not the API. It's shown once; **New key** replaces
   it and stops the old link working, **Remove key** closes the app again.
 - Or turn on **Anyone with the link**, and the link works without a key.
@@ -74,7 +74,7 @@ Every app is also an API:
 
 ```bash
 curl -X POST http://localhost:8484/v1/apps/summarize/run \
-  -H "Authorization: Bearer gai_app_…" \
+  -H "Authorization: Bearer oruai_app_…" \
   -H "content-type: application/json" \
   -d '{"url": "https://example.com", "length": "short"}'
 ```

@@ -1,13 +1,13 @@
 # Bundles
 
-A `.gaibundle` file carries agents, and everything they use, from one OruAI
+A `.oruaibundle` file carries agents, and everything they use, from one OruAI
 server to another: to share a setup with a colleague, move from a laptop to
 a server, or keep a template.
 
 ```bash
-gai bundle export -a researcher -o research.gaibundle --name "Research kit"
-gai bundle inspect research.gaibundle        # what's inside, what it needs
-gai bundle import research.gaibundle         # on the other server
+oruai bundle export -a researcher -o research.oruaibundle --name "Research kit"
+oruai bundle inspect research.oruaibundle        # what's inside, what it needs
+oruai bundle import research.oruaibundle         # on the other server
 ```
 
 In the dashboard, use **Share** on the Assistants page: export the selected
@@ -37,14 +37,14 @@ otherwise.
 
 Bundles never contain API keys or tokens. In MCP server configs, a literal
 header or environment value (`Authorization: Bearer sk-...`) is replaced by
-a variable (`${GAI_MCP_TRACKER_AUTHORIZATION}`), and values that already
+a variable (`${ORUAI_MCP_TRACKER_AUTHORIZATION}`), and values that already
 were `${VARS}` stay as they are. `bundle.toml` lists every variable the
 items read and the provider keys their models need:
 
 ```toml
 format = 1
 name = "Research kit"
-gai_version = "0.1.0"
+oruai_version = "0.1.0"
 created_at = "2026-10-24T15:41:15Z"
 
 [contents]
@@ -60,7 +60,7 @@ name = "ANTHROPIC_API_KEY"
 used_by = "models from anthropic"
 
 [[requires.env]]
-name = "GAI_MCP_TRACKER_AUTHORIZATION"
+name = "ORUAI_MCP_TRACKER_AUTHORIZATION"
 used_by = "MCP server tracker (headers Authorization)"
 ```
 
@@ -103,4 +103,4 @@ Bundles up to 200 MB (50 MB per file) are accepted. The API is
 `POST /v1/bundles/export` (JSON options, returns the zip),
 `/v1/bundles/inspect` and `/v1/bundles/import?skip_existing=true` (the zip
 as the body); all three need an `admin` key. From Rust:
-`gai::bundle::{export, inspect, import}`.
+`oruai::bundle::{export, inspect, import}`.
