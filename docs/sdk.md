@@ -6,7 +6,7 @@ repository until it is published:
 
 ```toml
 [dependencies]
-oruai = { git = "https://github.com/aksh-b/gai" }
+oruai = { git = "https://github.com/aksh-b/OruAI" }
 tokio = { version = "1", features = ["full"] }
 ```
 

@@ -11,7 +11,7 @@
 
 OruAI is a self-hostable agentic AI platform in Rust. You define agents in YAML or in Rust. They can use any model provider, call tools and MCP servers, browse the web, run code in a sandbox, remember things, search your documents and delegate to each other. You run them from a CLI, an HTTP API (including an OpenAI-compatible one), a web dashboard, or your own Rust program. It ships as one binary with one SQLite file, or runs on Postgres.
 
-Website: https://aksh-b.github.io/gai
+Website: https://aksh-b.github.io/OruAI
 
 > OruAI was called gai until December 2026. The old names still work: `gai.toml`, `GAI_*` environment variables, a `gai.db` database and `.gaibundle` files are picked up when the new ones aren't there.
 
@@ -43,8 +43,8 @@ Website: https://aksh-b.github.io/gai
 Requirements: Rust 1.91+ and, for the dashboard, Node 20+. On Linux you also need a C compiler (for SQLite) and `pkg-config`.
 
 ```bash
-git clone https://github.com/aksh-b/gai.git
-cd oruai
+git clone https://github.com/aksh-b/OruAI.git
+cd OruAI
 cargo build -p oruai-cli
 ```
 
