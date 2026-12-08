@@ -13,8 +13,6 @@ OruAI is a self-hostable agentic AI platform in Rust. You define agents in YAML 
 
 Website: https://aksh-b.github.io/OruAI
 
-> OruAI was called gai until December 2026. The old names still work: `gai.toml`, `GAI_*` environment variables, a `gai.db` database and `.gaibundle` files are picked up when the new ones aren't there.
-
 > Status: early and moving fast (v0.1, unreleased). Phases 1–14 are built, and phase 15 is under way (see [ROADMAP.md](ROADMAP.md)). See [STATUS.md](STATUS.md) for details and known gaps, and [CHANGELOG.md](CHANGELOG.md) for what is coming.
 
 ## Features
