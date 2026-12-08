@@ -1,7 +1,7 @@
 # Apps and the workflow designer
 
 An app turns an assistant or a workflow into something other people can
-use without knowing gai: a form with its own link, and an endpoint with an
+use without knowing oru: a form with its own link, and an endpoint with an
 input and output schema. The workflow designer lets you build the workflow
 behind it by dragging steps on a canvas. Neither needs YAML.
 

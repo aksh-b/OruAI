@@ -28,8 +28,8 @@ pub use event::{EventEnvelope, RunEvent};
 pub use hooks::{Blocked, HookCtx, RunHook, ToolCall};
 pub use media::MediaSettings;
 pub use multi::{
-    DelegateRef, DelegateSpec, ExternalRun, MAX_DEPTH, RemoteDelegate, RunLauncher,
-    delegate_tool_name, outcome_of, run_kind,
+    DelegateRef, DelegateSpec, ExternalRun, LIVE_LABEL, MAX_DEPTH, ROLLOUT_PREFIX, RemoteDelegate,
+    RunLauncher, delegate_tool_name, outcome_of, pick_version, rollout, run_kind,
 };
 pub use persona::{
     Formality, NO_PERSONA, PersonaDefaults, PersonaExample, PersonaRef, PersonaSpec, Placement,

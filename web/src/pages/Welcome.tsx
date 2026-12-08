@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';
@@ -86,10 +85,8 @@ export function Welcome() {
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-8 px-6 py-12">
       <header className="flex flex-col items-center gap-3 text-center">
-        <Avatar className="size-12 rounded-xl">
-          <AvatarFallback className="rounded-xl bg-primary text-xl font-semibold text-primary-foreground">g</AvatarFallback>
-        </Avatar>
-        <h1 className="text-3xl font-semibold tracking-tight">Welcome to gai</h1>
+        <img src="/logo.svg" alt="" className="size-12 rounded-xl" />
+        <h1 className="text-3xl font-semibold tracking-tight">Welcome to oru</h1>
         <p className="text-muted-foreground">Your own AI assistants, on your own server. First, choose where the AI runs.</p>
       </header>
 

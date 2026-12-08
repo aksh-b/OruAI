@@ -100,7 +100,7 @@ function ThisBrowser({ onChange }: { onChange: () => void }) {
           {!pushSupported()
             ? 'This browser cannot show notifications from websites.'
             : sub
-              ? 'Notifications from rules with "Browser" turned on show up here, even when gai is closed.'
+              ? 'Notifications from rules with "Browser" turned on show up here, even when oru is closed.'
               : 'Turn on to get notifications from rules with "Browser" turned on.'}
         </CardDescription>
         <CardAction>
@@ -212,7 +212,7 @@ function RuleCard({ rule, onSaved, onDelete }: { rule: NotificationRule; onSaved
           />
           <TextField
             label="Webhook"
-            placeholder="https://example.com/hooks/gai"
+            placeholder="https://example.com/hooks/oru"
             description="Gets the notification as JSON."
             value={r.webhook ?? ''}
             onChange={(e) => set({ webhook: e.target.value })}

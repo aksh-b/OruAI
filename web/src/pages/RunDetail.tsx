@@ -1,24 +1,12 @@
 import { useEffect, useState } from 'react';
-import { BrainIcon, GitForkIcon, HandIcon, LayersIcon, WorkflowIcon, WrenchIcon } from 'lucide-react';
-import { Bar, BarChart, XAxis, YAxis } from 'recharts';
+import { GitForkIcon } from 'lucide-react';
 import { toast } from 'sonner';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ChartContainer, ChartTooltip, type ChartConfig } from '@/components/ui/chart';
 import { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from '@/components/ui/item';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import {
-  Trace,
-  TraceCollapsible,
-  TraceCollapsibleContent,
-  TraceCollapsibleTrigger,
-  TraceDescription,
-  TraceIcon,
-  TraceLine,
-  TraceTitle,
-} from '@/components/ui/trace';
 import { api, followRun, type EventEnvelope, type GraphNode, type Step } from '../api';
 import { Dag, type NodeStatus } from '../Dag';
 import { ErrorNote, Json, Markdown, Page, PageHeader, Stat, StatusPill } from '@/components/shared';
@@ -26,6 +14,7 @@ import { IconBack, IconChat, IconStop } from '../icons';
 import { navigate } from '../router';
 import { blocksText, compactJson, duration, money, tokens, totalIn, useLoad } from '../util';
 import { modelLabel } from '../labels';
+import { rowsFromSteps, Timeline } from '../Timeline';
 import { useDevMode } from '../prefs';
 import { ForkDialog, forkOf } from './Fork';
 
@@ -173,12 +162,7 @@ export function RunDetail({ id }: { id: string }) {
                 <CardTitle>What happened</CardTitle>
               </CardHeader>
               <CardContent>
-                <Waterfall
-                  steps={steps.data ?? []}
-                  start={r.created_at}
-                  end={r.finished_at}
-                  onFork={canFork ? (n) => setForkFrom(n) : undefined}
-                />
+                <Waterfall steps={steps.data ?? []} onFork={canFork ? (n) => setForkFrom(n) : undefined} />
               </CardContent>
             </Card>
           </div>
@@ -217,113 +201,47 @@ export function RunDetail({ id }: { id: string }) {
   );
 }
 
-const KIND_ICON: Record<string, typeof BrainIcon> = {
-  model: BrainIcon,
-  tool: WrenchIcon,
-  approval: HandIcon,
-  node: WorkflowIcon,
-  compaction: LayersIcon,
-};
-
-const TIMELINE = { time: { label: 'Time', color: 'var(--chart-2)' } } satisfies ChartConfig;
-
-/** Each step as a trace line, with a timeline of when each ran. */
-function Waterfall({ steps, start, end, onFork }: { steps: Step[]; start: string; end: string | null; onFork?: (step: number) => void }) {
+/** Each step on one time axis; open a step for what went in and came out. */
+function Waterfall({ steps, onFork }: { steps: Step[]; onFork?: (step: number) => void }) {
+  const [dev] = useDevMode();
   if (!steps.length) return <p className="text-muted-foreground">No steps yet.</p>;
-  const t0 = new Date(start).getTime();
-  const at = (t?: string | null) => (t ? new Date(t).getTime() : Date.now());
-  const timeline = steps.map((s) => ({
-    label: `${s.kind} ${s.name ?? ''}`.trim(),
-    // [start, end] in seconds from the start of the run: a floating bar.
-    time: [(at(s.started_at) - t0) / 1000, (at(s.finished_at) - t0) / 1000],
-  }));
-  const span = Math.max(0.001, (Math.max(at(end), ...steps.map((s) => at(s.finished_at))) - t0) / 1000);
-  return (
-    <div className="flex flex-col gap-4">
-      <ChartContainer config={TIMELINE} className="w-full" style={{ height: Math.max(80, steps.length * 22 + 30) }}>
-        <BarChart data={timeline} layout="vertical" margin={{ left: 0, right: 8 }} barCategoryGap={3}>
-          <XAxis
-            type="number"
-            domain={[0, span]}
-            tickLine={false}
-            axisLine={false}
-            tickFormatter={(v: number) => `${v.toFixed(v < 10 ? 1 : 0)}s`}
-          />
-          <YAxis type="category" dataKey="label" hide />
-          <ChartTooltip
-            cursor={false}
-            content={({ active, payload }) => {
-              const p = payload?.[0]?.payload as { label: string; time: [number, number] } | undefined;
-              if (!active || !p) return null;
-              return (
-                <div className="rounded-lg border bg-background px-2.5 py-1.5 text-xs shadow-xl">
-                  {p.label}: {(p.time[1] - p.time[0]).toFixed(2)}s
-                </div>
-              );
-            }}
-          />
-          <Bar dataKey="time" fill="var(--color-time)" radius={3} minPointSize={3} />
-        </BarChart>
-      </ChartContainer>
-      <Trace>
-        {steps.map((s) => {
-          const Icon = KIND_ICON[s.kind] ?? BrainIcon;
-          const n = modelStep(s);
-          return (
-            <TraceCollapsible key={s.seq}>
-              <TraceCollapsibleTrigger>
-                <TraceLine status={s.status === 'started' ? 'running' : s.status === 'failed' ? 'error' : undefined}>
-                  <TraceIcon>
-                    <Icon />
-                  </TraceIcon>
-                  <TraceTitle className="font-mono">
-                    {s.kind}
-                    {n !== undefined ? ` #${n}` : ''} {s.name}
-                  </TraceTitle>
-                  {isReplayed(s) && <TraceDescription>replayed</TraceDescription>}
-                  <TraceDescription>{duration(s.started_at, s.finished_at)}</TraceDescription>
-                </TraceLine>
-              </TraceCollapsibleTrigger>
-              <TraceCollapsibleContent className="flex flex-col gap-3">
-                {onFork && n !== undefined && (
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Button variant="secondary" size="sm" onClick={() => onFork(n)}>
-                      <GitForkIcon data-icon="inline-start" />
-                      Fork from step {n}
-                    </Button>
-                    <span className="text-sm text-muted-foreground">Replays the steps before it and runs this one live again.</span>
-                  </div>
-                )}
-                {s.input !== null && (
-                  <div className="flex flex-col gap-1">
-                    <span className="text-xs font-medium text-muted-foreground">Input</span>
-                    <Json value={s.input} />
-                  </div>
-                )}
-                {s.output !== null && (
-                  <div className="flex flex-col gap-1">
-                    <span className="text-xs font-medium text-muted-foreground">
-                      Output{s.usage ? ` · ${tokens(totalIn(s.usage))} in / ${tokens(s.usage.output_tokens)} out` : ''}
-                    </span>
-                    <Json value={s.output} />
-                  </div>
-                )}
-              </TraceCollapsibleContent>
-            </TraceCollapsible>
-          );
-        })}
-      </Trace>
-    </div>
-  );
+  const rows = rowsFromSteps(steps, dev, (s) => {
+    const n = modelStep(s);
+    return (
+      <>
+        {onFork && n !== undefined && dev && (
+          <div className="flex flex-wrap items-center gap-2">
+            <Button variant="secondary" size="sm" onClick={() => onFork(n)}>
+              <GitForkIcon data-icon="inline-start" />
+              Fork from step {n}
+            </Button>
+            <span className="text-sm text-muted-foreground">Replays the steps before it and runs this one live again.</span>
+          </div>
+        )}
+        {s.input != null && (
+          <div className="flex flex-col gap-1">
+            <span className="text-xs font-medium text-muted-foreground">{s.kind === 'tool' ? 'Asked' : 'Input'}</span>
+            <Json value={s.input} />
+          </div>
+        )}
+        {s.output != null && (
+          <div className="flex flex-col gap-1">
+            <span className="text-xs font-medium text-muted-foreground">
+              {s.kind === 'tool' ? 'Got back' : 'Output'}
+              {dev && s.usage ? ` · ${tokens(totalIn(s.usage))} in / ${tokens(s.usage.output_tokens)} out` : ''}
+            </span>
+            <Json value={s.output} />
+          </div>
+        )}
+      </>
+    );
+  });
+  return <Timeline rows={rows} />;
 }
 
 /** The model step number of a model step. */
 function modelStep(s: Step): number | undefined {
   return s.kind === 'model' ? ((s.input as { step?: number } | null)?.step ?? undefined) : undefined;
-}
-
-function isReplayed(s: Step): boolean {
-  return !!(s.input as { replayed_from?: string } | null)?.replayed_from;
 }
 
 /** Runs forked from this one. */

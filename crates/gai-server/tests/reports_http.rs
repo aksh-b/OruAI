@@ -384,4 +384,28 @@ async fn suggestions_inbox() {
         .await
         .unwrap();
     assert_eq!(missing.status(), 404);
+
+    // A question asked again and again suggests a schedule, unless it was
+    // only being tried out.
+    let ask = |test: bool| {
+        post(
+            "/v1/runs",
+            json!({"agent": "buyer", "input": "How much stock is left?", "test": test}),
+        )
+    };
+    let scheduled = || async {
+        list().await.as_array().unwrap().iter().any(|s| {
+            s["title"]
+                .as_str()
+                .is_some_and(|t| t.starts_with("Schedule"))
+        })
+    };
+    for _ in 0..4 {
+        assert!(ask(true).await.unwrap().status().is_success());
+    }
+    assert!(!scheduled().await, "test runs suggested a schedule");
+    for _ in 0..4 {
+        assert!(ask(false).await.unwrap().status().is_success());
+    }
+    assert!(scheduled().await, "four real asks suggest a schedule");
 }

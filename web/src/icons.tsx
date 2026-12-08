@@ -1,5 +1,5 @@
 // The dashboard's icons, from Lucide (the icon set the shadcn components use).
-// Named for what they mean in gai, so pages don't depend on Lucide's names.
+// Named for what they mean in oru, so pages don't depend on Lucide's names.
 
 import {
   ArrowLeftIcon,
@@ -13,6 +13,14 @@ import {
   ClockIcon,
   CpuIcon,
   HandIcon,
+  HouseIcon,
+  InboxIcon,
+  LayoutGridIcon,
+  ThumbsDownIcon,
+  ThumbsUpIcon,
+  ActivityIcon,
+  AppWindowIcon,
+  PinIcon,
   HistoryIcon,
   ImageIcon,
   KeyRoundIcon,
@@ -83,3 +91,11 @@ export const IconMoon = icon(MoonIcon);
 export const IconClip = icon(PaperclipIcon);
 export const IconUpload = icon(UploadIcon);
 export const IconStore = icon(StoreIcon);
+export const IconHome = icon(HouseIcon);
+export const IconBuild = icon(LayoutGridIcon);
+export const IconInbox = icon(InboxIcon);
+export const IconActivity = icon(ActivityIcon);
+export const IconThumbUp = icon(ThumbsUpIcon);
+export const IconThumbDown = icon(ThumbsDownIcon);
+export const IconApp = icon(AppWindowIcon);
+export const IconPin = icon(PinIcon);

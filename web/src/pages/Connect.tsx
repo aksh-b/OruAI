@@ -3,7 +3,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { api } from '../api';
 import { useLoad } from '../util';
 
-/** How MCP clients and other agents reach gai. */
+/** How MCP clients and other agents reach oru. */
 export function Connect() {
   const agents = useLoad(() => api.agents(), []);
   const origin = location.origin;
@@ -28,15 +28,15 @@ export function Connect() {
         <CardContent className="flex flex-col gap-3">
           <Snippet
             title="Claude Code"
-            code={`claude mcp add --transport http gai ${origin}/mcp \\
-  --header "Authorization: Bearer <your gai API key>"`}
+            code={`claude mcp add --transport http oru ${origin}/mcp \\
+  --header "Authorization: Bearer <your oru API key>"`}
           />
           <Snippet
             title="Any client that runs a command (stdio)"
             code={JSON.stringify({ mcpServers: { gai: { command: 'gai', args: ['mcp', 'serve'] } } }, null, 2)}
           />
           <p className="text-sm text-muted-foreground">
-            On this machine gai runs in a container, so the command is <code>scripts/gai.sh mcp serve</code> from the gai folder. Calls that
+            On this machine oru runs in a container, so the command is <code>scripts/gai.sh mcp serve</code> from the repo folder. Calls that
             need a tool approval wait in the Approvals inbox.
           </p>
         </CardContent>
@@ -46,8 +46,8 @@ export function Connect() {
         <CardHeader>
           <CardTitle>A2A</CardTitle>
           <CardDescription>
-            Other agents discover gai from its agent card and send tasks over JSON-RPC (<code>message/send</code>,{' '}
-            <code>message/stream</code>, <code>tasks/get</code>, <code>tasks/cancel</code>). A task is a gai run; its context is the
+            Other agents discover oru from its agent card and send tasks over JSON-RPC (<code>message/send</code>,{' '}
+            <code>message/stream</code>, <code>tasks/get</code>, <code>tasks/cancel</code>). A task is an oru run; its context is the
             conversation.
           </CardDescription>
         </CardHeader>
@@ -59,12 +59,12 @@ export function Connect() {
           <Snippet
             title="Try it"
             code={`curl ${origin}/a2a/${names[0] ?? '<agent>'} \\
-  -H "Authorization: Bearer <your gai API key>" \\
+  -H "Authorization: Bearer <your oru API key>" \\
   -H 'content-type: application/json' \\
   -d '{"jsonrpc":"2.0","id":1,"method":"message/send","params":{"message":{"role":"user","messageId":"1","parts":[{"kind":"text","text":"Hello"}]}}}'`}
           />
           <Snippet
-            title="Calling remote A2A agents from gai"
+            title="Calling remote A2A agents from oru"
             code={`# gai.toml: each becomes a tool a2a__<name>
 [a2a_agents.travel]
 url = "https://agents.example.com/.well-known/agent-card.json"

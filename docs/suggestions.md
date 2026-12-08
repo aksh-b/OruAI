@@ -5,9 +5,9 @@ suggestion says what to do and why, and has a button that does it:
 starts an assistant with a message, adds a template, or opens a page.
 **Dismiss** removes it.
 
-## From how gai is used
+## From how oru is used
 
-gai looks at the last month of use and suggests:
+oru looks at the last month of use and suggests:
 
 - **improving an assistant** when at least 5 of its runs finished and
   more than 30% failed, or when more than 30% of at least 5 ratings were

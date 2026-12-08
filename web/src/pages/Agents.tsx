@@ -105,7 +105,8 @@ export function Agents({ selected, creating = false }: { selected?: string; crea
       toast.success(selected === 'new' ? `Created ${r.name}` : `Saved ${r.name}${dev ? ` v${r.version}` : ''}`);
       setNote('');
       list.reload();
-      navigate(`/assistants/${encodeURIComponent(r.name)}`);
+      // A new assistant opens on its workbench; an edit stays in the editor.
+      navigate(`/assistants/${encodeURIComponent(r.name)}${selected === 'new' ? '' : '/edit'}`);
     } catch (e) {
       setParseError((e as Error).message);
     } finally {
@@ -200,9 +201,9 @@ export function Agents({ selected, creating = false }: { selected?: string; crea
               {current && (
                 <CardAction className="flex flex-wrap items-center justify-end gap-2">
                   <Ownership kind="agent" name={current.summary.name} />
-                  <Button variant="outline" size="sm" onClick={() => navigate(`/chat?agent=${encodeURIComponent(current.summary.name)}`)}>
+                  <Button variant="outline" size="sm" onClick={() => navigate(`/assistants/${encodeURIComponent(current.summary.name)}`)}>
                     <IconChat data-icon="inline-start" />
-                    Chat
+                    Workbench
                   </Button>
                   <ConfirmAction
                     title={`Delete ${current.summary.name}?`}
@@ -291,7 +292,7 @@ export function Agents({ selected, creating = false }: { selected?: string; crea
 
 const BUILDER: AgentSpec = {
   name: 'assistant-builder',
-  system: `You design AI assistants for the gai platform. Reply with only a YAML document in a \`\`\`yaml code block, with these keys:
+  system: `You design AI assistants for the oru platform. Reply with only a YAML document in a \`\`\`yaml code block, with these keys:
 name (lowercase-with-dashes), description (one sentence), system (the assistant's instructions, written to the assistant, 3-8 sentences),
 tools (a list chosen only from: calculator, current_time, fs_read, fs_write, fs_edit, fs_list, http_fetch, rag_search).
 Choose only the tools the assistant needs. Nothing else.`,

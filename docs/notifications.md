@@ -1,6 +1,6 @@
 # Notifications
 
-Notification rules say who hears about what happens in gai, and how.
+Notification rules say who hears about what happens in oru, and how.
 Set them up under **Settings › Notifications**, or with the API.
 
 ## Events
@@ -39,7 +39,7 @@ enabled: true
   `X-Gai-Signature: sha256=<hex HMAC-SHA256 of the body>`.
 - **Browser** notifications use web push. In **Settings › Notifications**
   press **Turn on** in each browser that should get them. They show up
-  even when gai is closed, and clicking one opens the run or dashboard.
+  even when oru is closed, and clicking one opens the run or dashboard.
   Approval notifications stay on screen until dismissed. Browsers need
   https, or `localhost`.
 
@@ -60,7 +60,7 @@ push_subject = "mailto:ops@example.com"     # who push services may contact; def
 push_key_env = "GAI_PUSH_KEY"               # the web push key; see below
 ```
 
-Web push signs messages with a key (VAPID). Without `push_key_env` gai
+Web push signs messages with a key (VAPID). Without `push_key_env` oru
 makes one the first time it is needed and keeps it in the organization's
 database. If you run several servers on separate databases, or want to
 keep the key outside the database, set `push_key_env` to a P-256 private

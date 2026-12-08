@@ -1157,7 +1157,7 @@ pub fn document() -> Value {
     json!({
         "openapi": "3.1.0",
         "info": {
-            "title": "gai",
+            "title": "oru",
             "version": env!("CARGO_PKG_VERSION"),
             "description": "The gai agent platform API. Authenticate with `Authorization: Bearer <api key>`."
         },

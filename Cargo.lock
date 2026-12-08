@@ -1386,6 +1386,7 @@ dependencies = [
  "async-trait",
  "base64 0.22.1",
  "chrono",
+ "fastrand",
  "futures",
  "gai-core",
  "gai-llm",

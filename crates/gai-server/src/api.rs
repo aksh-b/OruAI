@@ -20,7 +20,7 @@ use gai::tools::ToolPolicy;
 use gai::tools::mcp::{McpServer, McpServerConfig, McpServerInfo};
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
-use serde_json::{Map, Value};
+use serde_json::{Map, Value, json};
 use tokio::sync::mpsc;
 
 use crate::AppState;
@@ -226,6 +226,10 @@ pub struct CreateRun {
     pub user_id: Option<String>,
     /// POST the outcome (a `RunOutcome`) here when the run ends.
     pub callback_url: Option<String>,
+    /// A try-out (a test chat, checking a draft): marked `source: "test"`
+    /// so suggestions leave it out.
+    #[serde(default)]
+    pub test: bool,
 }
 
 #[derive(Deserialize, JsonSchema)]
@@ -556,7 +560,7 @@ async fn create_run(
     p.check_budget()?;
     let (mut spec, version) = match body.agent {
         None => (s.gai.default_agent(), None),
-        Some(AgentRef::Name(r)) => s.gai.find_agent(&r).await?,
+        Some(AgentRef::Name(r)) => s.gai.find_agent_for(&r, body.session_id.as_deref()).await?,
         Some(AgentRef::Spec(spec)) => (*spec, None),
     };
     if let Some(m) = body.model {
@@ -575,6 +579,9 @@ async fn create_run(
     req.callback_url = body.callback_url;
     req.persona = body.persona;
     req.language = body.language;
+    if body.test {
+        req.metadata.insert("source".into(), json!("test"));
+    }
     p.stamp(&mut req.metadata);
     // Spend is charged to the key by the runtime's finish hook (see
     // `router`), so every mode and resumed runs are charged alike.

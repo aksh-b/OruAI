@@ -1,4 +1,4 @@
-// Typed client for the gai HTTP API.
+// Typed client for the oru HTTP API.
 //
 // Shapes that map one-to-one onto the server's come from api.gen.ts, which
 // `npm run gen:api` generates from /openapi.json; when the Rust API changes,
@@ -599,6 +599,45 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
 const get = <T,>(path: string) => request<T>('GET', path);
 
 /** A request whose answer is plain text. */
+/** The label on an agent's published version (the server's `LIVE_LABEL`). */
+export const LIVE = 'live';
+
+const saveAgentVersion = (spec: AgentSpec, note?: string) =>
+  request<{ name: string; version: number }>('POST', `/v1/agents${note ? `?note=${encodeURIComponent(note)}` : ''}`, spec);
+
+const setLabel = (name: string, label: string, version: number) =>
+  request<unknown>('POST', `/v1/agents/${encodeURIComponent(name)}/labels/${encodeURIComponent(label)}`, { version });
+
+/** Move the `live` label to `version` when the agent uses one. */
+async function agentLabels(name: string): Promise<Record<string, number> | undefined> {
+  const list = await get<{ summary: AgentSummary }[]>('/v1/agents');
+  return list.find((a) => a.summary.name === name)?.summary.labels;
+}
+
+async function followLive(name: string, version: number) {
+  const labels = await agentLabels(name);
+  if (labels && labels[LIVE] !== undefined) {
+    await setLabel(name, LIVE, version);
+    await clearRollouts(name, labels);
+  }
+}
+
+/** Labels `rollout-<percent>`: that share of new conversations runs its version (the server's `ROLLOUT_PREFIX`). */
+export const ROLLOUT = 'rollout-';
+
+export function rolloutOf(labels: Record<string, number>): { share: number; version: number } | null {
+  for (const [k, version] of Object.entries(labels)) {
+    const share = k.startsWith(ROLLOUT) ? Number(k.slice(ROLLOUT.length)) : NaN;
+    if (Number.isInteger(share) && share >= 1 && share <= 100) return { share, version };
+  }
+  return null;
+}
+
+async function clearRollouts(name: string, labels?: Record<string, number>) {
+  for (const k of Object.keys(labels ?? (await agentLabels(name)) ?? {}))
+    if (k.startsWith(ROLLOUT)) await request<unknown>('DELETE', `/v1/agents/${encodeURIComponent(name)}/labels/${encodeURIComponent(k)}`);
+}
+
 async function requestText(method: string, path: string): Promise<string> {
   const res = await fetch(path, { method, headers: headers(false) });
   unauthorized(res);
@@ -680,17 +719,48 @@ export const api = {
   agents: () => get<{ summary: AgentSummary; spec: AgentSpec | null }[]>('/v1/agents'),
   defaultAgent: () => get<AgentSpec>('/v1/agents/default'),
   agentVersions: (name: string) => get<AgentVersion[]>(`/v1/agents/${encodeURIComponent(name)}/versions`),
-  saveAgent: (spec: AgentSpec, note?: string) =>
-    request<{ name: string; version: number }>(
-      'POST',
-      `/v1/agents${note ? `?note=${encodeURIComponent(note)}` : ''}`,
-      spec,
-    ),
+  /**
+   * Save and publish: the new version goes live. (When the agent has a
+   * `live` label it moves along, so saving here never leaves a draft.)
+   */
+  saveAgent: async (spec: AgentSpec, note?: string) => {
+    const saved = await saveAgentVersion(spec, note);
+    await followLive(saved.name, saved.version);
+    return saved;
+  },
+  /**
+   * Save a draft: a new version that customers don't get until it is
+   * published. The version running now is pinned with the `live` label
+   * first, so it keeps running.
+   */
+  saveAgentDraft: async (spec: AgentSpec, note?: string) => {
+    const list = await get<{ summary: AgentSummary }[]>('/v1/agents');
+    const current = list.find((a) => a.summary.name === spec.name)?.summary;
+    if (current && current.labels[LIVE] === undefined) await setLabel(spec.name, LIVE, current.latest_version);
+    return saveAgentVersion(spec, note);
+  },
+  /** Make `version` the one a bare name runs. */
+  publishAgent: async (name: string, version: number) => {
+    await setLabel(name, LIVE, version);
+    await clearRollouts(name);
+  },
+  /** Give `version` to `share`% of new conversations; the rest stay on live. */
+  startRollout: async (name: string, version: number, share: number) => {
+    const labels = await agentLabels(name);
+    // Pin what everyone runs now before the draft gets a share.
+    if (labels && labels[LIVE] === undefined) await setLabel(name, LIVE, Math.max(1, version - 1));
+    await clearRollouts(name, labels);
+    await setLabel(name, `${ROLLOUT}${share}`, version);
+  },
+  stopRollout: (name: string) => clearRollouts(name),
   deleteAgent: (name: string) => request<void>('DELETE', `/v1/agents/${encodeURIComponent(name)}`),
   agentDiff: (name: string, from?: number, to?: number) =>
     get<VersionDiff>(`/v1/agents/${encodeURIComponent(name)}/diff?${versionPair(from, to)}`),
-  rollbackAgent: (name: string, version: number) =>
-    request<{ name: string; version: number }>('POST', `/v1/agents/${encodeURIComponent(name)}/rollback`, { version }),
+  rollbackAgent: async (name: string, version: number) => {
+    const r = await request<{ name: string; version: number }>('POST', `/v1/agents/${encodeURIComponent(name)}/rollback`, { version });
+    await followLive(r.name, r.version);
+    return r;
+  },
   setAgentLabel: (name: string, label: string, version: number | null) =>
     version === null
       ? request<unknown>('DELETE', `/v1/agents/${encodeURIComponent(name)}/labels/${encodeURIComponent(label)}`)
@@ -757,7 +827,7 @@ export const api = {
   sessions: (limit = 100) => get<Session[]>(`/v1/sessions?limit=${limit}`),
   messages: (id: string) => get<StoredMessage[]>(`/v1/sessions/${id}/messages`),
   deleteSession: (id: string) => request<void>('DELETE', `/v1/sessions/${id}`),
-  runs: (q: { session_id?: string; status?: string; fork_of?: string; limit?: number } = {}) => {
+  runs: (q: { agent?: string; session_id?: string; status?: string; fork_of?: string; limit?: number } = {}) => {
     const p = new URLSearchParams();
     for (const [k, v] of Object.entries(q)) if (v !== undefined) p.set(k, String(v));
     return get<Run[]>(`/v1/runs?${p}`);
@@ -1019,6 +1089,8 @@ export interface StartRun {
   /** A stored persona, an unsaved one to try, or `none`. */
   persona?: string | PersonaSpec;
   auto_approve?: boolean;
+  /** A try-out: kept out of suggestions. */
+  test?: boolean;
 }
 
 /** Parse a `text/event-stream` body, calling `onEvent` for each event. */

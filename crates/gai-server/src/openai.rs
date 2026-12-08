@@ -538,9 +538,9 @@ async fn list_models(Tenant(s): Tenant) -> ApiResult<Json<Value>> {
         .into_iter()
         .map(|e| json!({"id": e.info.id, "object": "model", "created": 0, "owned_by": e.info.provider}))
         .collect();
-    data.push(json!({"id": "agent:assistant", "object": "model", "created": 0, "owned_by": "gai"}));
+    data.push(json!({"id": "agent:assistant", "object": "model", "created": 0, "owned_by": "oru"}));
     for a in s.rt.store().list_agents().await? {
-        data.push(json!({"id": format!("agent:{}", a.name), "object": "model", "created": 0, "owned_by": "gai"}));
+        data.push(json!({"id": format!("agent:{}", a.name), "object": "model", "created": 0, "owned_by": "oru"}));
     }
     Ok(Json(json!({"object": "list", "data": data})))
 }

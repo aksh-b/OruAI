@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ComponentType, type SVGProps } from 'react';
-import { PlugZapIcon, UnplugIcon } from 'lucide-react';
+import { PinOffIcon, PlugZapIcon, UnplugIcon } from 'lucide-react';
 import { CommandMenu, type CommandEntry } from '@/components/command-menu';
 import { TabBar } from '@/components/fields';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -13,6 +13,8 @@ import {
   SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarMenuAction,
   SidebarHeader,
   SidebarInset,
   SidebarMenu,
@@ -30,11 +32,27 @@ import { KeyDialog } from './KeyDialog';
 import { modelLabel } from './labels';
 import { applyTheme, isDark, setDevMode, useDevMode, useTheme, type Theme } from './prefs';
 import { navigate, useRoute, type Route } from './router';
+import { noteVisit, togglePin, usePins, useRecent, type Shortcut } from './shortcuts';
 import { Apps } from './pages/Apps';
 import { Marketplace } from './pages/Marketplace';
 import { Prompts } from './pages/Prompts';
 import { PublicApp } from './pages/PublicApp';
-import { IconAgent, IconBook, IconData, IconChat, IconFlow, IconGear, IconMoon, IconRuns, IconSearch, IconStack, IconStore, IconSun } from './icons';
+import {
+  IconActivity,
+  IconAgent,
+  IconApp,
+  IconBook,
+  IconBuild,
+  IconData,
+  IconFlow,
+  IconGear,
+  IconHome,
+  IconInbox,
+  IconMoon,
+  IconSearch,
+  IconStack,
+  IconSun,
+} from './icons';
 import { MediaStudio } from './pages/MediaStudio';
 import { Triggers } from './pages/Triggers';
 import { Connect } from './pages/Connect';
@@ -47,6 +65,9 @@ import { Tools } from './pages/Tools';
 import { UsagePage } from './pages/Usage';
 import { Keys } from './pages/Keys';
 import { Approvals } from './pages/Approvals';
+import { Inbox, useInboxCount } from './pages/Inbox';
+import { Library } from './pages/Library';
+import { FixReply, Review, Workbench } from './pages/Workbench';
 import { Knowledge } from './pages/Knowledge';
 import { Memory } from './pages/Memory';
 import { Personas } from './pages/Personas';
@@ -67,67 +88,68 @@ import { ModelsSettings, Preferences } from './pages/Settings';
 
 type Icon = ComponentType<SVGProps<SVGSVGElement>>;
 
-/** Top-level sections. Each owns some route ids (old ones keep working). */
+/**
+ * Five places, by what you are doing: talking (Home), making (Build),
+ * watching (Runs), deciding (Inbox) and configuring (Settings). Each owns
+ * some route ids, so every old link still opens.
+ */
 const NAV: { id: string; label: string; icon: Icon; routes: string[]; tabs?: { id: string; label: string }[] }[] = [
-  { id: 'chat', label: t('Chat'), icon: IconChat, routes: ['chat', 'playground'] },
+  { id: 'chat', label: t('Home'), icon: IconHome, routes: ['chat', 'playground'] },
   {
-    id: 'assistants',
-    label: t('Assistants'),
-    icon: IconAgent,
-    routes: ['assistants', 'agents', 'personas', 'prompts', 'memory', 'skills', 'evals'],
-    tabs: [
-      { id: 'assistants', label: t('Assistants') },
-      { id: 'personas', label: t('Personas') },
-      { id: 'prompts', label: t('Prompts') },
-      { id: 'memory', label: t('Memory') },
-      { id: 'skills', label: t('Skills') },
-      { id: 'evals', label: t('Tests') },
+    id: 'build',
+    label: t('Build'),
+    icon: IconBuild,
+    routes: [
+      'build',
+      'assistants',
+      'agents',
+      'personas',
+      'prompts',
+      'memory',
+      'skills',
+      'evals',
+      'automations',
+      'workflows',
+      'apps',
+      'schedules',
+      'triggers',
+      'knowledge',
+      'recordings',
+      'data',
+      'dashboards',
+      'marketplace',
     ],
-  },
-  {
-    id: 'automations',
-    label: t('Automations'),
-    icon: IconFlow,
-    routes: ['automations', 'workflows', 'apps', 'schedules', 'triggers'],
     tabs: [
+      { id: 'build', label: t('Library') },
+      { id: 'assistants', label: t('Assistants') },
       { id: 'automations', label: t('Workflows') },
       { id: 'apps', label: t('Apps') },
-      { id: 'schedules', label: t('Schedules & webhooks') },
+      { id: 'knowledge', label: t('Knowledge') },
+      { id: 'data', label: t('Data') },
+      { id: 'marketplace', label: t('Marketplace') },
     ],
   },
-  {
-    id: 'knowledge',
-    label: t('Knowledge'),
-    icon: IconStack,
-    routes: ['knowledge', 'recordings'],
-    tabs: [
-      { id: 'knowledge', label: t('Documents') },
-      { id: 'recordings', label: t('Recordings') },
-    ],
-  },
-  {
-    id: 'data',
-    label: t('Data'),
-    icon: IconData,
-    routes: ['data', 'dashboards'],
-    tabs: [
-      { id: 'data', label: t('Databases') },
-      { id: 'dashboards', label: t('Dashboards') },
-    ],
-  },
-  { id: 'marketplace', label: t('Marketplace'), icon: IconStore, routes: ['marketplace'] },
   {
     id: 'activity',
-    label: t('Activity'),
-    icon: IconRuns,
-    routes: ['activity', 'runs', 'search', 'analytics', 'approvals', 'suggestions', 'usage'],
+    label: t('Runs'),
+    icon: IconActivity,
+    routes: ['activity', 'runs', 'search', 'analytics', 'usage'],
     tabs: [
       { id: 'activity', label: t('History') },
       { id: 'search', label: t('Search chats') },
       { id: 'analytics', label: t('By assistant') },
-      { id: 'approvals', label: t('Needs your OK') },
-      { id: 'suggestions', label: t('Suggestions') },
       { id: 'usage', label: t('Spending') },
+    ],
+  },
+  {
+    id: 'inbox',
+    label: t('Inbox'),
+    icon: IconInbox,
+    routes: ['inbox', 'approvals', 'suggestions'],
+    tabs: [
+      { id: 'inbox', label: t('Needs you') },
+      { id: 'approvals', label: t('Approvals') },
+      { id: 'suggestions', label: t('Suggestions') },
     ],
   },
   {
@@ -159,6 +181,34 @@ const TAB_ALIAS: Record<string, string> = {
   playground: 'chat',
 };
 
+/**
+ * The parts of a Build tab: shown as a second row under it, and the tab
+ * stays lit on them (a persona is part of building assistants).
+ */
+const PARTS: Record<string, { id: string; label: string }[]> = {
+  assistants: [
+    { id: 'assistants', label: t('Assistants') },
+    { id: 'personas', label: t('Personas') },
+    { id: 'prompts', label: t('Prompts') },
+    { id: 'skills', label: t('Skills') },
+    { id: 'memory', label: t('Memory') },
+    { id: 'evals', label: t('Tests') },
+  ],
+  automations: [
+    { id: 'automations', label: t('Workflows') },
+    { id: 'schedules', label: t('Schedules & webhooks') },
+  ],
+  knowledge: [
+    { id: 'knowledge', label: t('Documents') },
+    { id: 'recordings', label: t('Recordings') },
+  ],
+  data: [
+    { id: 'data', label: t('Databases') },
+    { id: 'dashboards', label: t('Dashboards') },
+  ],
+};
+const PART_OF: Record<string, string> = Object.fromEntries(Object.entries(PARTS).flatMap(([tab, parts]) => parts.map((p) => [p.id, tab])));
+
 type Boot = 'loading' | 'ready';
 
 export function App() {
@@ -172,12 +222,16 @@ function Dashboard({ route }: { route: Route }) {
   const raw = route.parts[0] ?? 'chat';
   const [boot, setBoot] = useState<Boot>('loading');
   const [health, setHealth] = useState<{ ok: boolean; version?: string; model?: string | null; auth?: string }>({ ok: true });
-  const [pending, setPending] = useState(0);
   const [palette, setPalette] = useState(false);
   const [agents, setAgents] = useState<string[]>([]);
   const [dev] = useDevMode();
   const [me, setMe] = useState<Me>();
   const [theme, setTheme] = useTheme();
+  const pending = useInboxCount(boot === 'ready');
+  const pins = usePins();
+  const recent = useRecent().filter((r) => !pins.some((p) => p.href === r.href));
+  const routeKey = route.parts.slice(0, 2).join('/');
+  useEffect(() => noteVisit(route.parts), [routeKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     applyTheme();
@@ -229,18 +283,6 @@ function Dashboard({ route }: { route: Route }) {
   }, [boot]);
 
   useEffect(() => {
-    if (boot !== 'ready') return;
-    const poll = () =>
-      api
-        .approvals()
-        .then((a) => setPending(a.length))
-        .catch(() => {});
-    poll();
-    const t = setInterval(poll, 4000);
-    return () => clearInterval(t);
-  }, [boot]);
-
-  useEffect(() => {
     const check = () =>
       api
         .health()
@@ -262,6 +304,9 @@ function Dashboard({ route }: { route: Route }) {
   const section = NAV.find((n) => n.routes.includes(raw))?.id ?? (raw === 'welcome' ? 'welcome' : 'chat');
   const tab = TAB_ALIAS[raw] ?? raw;
   const nav = NAV.find((n) => n.id === section);
+  // The Build tab a part belongs to (personas → Assistants).
+  const lit = PART_OF[tab] ?? tab;
+  const parts = section === 'build' && !route.parts[1] ? PARTS[lit] : undefined;
 
   const commands = useMemo<CommandEntry[]>(() => {
     const go = (to: string) => () => navigate(to);
@@ -273,6 +318,9 @@ function Dashboard({ route }: { route: Route }) {
         onSelect: go(`/${t.id}`),
       })),
     );
+    for (const [tab, list] of Object.entries(PARTS))
+      for (const p of list)
+        if (p.id !== tab) pages.push({ id: `go-${p.id}`, group: 'Go to', label: `${t('Build')} › ${p.label}`, onSelect: go(`/${p.id}`) });
     const themes: { id: Theme; label: string }[] = [
       { id: 'system', label: 'Theme: match the system' },
       { id: 'light', label: 'Theme: light' },
@@ -282,7 +330,13 @@ function Dashboard({ route }: { route: Route }) {
       { id: 'new-chat', group: 'Do', label: 'New chat', onSelect: go('/chat'), keywords: ['message', 'talk'] },
       { id: 'new-assistant', group: 'Do', label: 'New assistant', onSelect: go('/assistants?new=1'), keywords: ['agent', 'create'] },
       { id: 'new-persona', group: 'Do', label: 'New persona', onSelect: go('/personas?new=1'), keywords: ['voice', 'tone', 'character'] },
-      { id: 'new-prompt', group: 'Do', label: 'New prompt', onSelect: go('/prompts?new=1'), keywords: ['instructions', 'template', 'system'] },
+      {
+        id: 'new-prompt',
+        group: 'Do',
+        label: 'New prompt',
+        onSelect: go('/prompts?new=1'),
+        keywords: ['instructions', 'template', 'system'],
+      },
       { id: 'new-app', group: 'Do', label: 'New app', onSelect: go('/apps?new=1'), keywords: ['publish', 'form', 'share', 'endpoint'] },
       {
         id: 'add-knowledge',
@@ -299,12 +353,7 @@ function Dashboard({ route }: { route: Route }) {
         keywords: ['key', 'ollama', 'provider', 'setup'],
       },
       ...pages,
-      ...agents.map((a) => ({
-        id: `agent-${a}`,
-        group: 'Chat with',
-        label: a,
-        onSelect: go(`/chat?agent=${encodeURIComponent(a)}`),
-      })),
+      ...agents.map((a) => ({ id: `agent-${a}`, group: 'Chat with', label: a, onSelect: go(`/chat?agent=${encodeURIComponent(a)}`) })),
       {
         id: 'dev',
         group: 'Preferences',
@@ -338,22 +387,36 @@ function Dashboard({ route }: { route: Route }) {
             <Runs />
           );
         break;
-      case 'assistants':
-        page = (
-          <Agents selected={route.parts[1] ? decodeURIComponent(route.parts[1]) : undefined} creating={route.query.get('new') === '1'} />
-        );
+      case 'build':
+        page = <Library />;
         break;
+      case 'inbox':
+        page = <Inbox />;
+        break;
+      case 'assistants': {
+        const name = route.parts[1] ? decodeURIComponent(route.parts[1]) : undefined;
+        const sub = route.parts[2];
+        if (!name || name === 'new' || sub === 'edit') page = <Agents selected={name} creating={route.query.get('new') === '1'} />;
+        else if (sub === 'fix' && route.parts[3]) page = <FixReply name={name} runId={route.parts[3]} />;
+        else if (sub === 'review') page = <Review name={name} />;
+        else page = <Workbench name={name} />;
+        break;
+      }
       case 'automations':
         page = <Workflows selected={route.parts[1] ? decodeURIComponent(route.parts[1]) : undefined} />;
         break;
       case 'prompts':
-        page = <Prompts selected={route.parts[1] ? decodeURIComponent(route.parts[1]) : undefined} creating={route.query.get('new') === '1'} />;
+        page = (
+          <Prompts selected={route.parts[1] ? decodeURIComponent(route.parts[1]) : undefined} creating={route.query.get('new') === '1'} />
+        );
         break;
       case 'marketplace':
         page = <Marketplace />;
         break;
       case 'apps':
-        page = <Apps selected={route.parts[1] ? decodeURIComponent(route.parts[1]) : undefined} creating={route.query.get('new') === '1'} />;
+        page = (
+          <Apps selected={route.parts[1] ? decodeURIComponent(route.parts[1]) : undefined} creating={route.query.get('new') === '1'} />
+        );
         break;
       case 'dashboards':
         page = <DashboardsPage selected={route.parts[1] ? decodeURIComponent(route.parts[1]) : undefined} />;
@@ -439,10 +502,19 @@ function Dashboard({ route }: { route: Route }) {
       items={nav.tabs.map((t) => ({
         id: t.id,
         label: t.label,
-        badge: t.id === 'approvals' && pending > 0 ? <Badge>{pending}</Badge> : undefined,
+        badge: t.id === 'inbox' && pending > 0 ? <Badge>{pending}</Badge> : undefined,
       }))}
+      value={lit}
+      onValueChange={(id) => navigate(`/${id}`)}
+    />
+  );
+  const partTabs = parts && boot === 'ready' && (
+    <TabBar
+      aria-label={nav?.tabs?.find((x) => x.id === lit)?.label}
+      items={parts.map((p) => ({ id: p.id, label: p.label }))}
       value={tab}
       onValueChange={(id) => navigate(`/${id}`)}
+      className="pt-3"
     />
   );
 
@@ -461,7 +533,7 @@ function Dashboard({ route }: { route: Route }) {
               <SidebarMenuButton size="lg" asChild>
                 <a href="#/chat">
                   <Avatar className="rounded-lg">
-                    {logo || brand === 'gai' ? (
+                    {logo || brand === 'oru' ? (
                       <img src={logo || '/logo.svg'} alt="" className="size-full rounded-lg object-contain" />
                     ) : (
                       <AvatarFallback className="rounded-lg bg-primary font-semibold text-primary-foreground">
@@ -490,7 +562,7 @@ function Dashboard({ route }: { route: Route }) {
             <SidebarMenuItem>
               <SidebarMenuButton variant="outline" onClick={() => setPalette(true)}>
                 <IconSearch />
-                <span>Search or jump to…</span>
+                <span>Search or run…</span>
                 <Kbd className="ml-auto">Ctrl K</Kbd>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -515,9 +587,7 @@ function Dashboard({ route }: { route: Route }) {
                         <span>{label}</span>
                       </a>
                     </SidebarMenuButton>
-                    {id === 'activity' && pending > 0 && (
-                      <SidebarMenuBadge title={`${pending} waiting for your OK`}>{pending}</SidebarMenuBadge>
-                    )}
+                    {id === 'inbox' && pending > 0 && <SidebarMenuBadge title={`${pending} waiting for you`}>{pending}</SidebarMenuBadge>}
                   </SidebarMenuItem>
                 ))}
                 {dev && (
@@ -533,6 +603,8 @@ function Dashboard({ route }: { route: Route }) {
               </SidebarMenu>
             </SidebarGroupContent>
           </SidebarGroup>
+          <ShortcutGroup label="Pinned" items={pins} here={routeKey} pinned />
+          <ShortcutGroup label="Recent" items={recent} here={routeKey} />
         </SidebarContent>
         <SidebarFooter>
           <Item size="xs">
@@ -587,7 +659,12 @@ function Dashboard({ route }: { route: Route }) {
           <SidebarTrigger />
           <span className="font-semibold">{brand}</span>
         </header>
-        {tabs && <div className="sticky top-0 z-10 border-b bg-background px-6 pt-2 md:px-8">{tabs}</div>}
+        {tabs && (
+          <div className="sticky top-0 z-10 border-b bg-background px-6 pt-2 md:px-8">
+            {tabs}
+            {partTabs && <div className="pb-3">{partTabs}</div>}
+          </div>
+        )}
         {page}
       </SidebarInset>
       <CommandMenu open={palette} onOpenChange={setPalette} items={commands} placeholder="Search pages, assistants and actions…" />
@@ -597,7 +674,55 @@ function Dashboard({ route }: { route: Route }) {
   );
 }
 
-/** The product name the organization shows, else gai. */
+/** The product name the organization shows, else oru. */
 function brandName(me?: Me) {
-  return (me?.org.settings as OrgSettings | null)?.branding?.product_name?.trim() || 'gai';
+  return (me?.org.settings as OrgSettings | null)?.branding?.product_name?.trim() || 'oru';
+}
+
+const SHORTCUT_ICON: Record<string, Icon> = {
+  Assistant: IconAgent,
+  Workflow: IconFlow,
+  App: IconApp,
+  Knowledge: IconStack,
+  Database: IconData,
+};
+
+/** Pinned or recently opened things, under the five places. */
+function ShortcutGroup({ label, items, here, pinned }: { label: string; items: Shortcut[]; here: string; pinned?: boolean }) {
+  if (!items.length) return null;
+  return (
+    <SidebarGroup className="group-data-[collapsible=icon]:hidden">
+      <SidebarGroupLabel>{label}</SidebarGroupLabel>
+      <SidebarGroupContent>
+        <SidebarMenu aria-label={label}>
+          {items.map((s) => {
+            const Icon = SHORTCUT_ICON[s.kind] ?? IconBuild;
+            const active = s.href.slice(1) === here;
+            return (
+              <SidebarMenuItem key={s.href}>
+                <SidebarMenuButton asChild size="sm" isActive={active} tooltip={`${s.kind}: ${s.name}`}>
+                  <a
+                    href={`#${s.href}`}
+                    aria-current={active ? 'page' : undefined}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigate(s.href);
+                    }}
+                  >
+                    <Icon />
+                    <span>{s.name}</span>
+                  </a>
+                </SidebarMenuButton>
+                {pinned && (
+                  <SidebarMenuAction showOnHover aria-label={`Unpin ${s.name}`} title="Unpin" onClick={() => togglePin(s)}>
+                    <PinOffIcon />
+                  </SidebarMenuAction>
+                )}
+              </SidebarMenuItem>
+            );
+          })}
+        </SidebarMenu>
+      </SidebarGroupContent>
+    </SidebarGroup>
+  );
 }

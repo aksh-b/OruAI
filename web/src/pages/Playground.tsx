@@ -60,6 +60,7 @@ import {
   type Usage,
 } from '../api';
 import {
+  IconActivity,
   IconBrain,
   IconCheck,
   IconClip,
@@ -85,6 +86,7 @@ import { ago, blocksText, money, tokens, totalIn } from '../util';
 import { stashDraft } from './Agents';
 import { ReplyRating } from '../Feedback';
 import { VoiceChat, type VoiceState } from '../voice';
+import { rowsFromEvents, span, Timeline } from '../Timeline';
 
 type Item =
   | { kind: 'user'; text: string; media?: ContentBlock[]; files?: string[] }
@@ -112,6 +114,7 @@ interface PendingFile {
   knowledge?: boolean;
 }
 
+const STEPS_KEY = 'gai.chatSteps';
 const ZERO: Usage = { input_tokens: 0, output_tokens: 0, cache_read_tokens: 0, cache_write_tokens: 0, reasoning_tokens: 0 };
 
 const SUGGESTIONS_TOOLS = [
@@ -230,6 +233,25 @@ export function Playground({ route }: { route: Route }) {
   const [voiceLevel, setVoiceLevel] = useState(0);
   const filePicker = useRef<HTMLInputElement>(null);
   const sessionRef = useRef<string | null>(sessionParam);
+  // The latest run's events, for the steps panel (text deltas left out).
+  const [trace, setTrace] = useState<EventEnvelope[]>([]);
+  const freshTrace = useRef(false);
+  const [showSteps, setShowSteps] = useState(() => {
+    try {
+      return localStorage.getItem(STEPS_KEY) !== '0';
+    } catch {
+      return true;
+    }
+  });
+  const toggleSteps = () =>
+    setShowSteps((v) => {
+      try {
+        localStorage.setItem(STEPS_KEY, v ? '0' : '1');
+      } catch {
+        /* this page only */
+      }
+      return !v;
+    });
   // Tools the person said may run without asking, for this chat.
   const allowed = useRef(new Set<string>());
 
@@ -269,14 +291,26 @@ export function Playground({ route }: { route: Route }) {
     sessionRef.current = sessionParam;
     allowed.current = new Set();
     setUsage({ usage: ZERO, cost: 0 });
+    setTrace([]);
     if (!sessionParam) {
       setItems([]);
       return;
     }
+    const abort = new AbortController();
     api
       .messages(sessionParam)
-      .then((m) => setItems(itemsFromHistory(m)))
+      .then((m) => {
+        setItems(itemsFromHistory(m));
+        const last = [...m].reverse().find((x) => x.run_id)?.run_id;
+        if (last) {
+          const got: EventEnvelope[] = [];
+          followRun(last, (e) => e.type !== 'text_delta' && e.type !== 'reasoning_delta' && got.push(e), abort.signal)
+            .then(() => setTrace(got))
+            .catch(() => {});
+        }
+      })
       .catch((e: Error) => toast.error(e.message));
+    return () => abort.abort();
   }, [sessionParam]);
 
   const activeSpec = useMemo(
@@ -302,6 +336,12 @@ export function Playground({ route }: { route: Route }) {
 
   const onEvent = useCallback(
     (e: EventEnvelope) => {
+      if (e.type === 'run_started' && freshTrace.current) {
+        freshTrace.current = false;
+        setTrace([e]);
+      } else if (e.type !== 'text_delta' && e.type !== 'reasoning_delta') {
+        setTrace((t) => [...t, e]);
+      }
       switch (e.type) {
         case 'run_started':
           setRunning((r) => (r ? { ...r, runId: e.run_id } : r));
@@ -458,6 +498,7 @@ export function Playground({ route }: { route: Route }) {
     ]);
     const abort = new AbortController();
     setRunning({ abort });
+    freshTrace.current = true;
     try {
       await streamRun(
         {
@@ -646,7 +687,7 @@ export function Playground({ route }: { route: Route }) {
   const lastReply = items.map((i) => i.kind).lastIndexOf('assistant');
 
   return (
-    <div className="grid h-svh min-h-0 md:grid-cols-[16rem_minmax(0,1fr)]">
+    <div className={`grid h-svh min-h-0 md:grid-cols-[16rem_minmax(0,1fr)] ${showSteps ? 'xl:grid-cols-[16rem_minmax(0,1fr)_22rem]' : ''}`}>
       <aside className="hidden min-h-0 flex-col gap-3 border-r p-3 md:flex">
         <Button
           variant="secondary"
@@ -724,6 +765,21 @@ export function Playground({ route }: { route: Route }) {
               </div>
             </TooltipTrigger>
             <TooltipContent>When off, it asks before doing anything that needs your OK</TooltipContent>
+          </Tooltip>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant={showSteps ? 'secondary' : 'ghost'}
+                size="sm"
+                className="hidden xl:inline-flex"
+                aria-pressed={showSteps}
+                onClick={toggleSteps}
+              >
+                <IconActivity data-icon="inline-start" />
+                Steps
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>{showSteps ? 'Hide' : 'Show'} what it did, step by step</TooltipContent>
           </Tooltip>
           {dev ? (
             <Badge variant="outline" className="font-mono" title="Tokens this conversation (since opened)">
@@ -812,7 +868,9 @@ export function Playground({ route }: { route: Route }) {
                           canSpeak={!!media?.speech}
                           persona={voice}
                           rate={
-                            b.item.kind === 'assistant' && b.item.runId && finalReply.get(b.item.runId) === b.index ? b.item.runId : undefined
+                            b.item.kind === 'assistant' && b.item.runId && finalReply.get(b.item.runId) === b.index
+                              ? b.item.runId
+                              : undefined
                           }
                           onRegenerate={
                             b.item.kind === 'assistant' && b.item.runId && b.index === lastReply && !running
@@ -877,7 +935,10 @@ export function Playground({ route }: { route: Route }) {
                 }
               </span>
               <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted" aria-hidden="true">
-                <div className="h-full rounded-full bg-primary transition-[width] duration-75" style={{ width: `${Math.round(voiceLevel * 100)}%` }} />
+                <div
+                  className="h-full rounded-full bg-primary transition-[width] duration-75"
+                  style={{ width: `${Math.round(voiceLevel * 100)}%` }}
+                />
               </div>
               <span className="hidden text-xs text-muted-foreground md:inline">Talk over it to interrupt</span>
               <Button size="sm" variant="outline" type="button" onClick={() => voiceChat.current?.stop()}>
@@ -911,7 +972,9 @@ export function Playground({ route }: { route: Route }) {
             <InputGroupTextarea
               value={input}
               placeholder={
-                running ? 'Working… you can type your next message' : 'Message  (Enter to send, Shift+Enter for a new line, @name for another assistant)'
+                running
+                  ? 'Working… you can type your next message'
+                  : 'Message  (Enter to send, Shift+Enter for a new line, @name for another assistant)'
               }
               rows={Math.min(8, Math.max(1, input.split('\n').length))}
               onChange={(e) => setInput(e.target.value)}
@@ -959,7 +1022,13 @@ export function Playground({ route }: { route: Route }) {
               {recorder.supported && voiceState === 'closed' && (
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <InputGroupButton type="button" size="icon-sm" aria-label="Talk with the assistant" onClick={startVoice} disabled={!!running}>
+                    <InputGroupButton
+                      type="button"
+                      size="icon-sm"
+                      aria-label="Talk with the assistant"
+                      onClick={startVoice}
+                      disabled={!!running}
+                    >
                       <AudioLinesIcon />
                     </InputGroupButton>
                   </TooltipTrigger>
@@ -999,7 +1068,71 @@ export function Playground({ route }: { route: Route }) {
           </Empty>
         )}
       </section>
+      {showSteps && <StepsPanel events={trace} working={!!running} dev={dev} />}
     </div>
+  );
+}
+
+/** Beside the chat: what the latest reply did, live, on one time axis. */
+function StepsPanel({ events, working, dev }: { events: EventEnvelope[]; working: boolean; dev: boolean }) {
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => {
+    if (!working) return;
+    const t = setInterval(() => setNow(Date.now()), 250);
+    return () => clearInterval(t);
+  }, [working]);
+  const rows = rowsFromEvents(events, dev, (_kind, asked, got) => (
+    <>
+      {asked && <p className="text-xs text-muted-foreground">{asked}</p>}
+      <pre className="max-h-48 overflow-auto rounded-md bg-muted p-2 text-xs whitespace-pre-wrap">{got || '(nothing)'}</pre>
+    </>
+  ));
+  const started = events.find((e) => e.type === 'run_started');
+  const finished = events.find((e) => e.type === 'run_finished');
+  const runId = started?.run_id;
+  const total = started ? (finished ? new Date(finished.ts).getTime() : now) - new Date(started.ts).getTime() : 0;
+  const cost =
+    finished && finished.type === 'run_finished' ? finished.cost : events.reduce((c, e) => c + (e.type === 'usage' ? (e.cost ?? 0) : 0), 0);
+  const tools = rows.filter((r) => r.kind === 'tool').length;
+  return (
+    <aside className="hidden min-h-0 flex-col border-l xl:flex" aria-label="Steps">
+      <div className="flex items-baseline justify-between gap-2 border-b px-4 py-3">
+        <h2 className="text-sm font-medium">{working ? 'Working on it' : 'Last reply'}</h2>
+        {started && (
+          <span className="text-xs tabular-nums text-muted-foreground">
+            {working ? `${span(total)}…` : span(total)}
+            {cost > 0 && ` · ${money(cost)}`}
+          </span>
+        )}
+      </div>
+      <ScrollArea className="min-h-0 flex-1">
+        <div className="flex flex-col gap-3 px-4 py-3">
+          {rows.length ? (
+            <>
+              <p className="text-xs text-muted-foreground">
+                {rows.filter((r) => r.kind === 'model').length} thinking step
+                {rows.filter((r) => r.kind === 'model').length === 1 ? '' : 's'}
+                {tools > 0 && `, ${tools} tool${tools === 1 ? '' : 's'} used`}. Open a step to see what it got back.
+              </p>
+              <Timeline rows={rows} compact now={now} />
+            </>
+          ) : (
+            <p className="text-sm text-muted-foreground">
+              {working
+                ? 'Starting…'
+                : 'Send a message and each step it takes shows up here as it happens: thinking, tools, and waiting for you.'}
+            </p>
+          )}
+        </div>
+      </ScrollArea>
+      {runId && !working && (
+        <div className="border-t px-4 py-2">
+          <Button variant="link" size="sm" className="px-0" asChild>
+            <a href={`#/activity/${runId}`}>Open the full run</a>
+          </Button>
+        </div>
+      )}
+    </aside>
   );
 }
 

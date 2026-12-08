@@ -2,7 +2,7 @@
 
 An **eval set** is a list of questions for an assistant, each with a way
 to judge the answer. Run it whenever you change the assistant or try a new
-model, and gai tells you what passed, what got worse, and what it cost.
+model, and oru tells you what passed, what got worse, and what it cost.
 
 ```yaml
 # support.yaml

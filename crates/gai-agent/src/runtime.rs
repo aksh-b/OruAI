@@ -97,6 +97,9 @@ impl Default for RuntimeConfig {
 /// Called with the outcome of every run that finishes in this process.
 pub type FinishHook = Arc<dyn Fn(RunOutcome) -> BoxFuture<'static, ()> + Send + Sync>;
 
+/// Run metadata copied onto the session a run starts.
+const SESSION_ORIGIN: [&str; 3] = ["source", "eval_run", "fork"];
+
 /// Tools the runtime builds for each run from the agent's `memory`,
 /// `knowledge` and `skills` settings, rather than taking from the registry.
 const AGENT_TOOLS: [&str; 17] = [
@@ -966,12 +969,22 @@ impl Runtime {
                 let first_text: String =
                     req.input.iter().filter_map(ContentBlock::as_text).collect();
                 let title: String = first_text.chars().take(80).collect();
+                // Where the conversation came from, so lists of real
+                // conversations can leave out schedules, tests and forks.
+                let origin: Map<String, Value> = SESSION_ORIGIN
+                    .iter()
+                    .filter_map(|k| req.metadata.get(*k).map(|v| ((*k).to_owned(), v.clone())))
+                    .collect();
                 store
                     .create_session(NewSession {
                         agent: Some(spec.name.clone()),
                         title: (!title.is_empty()).then_some(title),
                         user_id: req.user_id.clone(),
-                        metadata: Value::Null,
+                        metadata: if origin.is_empty() {
+                            Value::Null
+                        } else {
+                            Value::Object(origin)
+                        },
                     })
                     .await?
             }

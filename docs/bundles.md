@@ -1,6 +1,6 @@
 # Bundles
 
-A `.gaibundle` file carries agents, and everything they use, from one gai
+A `.gaibundle` file carries agents, and everything they use, from one oru
 server to another: to share a setup with a colleague, move from a laptop to
 a server, or keep a template.
 

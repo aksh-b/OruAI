@@ -2,7 +2,7 @@
 
 The marketplace shares ready-made assistants, workflows, prompts and the
 rest as **listings**: [bundles](bundles.md) with a title, tags, versions
-and ratings. Every gai server has one, and can install from other gai
+and ratings. Every oru server has one, and can install from other oru
 servers' marketplaces, called **registries**.
 
 ## Installing
@@ -35,13 +35,13 @@ for it.
 
 ## Registries
 
-Add another gai server under **Registries** with its address and a key
+Add another oru server under **Registries** with its address and a key
 made on that server (`gai keys create --scope read` to browse and
 install, `--scope run` to also rate). Keys are kept on this server and
 never shown again. Listings, details and bundles are fetched from the
 registry when you look at them; nothing is copied until you install.
 
-A team can run one gai server as its registry: publish there, and add it
+A team can run one oru server as its registry: publish there, and add it
 as a registry everywhere else.
 
 ## API

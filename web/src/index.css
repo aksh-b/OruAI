@@ -31,6 +31,8 @@
     --color-info: var(--info);
     --color-warning: var(--warning);
     --color-warning-foreground: var(--warning-foreground);
+    --color-ember: var(--ember);
+    --color-ember-tint: var(--ember-tint);
     --color-accent-foreground: var(--accent-foreground);
     --color-accent: var(--accent);
     --color-muted-foreground: var(--muted-foreground);
@@ -54,92 +56,102 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/*
+ * Sky: cool, clear neutrals with one accent, the blue of the star in the
+ * logo. The accent (still called "ember" in code) means "an agent is
+ * acting" or "the action we suggest"; it is never decoration.
+ */
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --success: oklch(0.6 0.15 152);
-    --info: oklch(0.58 0.14 250);
-    --warning: oklch(0.72 0.17 60);
-    --warning-foreground: oklch(0.47 0.12 55);
+    --background: #f3f6fb;
+    --foreground: #13234a;
+    --card: #ffffff;
+    --card-foreground: #13234a;
+    --popover: #ffffff;
+    --popover-foreground: #13234a;
+    --primary: #2563eb;
+    --primary-foreground: #ffffff;
+    --secondary: #e8eef7;
+    --secondary-foreground: #13234a;
+    --muted: #e8eef7;
+    --muted-foreground: #5d6b84;
+    --accent: #dde6f2;
+    --accent-foreground: #13234a;
+    --destructive: #b91c1c;
+    --success: #15803d;
+    --info: #0e7490;
+    --warning: #d97706;
+    --warning-foreground: #b45309;
+    /* An agent at work: live dots, running steps, its marks in a reply. */
+    --ember: #3b82f6;
+    --ember-tint: #e6effd;
     /* Syntax colours for the code editor. */
     --code-key: oklch(0.45 0.15 260);
     --code-string: oklch(0.48 0.13 150);
     --code-number: oklch(0.52 0.15 45);
     --code-keyword: oklch(0.5 0.17 320);
     --code-comment: oklch(0.55 0 0);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
+    --border: #d8e1ee;
+    --input: #c5d1e2;
+    --ring: #2563eb;
+    --chart-1: #3b82f6;
+    --chart-2: #0d9488;
+    --chart-3: #7c3aed;
+    --chart-4: #d97706;
+    --chart-5: #64748b;
     --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+    --sidebar: #e8eef7;
+    --sidebar-foreground: #13234a;
+    --sidebar-primary: #2563eb;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #ffffff;
+    --sidebar-accent-foreground: #13234a;
+    --sidebar-border: #d8e1ee;
+    --sidebar-ring: #2563eb;
 }
 
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --success: oklch(0.72 0.15 152);
-    --info: oklch(0.7 0.13 250);
-    --warning: oklch(0.78 0.15 65);
-    --warning-foreground: oklch(0.82 0.13 70);
+    --background: #0b1220;
+    --foreground: #e6edf7;
+    --card: #111a2e;
+    --card-foreground: #e6edf7;
+    --popover: #111a2e;
+    --popover-foreground: #e6edf7;
+    --primary: #60a5fa;
+    --primary-foreground: #0b1220;
+    --secondary: #16213a;
+    --secondary-foreground: #e6edf7;
+    --muted: #16213a;
+    --muted-foreground: #8a98b3;
+    --accent: #1c2944;
+    --accent-foreground: #e6edf7;
+    --destructive: #f87171;
+    --success: #4ade80;
+    --info: #22d3ee;
+    --warning: #fbbf24;
+    --warning-foreground: #fcd34d;
+    --ember: #60a5fa;
+    --ember-tint: rgb(96 165 250 / 14%);
     --code-key: oklch(0.78 0.11 250);
     --code-string: oklch(0.8 0.12 150);
     --code-number: oklch(0.8 0.12 60);
     --code-keyword: oklch(0.78 0.13 320);
     --code-comment: oklch(0.62 0 0);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+    --border: #1e2a44;
+    --input: #2a3956;
+    --ring: #60a5fa;
+    --chart-1: #60a5fa;
+    --chart-2: #2dd4bf;
+    --chart-3: #a78bfa;
+    --chart-4: #fbbf24;
+    --chart-5: #94a3b8;
+    --sidebar: #0e1628;
+    --sidebar-foreground: #e6edf7;
+    --sidebar-primary: #60a5fa;
+    --sidebar-primary-foreground: #0b1220;
+    --sidebar-accent: #16213a;
+    --sidebar-accent-foreground: #e6edf7;
+    --sidebar-border: #1e2a44;
+    --sidebar-ring: #60a5fa;
 }
 
 @layer base {
@@ -152,4 +164,15 @@
   html {
     @apply font-sans;
     }
+}
+/* A live agent: the dot pulses while something runs. */
+@keyframes ember-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.animate-ember {
+  animation: ember-pulse 1.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-ember { animation: none; }
 }

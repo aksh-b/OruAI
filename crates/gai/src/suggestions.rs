@@ -406,7 +406,12 @@ async fn usage(store: &SharedStore, rt: &Runtime) -> Result<Vec<Suggestion>, Err
     let mut titles: BTreeMap<(String, String), u32> = BTreeMap::new();
     let month = Utc::now() - Duration::days(30);
     for s in store.list_sessions(None, 500).await? {
-        if s.created_at < month || s.metadata["source"] == "trigger" {
+        let made = s.metadata["source"] == "trigger" || s.metadata["source"] == "test";
+        if s.created_at < month
+            || made
+            || !s.metadata["eval_run"].is_null()
+            || !s.metadata["fork"].is_null()
+        {
             continue;
         }
         if let (Some(agent), Some(title)) = (s.agent, s.title) {

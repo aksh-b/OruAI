@@ -49,7 +49,7 @@ export function Audit() {
 
   return (
     <Page wide>
-      <PageHeader title="Audit & data" subtitle="Who changed what through the API and this dashboard, and the data gai keeps about people." />
+      <PageHeader title="Audit & data" subtitle="Who changed what through the API and this dashboard, and the data oru keeps about people." />
       <Card>
         <CardHeader>
           <CardTitle>Changes</CardTitle>
@@ -130,7 +130,7 @@ export function Audit() {
           <CardFooter>
             <ConfirmAction
               title={`Forget ${user || 'this user'}?`}
-              description="Everything gai keeps about them is deleted for good."
+              description="Everything oru keeps about them is deleted for good."
               action="Forget"
               destructive
               onConfirm={async () => {

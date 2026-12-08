@@ -1,11 +1,11 @@
 # Model servers
 
-gai can run open models itself: it starts **llama.cpp**, **vLLM** or
+oru can run open models itself: it starts **llama.cpp**, **vLLM** or
 **Ollama** in a container, checks that the server answers, and adds its
 models to the catalog. Start, stop and watch them under **Settings › AI
 models › Model servers**, with the machine's GPUs shown above them.
 
-It needs Docker or Podman where gai runs (the same engine as the code
+It needs Docker or Podman where oru runs (the same engine as the code
 sandbox). Model servers belong to the default organization and are managed
 by its admins.
 
@@ -41,7 +41,7 @@ they were stopped.
 
 ## GPUs
 
-GPU status comes from `nvidia-smi` on the machine gai runs on: each GPU's
+GPU status comes from `nvidia-smi` on the machine oru runs on: each GPU's
 memory, use and temperature. Containers get GPUs through the engine, which
 needs the [NVIDIA Container
 Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html);
@@ -56,7 +56,7 @@ bind = "127.0.0.1"                          # the host address servers are publi
 host = "127.0.0.1"                          # how gai reaches them
 ```
 
-When gai itself runs in a container (as `scripts/serve.sh` does), set
+When oru itself runs in a container (as `scripts/serve.sh` does), set
 `host = "host.containers.internal"` (Podman) or `host.docker.internal`
 (Docker), and `bind = "0.0.0.0"` so the published port is reachable from
 there. Anything that can reach that port can use the model, so keep it off

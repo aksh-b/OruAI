@@ -42,7 +42,7 @@ export function KeyDialog() {
             <DialogDescription>
               {auth?.oidc
               ? 'Sign in with your work account, or paste an access key. A key is kept in this browser only.'
-              : 'This gai server is shared, so it needs an access key. Ask whoever runs it for one, and paste it here. It is kept in this browser only.'}
+              : 'This oru server is shared, so it needs an access key. Ask whoever runs it for one, and paste it here. It is kept in this browser only.'}
             </DialogDescription>
           </DialogHeader>
           {auth?.oidc && (

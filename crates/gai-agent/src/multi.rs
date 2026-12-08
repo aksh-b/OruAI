@@ -22,6 +22,42 @@ use crate::spec::AgentSpec;
 /// How deep agents may delegate to agents (a workflow node counts as one).
 pub const MAX_DEPTH: u64 = 5;
 
+/// The label that marks an agent's published version. A bare name runs it;
+/// newer versions are drafts until the label moves.
+pub const LIVE_LABEL: &str = "live";
+
+/// `rollout-<percent>` (e.g. `rollout-10`) points at a version that a bare
+/// name runs for that share of conversations, the rest staying on
+/// [`LIVE_LABEL`]: publishing to a few first.
+pub const ROLLOUT_PREFIX: &str = "rollout-";
+
+/// The version a bare name runs, given the agent's labels: during a
+/// rollout, its version for that share of conversations and the live one
+/// for the rest. `previous`, the version this conversation already used,
+/// keeps a conversation on one side.
+pub fn pick_version(
+    labels: &std::collections::BTreeMap<String, u32>,
+    previous: Option<u32>,
+) -> Option<u32> {
+    let live = labels.get(LIVE_LABEL).copied();
+    let Some((share, version)) = rollout(labels) else {
+        return live;
+    };
+    match previous {
+        Some(p) if p == version || Some(p) == live => Some(p),
+        _ if fastrand::u32(0..100) < share => Some(version),
+        _ => live,
+    }
+}
+
+/// The rollout label, if any, as (percent, version).
+pub fn rollout(labels: &std::collections::BTreeMap<String, u32>) -> Option<(u32, u32)> {
+    labels.iter().find_map(|(k, v)| {
+        let share = k.strip_prefix(ROLLOUT_PREFIX)?.parse::<u32>().ok()?;
+        (1..=100).contains(&share).then_some((share, *v))
+    })
+}
+
 /// An agent another agent can hand tasks to.
 ///
 /// ```yaml
@@ -208,9 +244,24 @@ impl Runtime {
     /// (`name`, `name@v3`, `name@<label>`); or `<name>.yaml|.yml|.toml|.json`
     /// in one of the agent folders. Returns the spec and, for stored agents,
     /// the version.
+    ///
+    /// A bare `name` runs the version labelled [`LIVE_LABEL`] when the agent
+    /// has one, so newer versions stay drafts until that label moves to
+    /// them; without the label it runs the latest version. While a
+    /// `rollout-N` label is set, N% of runs get its version instead.
     pub async fn resolve_agent(
         &self,
         reference: &str,
+    ) -> Result<(AgentSpec, Option<u32>), AgentError> {
+        self.resolve_agent_for(reference, None).await
+    }
+
+    /// [`resolve_agent`](Self::resolve_agent) for a turn of `session`,
+    /// which stays on the side of a rollout it started on.
+    pub async fn resolve_agent_for(
+        &self,
+        reference: &str,
+        session: Option<&str>,
     ) -> Result<(AgentSpec, Option<u32>), AgentError> {
         let path = Path::new(reference);
         if path.is_file() {
@@ -221,7 +272,25 @@ impl Runtime {
             None => (reference, None),
         };
         let version = match selector {
-            None => None,
+            None => {
+                let agents = self.store().list_agents().await?;
+                let labels = agents.iter().find(|a| a.name == name).map(|a| &a.labels);
+                let previous = match (labels.and_then(rollout), session) {
+                    (Some(_), Some(id)) => self
+                        .store()
+                        .list_runs(RunFilter {
+                            session_id: Some(id.to_owned()),
+                            agent: Some(name.to_owned()),
+                            limit: Some(1),
+                            ..Default::default()
+                        })
+                        .await?
+                        .first()
+                        .and_then(|r| r.agent_version),
+                    _ => None,
+                };
+                labels.and_then(|l| pick_version(l, previous))
+            }
             Some(s) => match s.strip_prefix('v').and_then(|v| v.parse::<u32>().ok()) {
                 Some(v) => Some(v),
                 None => {
@@ -472,5 +541,45 @@ impl Runtime {
             emitter: Emitter::new(run_id, tx, self.store().clone(), seq),
             cancel,
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::collections::BTreeMap;
+
+    fn labels(pairs: &[(&str, u32)]) -> BTreeMap<String, u32> {
+        pairs.iter().map(|(k, v)| ((*k).to_owned(), *v)).collect()
+    }
+
+    #[test]
+    fn rollouts_split_new_conversations_and_keep_old_ones() {
+        assert_eq!(rollout(&labels(&[("rollout-10", 3)])), Some((10, 3)));
+        assert_eq!(
+            rollout(&labels(&[
+                ("rollout-0", 3),
+                ("rollout-x", 3),
+                ("rollout-101", 3)
+            ])),
+            None
+        );
+
+        let none = labels(&[(LIVE_LABEL, 1), ("rollout-0", 2)]);
+        let all = labels(&[(LIVE_LABEL, 1), ("rollout-100", 2)]);
+        assert_eq!(pick_version(&none, None), Some(1));
+        assert_eq!(pick_version(&all, None), Some(2));
+        assert_eq!(pick_version(&all, Some(1)), Some(1), "stays on live");
+        assert_eq!(
+            pick_version(&all, Some(7)),
+            Some(2),
+            "an old version draws again"
+        );
+
+        let ten = labels(&[(LIVE_LABEL, 1), ("rollout-10", 2)]);
+        let got = (0..2000)
+            .filter(|_| pick_version(&ten, None) == Some(2))
+            .count();
+        assert!((100..320).contains(&got), "{got} of 2000");
     }
 }

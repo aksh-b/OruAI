@@ -1,6 +1,6 @@
 // The marketplace: bundles of assistants, workflows, prompts and the rest,
 // published as rated listings. This server's own listings, and those of
-// other gai servers added as registries, are browsed and installed here.
+// other oru servers added as registries, are browsed and installed here.
 
 import { useEffect, useState } from 'react';
 import { PackageIcon, StarIcon } from 'lucide-react';
@@ -121,7 +121,7 @@ export function Marketplace() {
       {list.data?.length === 0 && (
         <EmptyState title={query ? 'Nothing matches' : 'Nothing published yet'} icon={<PackageIcon />}>
           {registry === LOCAL
-            ? 'Publish assistants from this server, or add another gai server below to install from it.'
+            ? 'Publish assistants from this server, or add another oru server below to install from it.'
             : 'This registry has no listings yet.'}
         </EmptyState>
       )}
@@ -455,7 +455,7 @@ function PublishSheet({ open, onClose, onPublished }: { open: boolean; onClose: 
   );
 }
 
-/** Other gai servers to install from. */
+/** Other oru servers to install from. */
 function Registries({ onChange }: { onChange: () => void }) {
   const list = useLoad(() => api.registries(), []);
   const [draft, setDraft] = useState<Registry>({ name: '', url: '', token: '' });
@@ -481,7 +481,7 @@ function Registries({ onChange }: { onChange: () => void }) {
       <CardHeader>
         <CardTitle>Registries</CardTitle>
         <CardDescription>
-          Other gai servers whose marketplace you can install from. Give each a key made on that server: read access to browse and
+          Other oru servers whose marketplace you can install from. Give each a key made on that server: read access to browse and
           install, run access to rate.
         </CardDescription>
       </CardHeader>
@@ -506,7 +506,7 @@ function Registries({ onChange }: { onChange: () => void }) {
           <Input className="w-32" placeholder="Name" aria-label="Registry name" value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
           <Input
             className="min-w-56 flex-1"
-            placeholder="https://gai.example.com"
+            placeholder="https://oru.example.com"
             aria-label="Registry address"
             value={draft.url}
             onChange={(e) => setDraft({ ...draft, url: e.target.value })}

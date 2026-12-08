@@ -69,7 +69,7 @@ async fn test(Tenant(s): Tenant, Path(name): Path<String>) -> ApiResult<Json<Sen
     let e = Event {
         kind,
         source: rule.agents.first().cloned(),
-        subject: format!("Test from gai: {name}"),
+        subject: format!("Test from oru: {name}"),
         text: format!(
             "This is how the rule {name} will reach you when {}.",
             match kind {

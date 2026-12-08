@@ -1,6 +1,6 @@
 # Voice, meetings and video
 
-gai can hold a spoken conversation with any agent, and turn recordings of
+oru can hold a spoken conversation with any agent, and turn recordings of
 meetings, calls and videos into notes: who said what, the decisions and
 action items, the mood, or a summary in chapters.
 
@@ -26,7 +26,7 @@ people say them, otherwise Speaker 1, Speaker 2.
 Long recordings and video need **ffmpeg** (included in the Docker image;
 `apt install ffmpeg` or `brew install ffmpeg` elsewhere): it takes the
 audio out of video and cuts recordings into ten-minute pieces, which are
-transcribed in turn and joined with their times. Without it, gai takes
+transcribed in turn and joined with their times. Without it, oru takes
 audio up to 25 MB.
 
 ## Talking to an agent
@@ -42,7 +42,7 @@ written.
 
 An agent with `media.realtime` talks through the provider's
 speech-to-speech session instead: lower latency, and the provider hears
-when you start talking. Its tools that need no approval run in gai.
+when you start talking. Its tools that need no approval run in oru.
 
 ### The WebSocket
 

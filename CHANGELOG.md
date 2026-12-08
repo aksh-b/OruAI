@@ -1,8 +1,8 @@
 # Changelog
 
-All notable changes to gai are written down here, so you can see what is
+All notable changes to oru are written down here, so you can see what is
 coming before it is released. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and gai uses
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and oru uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Until 1.0,
 minor versions may contain breaking changes; they are always marked
 **Breaking** below.
@@ -16,9 +16,60 @@ initial development and will ship as 0.1.0.
 
 ### Changed
 
-- gai has a logo: an orange "g" with a spark for the agents it runs. It is
-  the dashboard's icon and sidebar mark (organizations with their own logo
-  keep it), and is in `docs/assets/` with light and dark wordmarks.
+- **gai is now oru.** *Oru* means "one" in Tamil and Malayalam: one place
+  for assistants, workflows and the work they do. The dashboard, logo,
+  website, README and docs use the new name. The `gai` command, `gai.toml`, the `GAI_*`
+  environment variables, the crates and the data files keep their names,
+  so existing installs and scripts keep working. What the server reports
+  about itself says oru: the API docs title, the MCP server name, the A2A
+  agent card, `owned_by` in the OpenAI-compatible model list, and the name
+  it signs in to MCP servers with.
+- **The dashboard, refreshed.** Seven sections and about 35 tabs became
+  five places: Home (chat), Build (a library of everything assistants are
+  made of), Runs, Inbox and Settings. Every old link still opens. Its
+  colours are "Sky", clear blues in light and dark, with one accent, the
+  blue star of the logo, kept for an agent at work and the action to take.
+- **Inbox** gathers what needs you: approvals (with what the run did
+  before asking, a note for the assistant if you say no, "allow next time",
+  and A / D / J keys), suggestions, replies people disliked, and runs that
+  failed today.
+- **An assistant's workbench** (`#/assistants/<name>`): a test chat beside
+  what each reply used, its tools marked and numbered in the reply. A
+  thumbs-down opens **Fix a reply**: say what it should have done, and oru
+  suggests the smallest change to its instructions and a test, runs the
+  message again with the change, and saves both as a draft. **Review**
+  shows the draft's changes, runs the tests on the live version and the
+  draft, replays recent real conversations' last reply on the draft (tools
+  off, so nothing is sent), and publishes it. The old editor is at
+  `#/assistants/<name>/edit`.
+- **Breaking:** a bare agent name runs the version labelled `live` when the
+  agent has one, so newer versions stay drafts until published (`name@v3`
+  and other labels work as before; without a `live` label nothing
+  changes). The dashboard's editor and rollback move the label along, so
+  they still publish straight away.
+- **Publish to a few first.** Review can give a draft to 10% of new
+  conversations instead of everyone: a `rollout-<percent>` label (say
+  `rollout-10`) points at the version a bare name runs for that share,
+  while each conversation stays on the version it started with. The
+  assistant's page shows how each side is doing, with Raise to 50%,
+  Publish to everyone and Stop.
+- **What it did, step by step.** Beside the Home chat, a panel shows each
+  step of the reply as it happens (thinking, tools, waiting for your OK) on
+  one time axis, with what each took and cost; a run's page shows the same
+  timeline in place of the chart, each step opening to what went in and
+  came back.
+- **Pinned and recent** assistants, workflows, apps and data sit in the
+  sidebar under the five places. Pin from a Library card or an assistant's
+  page; kept in this browser.
+- Runs started with `"test": true` (the workbench's test chat, trying a
+  fix) are marked `source: "test"`. A conversation now keeps where it came
+  from (`source`, `eval_run`, `fork`) in its metadata, so "you asked this 4
+  times, schedule it?" suggestions leave out tests, forks, evals and
+  schedules, which they were meant to and did not.
+- oru has a logo: the Southern Cross, four white sparkles and a fifth,
+  small blue one for the agent at work, on a night-blue square. It is the
+  dashboard's icon and sidebar mark (organizations with their own logo keep
+  it), and is in `docs/assets/` with light and dark wordmarks.
 - The dashboard runs on TanStack Router and TanStack Query: pages you
   come back to show their last data straight away while they refresh.
   Links and bookmarks (`#/runs/...`) work as before.
@@ -44,7 +95,7 @@ initial development and will ship as 0.1.0.
   Preferences); instructions can use `{{ language }}`.
 - **Fine-tuning.** Train a model on the answers people rated thumbs up,
   under **Settings › AI models › Fine-tuned models**: with OpenAI, with
-  Together, or as a LoRA adapter on this machine's GPU that gai then
+  Together, or as a LoRA adapter on this machine's GPU that oru then
   serves with vLLM. The training set can be previewed and downloaded as
   JSON Lines, and the finished model joins the catalog. See
   [docs/fine-tuning.md](docs/fine-tuning.md).
@@ -78,7 +129,7 @@ initial development and will ship as 0.1.0.
 
 - **Marketplace.** Publish assistants, workflows and prompts from a server
   as listings (bundles with a title, tags and versions), rate them, and
-  install them in a click, after seeing what they need. Other gai servers
+  install them in a click, after seeing what they need. Other oru servers
   can be added as registries to browse and install from. See
   [docs/marketplace.md](docs/marketplace.md).
 - **Prompt templates.** Instructions kept on their own under
@@ -106,7 +157,7 @@ initial development and will ship as 0.1.0.
   with any agent: each pause ends a turn, the answer is spoken sentence by
   sentence as it is written, and talking over it interrupts. Agents with
   `media.realtime` (`openai/gpt-realtime`) go through the provider's
-  speech-to-speech session, their tools running in gai. Over the API:
+  speech-to-speech session, their tools running in oru. Over the API:
   the `/v1/voice` WebSocket.
 - **Meeting notes, call analysis and video summaries.** Drop a recording
   into **Knowledge › Recordings** (or `POST /v1/recordings`, `gai notes`):
@@ -258,7 +309,7 @@ initial development and will ship as 0.1.0.
 - **Bundles.** A `.gaibundle` file carries assistants and everything they
   use (personas, skills, delegate assistants, workflows, knowledge
   collections with their documents, MCP servers and starting memory) to
-  another gai server. API keys and tokens are never written: secret values
+  another oru server. API keys and tokens are never written: secret values
   become `${VARS}`, and the bundle lists the variables and models it needs.
   `gai bundle export|inspect|import`, `/v1/bundles/{export,inspect,import}`,
   and **Share** on the Assistants page.
@@ -290,7 +341,7 @@ initial development and will ship as 0.1.0.
 - **SDK examples:** `cargo run -p gai --example quickstart`, `custom_tool`
   and `client`.
 - **The dashboard is built into the `gai` binary.** `gai serve` shows it
-  without a `web/dist` folder next to it; build `web/` before building gai
+  without a `web/dist` folder next to it; build `web/` before building oru
   to include it (a binary built without it shows how). `--ui <dir>` still
   serves a build from disk, and `--no-ui` serves only the API.
 - **A code editor for YAML and SKILL.md** in the dashboard (CodeMirror),
@@ -335,7 +386,7 @@ initial development and will ship as 0.1.0.
   in Settings → Preferences. Old page links still work.
 - Ollama models get a 12k-token context window by default.
 - `scripts/serve.sh` keeps the Ollama address from `base_url` under
-  `[providers.ollama]` in `gai.toml`, so gai can use Ollama on another
+  `[providers.ollama]` in `gai.toml`, so oru can use Ollama on another
   machine. Before, the script always replaced it with an Ollama it found
   itself. `GAI_PROVIDERS__OLLAMA__BASE_URL` still overrides both.
 
@@ -357,6 +408,6 @@ initial development and will ship as 0.1.0.
 ### Security
 
 - The container sandbox needs the Docker/Podman socket, and access to that
-  socket is equivalent to root on the engine's host. Only the gai process
+  socket is equivalent to root on the engine's host. Only the oru process
   uses it; code written by agents runs in a locked-down container and never
   sees it.

@@ -21,7 +21,7 @@ function actionLabel(s: Suggestion): string {
   }
 }
 
-/** Activity → Suggestions: what gai and proactive assistants suggest doing. */
+/** Activity → Suggestions: what oru and proactive assistants suggest doing. */
 export function SuggestionsPage() {
   const list = useLoad(() => api.suggestions(), []);
 
@@ -50,7 +50,7 @@ export function SuggestionsPage() {
     <Page className="max-w-4xl">
       <PageHeader
         title="Suggestions"
-        subtitle="Things worth doing, from how you use gai and from assistants that watch your data on a schedule."
+        subtitle="Things worth doing, from how you use oru and from assistants that watch your data on a schedule."
       />
       <ErrorNote error={list.error} />
       {list.data?.length === 0 && (

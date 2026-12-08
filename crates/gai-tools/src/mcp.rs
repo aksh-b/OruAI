@@ -285,7 +285,7 @@ impl McpServer {
             .map_err(|e| format!("the server does not advertise OAuth sign-in: {e}"))?;
         manager.set_metadata(resolution.metadata);
         manager.set_credential_store(adapter);
-        let request = AuthorizationRequest::new(redirect_uri).with_client_name("gai");
+        let request = AuthorizationRequest::new(redirect_uri).with_client_name("oru");
         AuthorizationSession::new(manager, request)
             .await
             .map_err(|(_, e)| format!("could not start sign-in: {e}"))

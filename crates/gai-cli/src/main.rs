@@ -24,7 +24,11 @@ use gai::llm::KeyState;
 use crate::style::{dim, green, red, yellow};
 
 #[derive(Parser)]
-#[command(name = "gai", version, about = "An agentic AI platform")]
+#[command(
+    name = "gai",
+    version,
+    about = "oru: assistants and workflows that do the work"
+)]
 struct Cli {
     /// Config file (default: $GAI_CONFIG, ./gai.toml, then ~/.config/gai/gai.toml)
     #[arg(long, global = true, env = "GAI_CONFIG")]

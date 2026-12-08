@@ -727,7 +727,23 @@ impl Gai {
     ///
     /// Returns the spec and, for stored agents, its version.
     pub async fn find_agent(&self, reference: &str) -> Result<(AgentSpec, Option<u32>), Error> {
-        match self.runtime().await?.resolve_agent(reference).await {
+        self.find_agent_for(reference, None).await
+    }
+
+    /// [`find_agent`](Self::find_agent) for a turn of `session`, which
+    /// stays on the side of a rollout it started on (see
+    /// [`gai_agent::ROLLOUT_PREFIX`]).
+    pub async fn find_agent_for(
+        &self,
+        reference: &str,
+        session: Option<&str>,
+    ) -> Result<(AgentSpec, Option<u32>), Error> {
+        match self
+            .runtime()
+            .await?
+            .resolve_agent_for(reference, session)
+            .await
+        {
             Ok(found) => Ok(found),
             Err(gai_agent::AgentError::NotFound(m)) => Err(Error::NotFound(m)),
             Err(e) => Err(e.into()),
@@ -1219,6 +1235,45 @@ mod tests {
             Some("mock/echo")
         );
         assert_eq!(gai.find_agent("stored@prod").await.unwrap().1, Some(1));
+        // With a `live` label a bare name runs that version; newer ones are
+        // drafts, still reachable by version.
+        rt.store()
+            .set_agent_label("stored", gai_agent::LIVE_LABEL, Some(1))
+            .await
+            .unwrap();
+        assert_eq!(gai.find_agent("stored").await.unwrap().1, Some(1));
+        assert_eq!(gai.find_agent("stored@v2").await.unwrap().1, Some(2));
+        rt.store()
+            .set_agent_label("stored", gai_agent::LIVE_LABEL, Some(2))
+            .await
+            .unwrap();
+        assert_eq!(gai.find_agent("stored").await.unwrap().1, Some(2));
+
+        // A rollout sends its share of new conversations to its version;
+        // a conversation that started on the live one stays there.
+        rt.store()
+            .set_agent_label("stored", gai_agent::LIVE_LABEL, Some(1))
+            .await
+            .unwrap();
+        let earlier = gai.agent("stored").run("hello").await.unwrap();
+        rt.store()
+            .set_agent_label("stored", "rollout-100", Some(2))
+            .await
+            .unwrap();
+        assert_eq!(gai.find_agent("stored").await.unwrap().1, Some(2));
+        let session = Some(earlier.session_id.as_str());
+        assert_eq!(
+            gai.find_agent_for("stored", session).await.unwrap().1,
+            Some(1)
+        );
+        rt.store()
+            .set_agent_label("stored", "rollout-100", None)
+            .await
+            .unwrap();
+        rt.store()
+            .set_agent_label("stored", gai_agent::LIVE_LABEL, Some(2))
+            .await
+            .unwrap();
         assert!(gai.find_agent("stored@nope").await.is_err());
         assert!(gai.find_agent("missing").await.is_err());
         assert!(dir.path().join("gai.db").exists());
